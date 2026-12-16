@@ -142,7 +142,7 @@ pub fn labels(
             if captions { text } else { "" },
         ));
     }
-    write(&pages).map_err(|e| e.to_string())
+    write(&pages).map_err(|e| format!("{e:?}"))
 }
 
 /// One code on a page, ready to print (A4 or Letter), its name above it.
@@ -173,7 +173,7 @@ pub fn page(paper: Paper, format: Format, text: &str, name: &str) -> Result<Vec<
         size: (pw, ph),
         marks,
     }])
-    .map_err(|e| e.to_string())
+    .map_err(|e| format!("{e:?}"))
 }
 
 #[cfg(test)]
