@@ -740,6 +740,7 @@ pub fn main_tapped(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
         }
         Some(Pg::Write(text)) => {
             phone.nfc_write(&ndef_for(&text), st.scan.paused);
+            st.nfc_waiting = true;
             crate::say(win, &w("cs_hold_tag"), false);
         }
         Some(_) => {
@@ -828,6 +829,7 @@ fn act_on(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, c: &Code) {
 pub fn back(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     if matches!(st.pages.last(), Some(Pg::Write(_))) {
         phone.nfc_cancel();
+        st.nfc_waiting = false;
     }
     st.pages.pop();
     show(win, st, phone);

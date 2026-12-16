@@ -1120,9 +1120,14 @@ pub fn nfc_tick(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     if !matches!(st.pages.last(), Some(crate::result::Pg::Write(_))) {
         return;
     }
+    // before Write is tapped there is no outcome yet (it showed "This tag can't take a message" on opening)
+    if !st.nfc_waiting {
+        return;
+    }
     let (state, words) = phone.nfc_outcome();
     if state == 1 || (state == 2 && !words.is_empty()) {
         crate::say(win, &words, false);
         phone.nfc_cancel();
+        st.nfc_waiting = false;
     }
 }
