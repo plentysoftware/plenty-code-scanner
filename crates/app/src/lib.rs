@@ -960,7 +960,7 @@ fn words(win: &CodesWindow) {
     win.set_scan_a_code(w("cs_scan_a_code").into());
     win.set_make_title(w("cs_tab_make").into());
     win.set_full_hint(w("cs_full_hint").into());
-    win.set_bin_explain(w("plenty_bin_explain").into());
+    win.set_bin_explain(plenty_ui::bin::words().explain.into());
     win.set_bin_nothing(w("plenty_bin_nothing").into());
     win.set_bin_empty_label(w("plenty_bin_empty").into());
     win.set_bin_restore(w("plenty_bin_restore").into());
