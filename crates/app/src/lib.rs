@@ -347,6 +347,8 @@ pub struct Ui {
     pub(crate) full_from: i32,
     /// Pairing.
     pub(crate) pairing: more::Pairing,
+    /// Write was tapped and a tag is being waited for (the outcome means nothing before that).
+    pub(crate) nfc_waiting: bool,
 }
 
 impl Ui {
@@ -804,6 +806,7 @@ pub fn run(win: &CodesWindow, phone: Rc<dyn AppPhone>) {
         private_open: false,
         full_from: 0,
         pairing: more::Pairing::default(),
+        nfc_waiting: false,
     }));
     words(win);
     win.set_tabs(tab_bar());

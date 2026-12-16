@@ -31,7 +31,7 @@
         android:appCategory="productivity">
         <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_code_scanner" />
         <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
-            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
             <meta-data android:name="android.app.lib_name" android:value="plenty_code_scanner" />
             <intent-filter>
