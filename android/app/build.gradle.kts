@@ -48,7 +48,10 @@ android {
     }
 }
 
-dependencies { implementation(project(":shell")) }
+dependencies {
+    implementation(project(":shell"))
+    implementation(project(":shell-camera"))
+}
 
 // Each processor's APK gets its own version code: VERSION_CODE × 10, plus 1 (armeabi-v7a), 2 (x86_64) or 3
 // (arm64-v8a, nearly every phone), so F-Droid gives an arm64 phone the arm64 APK.
