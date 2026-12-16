@@ -187,6 +187,33 @@ pub fn folder_counts(records: &[(String, Code)]) -> HashMap<String, usize> {
     m
 }
 
+/// The most codes one shared text is read as.
+pub const SHARED_MOST: usize = 50;
+
+/// Text shared in from another app (Share), as the codes it holds. A text that is one code (a link, a contact or a
+/// Wi-Fi code over several lines, or words) is one code, its lines kept as they are. A text with two or more lines
+/// that are codes on their own (links, phone numbers, Home Assistant tags...) is those codes, as several codes in one
+/// picture are, its other lines left out. Empty text is nothing.
+pub fn shared_codes(text: &str) -> Vec<String> {
+    let whole = text.trim();
+    if whole.is_empty() {
+        return Vec::new();
+    }
+    if crate::kinds::describe("QR_CODE", whole).0 == "text" {
+        let codes: Vec<String> = whole
+            .lines()
+            .map(str::trim)
+            .filter(|l| !l.is_empty() && crate::kinds::describe("QR_CODE", l).0 != "text")
+            .take(SHARED_MOST)
+            .map(String::from)
+            .collect();
+        if codes.len() >= 2 {
+            return codes;
+        }
+    }
+    vec![whole.to_string()]
+}
+
 /// Codes in the private folder (the "Private" chip shows only when there's one).
 pub fn private_count(records: &[(String, Code)]) -> usize {
     records.iter().filter(|(_, c)| c.private).count()
@@ -202,6 +229,30 @@ mod tests {
             text: t.into(),
             source: "camera".into(),
         }
+    }
+
+    #[test]
+    fn shared_text_is_one_code_or_the_codes_on_its_lines() {
+        assert!(shared_codes("  \n ").is_empty());
+        assert_eq!(shared_codes(" hello "), vec!["hello"]);
+        // words over several lines stay one text, lines and all
+        assert_eq!(shared_codes("Milk\nBread\nEggs"), vec!["Milk\nBread\nEggs"]);
+        // one code over several lines is one code
+        let card = "BEGIN:VCARD\nVERSION:3.0\nFN:Sam Example\nTEL:0400000000\nEND:VCARD";
+        assert_eq!(shared_codes(card), vec![card]);
+        // one link among words stays the whole text
+        let one = "Have a look\nhttps://example.com/a";
+        assert_eq!(shared_codes(one), vec![one]);
+        // two or more codes, one a line, are those codes
+        assert_eq!(
+            shared_codes("Links:\n https://example.com/a \n\nhttps://example.org/b\nthanks"),
+            vec!["https://example.com/a", "https://example.org/b"]
+        );
+        let many = (0..80)
+            .map(|i| format!("https://example.com/{i}"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert_eq!(shared_codes(&many).len(), SHARED_MOST);
     }
 
     #[test]

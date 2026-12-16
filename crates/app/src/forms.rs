@@ -419,7 +419,10 @@ fn open_batch(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
             vec![w("cs_a_list"), w("cs_numbers")],
             0,
         ),
-        f_text("list", "cs_list", ""),
+        Field {
+            kind: 8,
+            ..f_text("list", "cs_list", "")
+        },
         f_number("start", "cs_start_at", "1"),
         f_number("finish", "cs_finish_at", "100"),
         f_text("before", "cs_before", ""),
@@ -584,11 +587,12 @@ fn redraw(win: &CodesWindow, st: &mut Ui) {
                 None => {}
             }
             if let Some(p) = gs1::prefix(&n) {
-                lines.push(format!(
-                    "{} · {}",
-                    p.place,
-                    codescanner::words::prefix_use(p.used_for)
-                ));
+                let used_for = codescanner::words::prefix_use(p.used_for);
+                lines.push(if p.place.is_empty() {
+                    used_for.to_string()
+                } else {
+                    format!("{} · {used_for}", p.place)
+                });
             }
             f.problem = lines.join("\n");
             // the Number box's label carries the answer (set before the rows are made, or it showed the last edit's)

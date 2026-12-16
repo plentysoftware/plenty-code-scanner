@@ -163,14 +163,25 @@ pub fn tick(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
         opened(win, st, phone, &place);
     }
     if let Some(t) = phone.handed_text() {
-        let found = plenty_codes::Code {
-            format: phone.handed_format().unwrap_or_else(|| "QR_CODE".into()),
-            text: t,
-        };
-        crate::result::open_scanned(win, st, phone, &found, "share");
+        let format = phone.handed_format().unwrap_or_else(|| "QR_CODE".into());
+        let before = st.pages.len();
+        crate::result::open_shared(win, st, phone, &t, &format);
+        crate::result::after_share(st, before);
     }
     if let Some((wd, ht, px)) = phone.handed_picture() {
+        let before = st.pages.len();
         read_picture(win, st, phone, wd, ht, &px);
+        crate::result::after_share(st, before);
+    }
+    // "Send straight away": Undo's 5 seconds are up
+    if st
+        .ha_wait
+        .as_ref()
+        .is_some_and(|(due, _)| phone.now() >= *due)
+    {
+        if let Some((_, tag)) = st.ha_wait.take() {
+            crate::result::send_ha(win, phone, tag, true);
+        }
     }
     if let Some(tag) = phone.nfc_tag() {
         crate::result::open_tag(win, st, phone, &tag);
@@ -291,6 +302,7 @@ pub fn read_picture(
         }
         _ => {
             st.found = found;
+            st.found_source = "picture".into();
             crate::result::open(win, st, phone, crate::result::Pg::Found);
         }
     }

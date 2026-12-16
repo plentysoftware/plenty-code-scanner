@@ -188,6 +188,9 @@ impl crate::AppPhone for Android<'static> {
     fn zoom(&self, ratio: f32) {
         let _ = plenty_shell::camera::zoom(self.0, ratio);
     }
+    fn beep(&self) {
+        plenty_shell::files::beep(self.0);
+    }
     fn buzz(&self) {
         plenty_shell::files::tick(self.0);
     }
