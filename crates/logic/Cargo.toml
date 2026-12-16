@@ -1,0 +1,25 @@
+[package]
+name = "codescanner-logic"
+description = "Plenty Code Scanner's app logic without screens: what's kept in Plenty Core's store (collection `codes`), saving scans and made codes with Undo and the bin, folders, count lists, My card, search sites, Plenty Connect's round with the Wi-Fi password rule, Other ways to sync, the Settings pages as data, backups, exports and label sheets, all testable on a computer through the Phone trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+codescanner = { path = "../codescanner" }
+plenty-codes = { path = "../../plenty-core/crates/plenty-codes", default-features = false }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+plenty-pdf = { path = "../../plenty-core/crates/plenty-pdf" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
