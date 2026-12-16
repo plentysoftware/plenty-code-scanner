@@ -4,4 +4,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
     <permission android:name="org.plentysoftware.permission.FAMILY" tools:node="remove" />
     <permission android:name="org.plentysoftware.permission.SHARE_PAIR" tools:node="remove" />
+    <!-- with the family permission removed, the "scan for me" door can't ask for it in a debug build -->
+    <application>
+        <activity-alias android:name="org.plentysoftware.codescanner.ScanForMe" tools:remove="android:permission" />
+    </application>
 </manifest>
