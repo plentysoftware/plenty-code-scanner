@@ -278,7 +278,7 @@ fn open_make(
                 ("work", "cs_work"),
                 ("address", "cs_address"),
             ] {
-                fields.push(text(k, l, ""));
+                fields.push(f_text(k, l, ""));
             }
         }
         "event" => {
