@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- seeing codes; pictures never leave the phone (asked the first time the Scan tab opens) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <!-- reading and writing tags while Codes is open -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <!-- the buzz when a code is found -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- only for lookups you switch on, short links you ask about, and your own Plenty Connect server -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- App lock -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- noticing a screenshot try, to ask once about Hide from screenshots (Android 14 and newer) -->
+    <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
+    <!-- never asked for: location, contacts, storage (Android's pickers), notifications, the microphone -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="productivity">
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_code_scanner" />
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_code_scanner" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+            <!-- a picture, screenshot or PDF shared to Codes: scan it -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <!-- text shared to Codes: make a code from it -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- a CSV file opened with Codes: bring it in -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="text/csv" />
+                <data android:scheme="content" android:mimeType="text/comma-separated-values" />
+            </intent-filter>
+            <!-- the shortcuts' places (plenty-codescanner:open/scan) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="plenty-codescanner" />
+            </intent-filter>
+        </activity>
+        <!-- Open Codes when a tag with a link is tapped: off until switched on in Settings › NFC (the app turns this
+             alias on and off) -->
+        <activity-alias android:name="org.plentysoftware.codescanner.NfcLinks" android:targetActivity="org.plentysoftware.shell.PlentyActivity"
+            android:exported="true" android:enabled="false" android:label="@string/app_home_name">
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="https" />
+                <data android:scheme="http" />
+            </intent-filter>
+        </activity-alias>
+        <!-- the family door: Plenty Camera's Scan hands its codes to Codes ("scan for me"), Plenty apps only -->
+        <activity-alias android:name="org.plentysoftware.codescanner.ScanForMe" android:targetActivity="org.plentysoftware.shell.PlentyActivity"
+            android:exported="true" android:permission="org.plentysoftware.permission.FAMILY">
+            <intent-filter>
+                <action android:name="org.plentysoftware.codescanner.SCAN_FOR_ME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <!-- the Favourite code and Scan widgets: plenty-shell's PlentyWidget -->
+        <receiver android:name="org.plentysoftware.codescanner.FavouriteWidget" android:exported="true" android:label="@string/cs_favourite_widget">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cs_favourite_widget" />
+        </receiver>
+        <receiver android:name="org.plentysoftware.codescanner.ScanWidget" android:exported="true" android:label="@string/cs_scan_widget">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cs_scan_widget" />
+        </receiver>
+        <!-- the Quick Settings tile "Scan a code": plenty-shell's PlentyTile opens the Scan tab -->
+        <service android:name="org.plentysoftware.codescanner.ScanTile" android:exported="true" android:label="@string/cs_tile"
+            android:icon="@drawable/plenty_notification" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="org.plentysoftware.tile_open" android:value="tile:scan" />
+        </service>
+    </application>
+</manifest>
