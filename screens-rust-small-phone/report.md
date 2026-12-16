@@ -1,0 +1,131 @@
+# Screens check: org.plentysoftware.codescanner.debug
+
+## Problems
+
+None.
+
+## small-phone
+
+- `001.png` small-phone: first open 1
+- `002.png` small-phone: main screen
+- `003.png` small-phone: Settings
+- `004.png` small-phone: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `005.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `006.png` small-phone: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+  - Sync with another device, Off: did nothing on screen
+- `007.png` small-phone: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: opened another app or Android's own screen
+  - Choose what to import: opened another app or Android's own screen
+- `008.png` small-phone: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: did nothing on screen
+  - Share: opened another app or Android's own screen
+  - Send to a device nearby: did nothing on screen
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: did nothing on screen
+  - Bring in a CSV: opened another app or Android's own screen
+  - Bring in a JSON export or a backup: opened another app or Android's own screen
+  - Export History as CSV: opened another app or Android's own screen
+  - Export count lists as CSV: opened another app or Android's own screen
+  - Export as JSON: opened another app or Android's own screen
+  - What's stored: did nothing on screen
+- `009.png` small-phone: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, Never: opened another app or Android's own screen
+- `010.png` small-phone: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `011.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `012.png` small-phone: Settings › Scanning
+  - Scanning: opened Scanning
+- `013.png` small-phone: Settings › Scanning › Beep when a code is read (switched)
+  - Beep when a code is read: switched on, then back
+- `014.png` small-phone: Settings › Scanning › Buzz (switched)
+  - Buzz: switched on, then back
+- `015.png` small-phone: Settings › Scanning › Save to History (switched)
+  - Save to History: switched on, then back
+- `016.png` small-phone: Settings › Scanning › Copy it by itself (switched)
+  - Copy it by itself: switched on, then back
+- `017.png` small-phone: Settings › Scanning › Keep scanning: wait between codes, 1 second (over the page)
+  - Keep scanning: wait between codes, 1 second: opened a dialog
+- `018.png` small-phone: Settings › Scanning › Codes opens on, Scan (over the page)
+  - Codes opens on, Scan: opened a dialog
+- `019.png` small-phone: Settings › Scanning › Camera, Back (over the page)
+  - Camera, Back: opened a dialog
+- `020.png` small-phone: Settings › Scanning › Keep the screen on while scanning (switched)
+  - Keep the screen on while scanning: switched on, then back
+- `021.png` small-phone: Settings › Scanning › Torch starts on (switched)
+  - Torch starts on: switched on, then back
+- `022.png` small-phone: Settings › Scanning › QR code (switched)
+  - QR code: switched on, then back
+- `023.png` small-phone: Settings › Scanning › Data Matrix (switched)
+  - Data Matrix: switched on, then back
+- `024.png` small-phone: Settings › Scanning › PDF 417 (switched)
+  - PDF 417: switched on, then back
+- `025.png` small-phone: Settings › Scanning › Aztec (switched)
+  - Aztec: switched on, then back
+- `026.png` small-phone: Settings › Scanning › MaxiCode (read only) (switched)
+  - MaxiCode (read only): switched on, then back
+- `027.png` small-phone: Settings › Scanning › EAN-13 (switched)
+  - EAN-13: switched on, then back
+- `028.png` small-phone: Settings › Scanning › EAN-8 (switched)
+  - EAN-8: switched on, then back
+- `029.png` small-phone: Settings › Scanning › UPC-A (switched)
+  - UPC-A: switched on, then back
+- `030.png` small-phone: Settings › Scanning › UPC-E (switched)
+  - UPC-E: switched on, then back
+- `031.png` small-phone: Settings › Scanning › Code 128 (switched)
+  - Code 128: switched on, then back
+- `032.png` small-phone: Settings › Scanning › Code 39 (switched)
+  - Code 39: switched on, then back
+- `033.png` small-phone: Settings › Scanning › Code 93 (switched)
+  - Code 93: switched on, then back
+- `034.png` small-phone: Settings › Scanning › Codabar (switched)
+  - Codabar: switched on, then back
+- `035.png` small-phone: Settings › Scanning › ITF (switched)
+  - ITF: switched on, then back
+- `036.png` small-phone: Settings › Scanning › GS1 DataBar (read only) (switched)
+  - GS1 DataBar (read only): switched on, then back
+- `037.png` small-phone: Settings › Scanning › Light-on-dark codes (switched)
+  - Light-on-dark codes: switched on, then back
+- `038.png` small-phone: Settings › Scanning › Look harder (switched)
+  - Look harder: switched on, then back
+- `039.png` small-phone: Settings › Scanning › Warn when scanned before (switched)
+  - Warn when scanned before: switched on, then back
+- `040.png` small-phone: Settings › Results
+  - Results: opened Results
+- `041.png` small-phone: Settings › Results › Take tracking off links (switched)
+  - Take tracking off links: switched on, then back
+- `042.png` small-phone: Settings › Results › Look-alike warnings, Always on (over the page)
+  - Look-alike warnings, Always on: changed the page
+- `043.png` small-phone: Settings › Results › Ask which browser each time (switched)
+  - Ask which browser each time: switched on, then back
+- `044.png` small-phone: Settings › Results › Product lookups, 0 of 6 on
+  - Product lookups, 0 of 6 on: opened Privacy and security
+- `045.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `046.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `047.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Private folder, Needs App lock (over the page)
+  - Private folder, Needs App lock: changed the page
+- `048.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
+  - Open Food Facts: switched on, then back
+- `049.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
+  - Open Beauty Facts: switched on, then back
+- `050.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
+  - Open Pet Food Facts: switched on, then back
+- `051.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
+  - Open Products Facts: switched on, then back
+- `052.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
+  - Open Library: switched on, then back
+- `053.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
+  - MusicBrainz: switched on, then back
+- `054.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Find out where short links go (switched)
+  - Find out where short links go: switched on, then back
+  - (came back to Settings, not Results)
+  - (came back to Scan, not Settings)
