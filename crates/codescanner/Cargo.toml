@@ -1,0 +1,17 @@
+[package]
+name = "codescanner"
+description = "Plenty Code Scanner's engine: the six record kinds, History (the same code twice, day groups, filter, sort, search), Keep scanning's wait, batch making, count lists, the Wi-Fi password rule for syncing and sharing, product lookups, search sites, settings, JSON and CSV both ways, and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+plenty-codes = { path = "../../plenty-core/crates/plenty-codes", default-features = false }
+plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+csv = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,28 @@
+name: Build
+# Plenty Code Scanner in Rust: the engine's tests on the computer (crates/codescanner) and the licences of every crate
+# in it. The app's own tests and the three debug APKs (one per processor) join when crates/app is in.
+on:
+  push:
+    branches: [rust, main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: Swatinem/rust-cache@v2
+      - name: The engine's tests (crates/codescanner), as Plenty Core asks
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo test --workspace
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - name: Licences of every crate in the engine (deny.toml)
+        run: cargo deny --manifest-path Cargo.toml check licenses
