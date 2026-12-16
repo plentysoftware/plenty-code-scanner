@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plenty Code Scanner</string>
+    <string name="app_home_name">Codes</string>
+    <string name="cs_favourite_widget">Favourite code: one of your codes, ready to show</string>
+    <string name="cs_scan_widget">Scan: opens the Scan tab</string>
+    <string name="cs_tile">Scan a code</string>
+    <string name="cs_short_scan">Scan</string>
+    <string name="cs_short_picture">Scan a picture</string>
+    <string name="cs_short_make_qr">Make a QR code</string>
+    <string name="cs_short_my_card">My card</string>
+</resources>

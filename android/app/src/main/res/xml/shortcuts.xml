@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hold the Codes icon: Scan, Scan a picture, Make a QR code, My card (ids kept for good: scan, scan_picture,
+     make_qr, my_card). Each opens the app at its place (plenty-codescanner:open/<place>). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="scan" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/cs_short_scan">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.plentysoftware.codescanner"
+            android:targetClass="org.plentysoftware.shell.PlentyActivity" android:data="plenty-codescanner:open/scan" />
+    </shortcut>
+    <shortcut android:shortcutId="scan_picture" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/cs_short_picture">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.plentysoftware.codescanner"
+            android:targetClass="org.plentysoftware.shell.PlentyActivity" android:data="plenty-codescanner:open/scan-picture" />
+    </shortcut>
+    <shortcut android:shortcutId="make_qr" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/cs_short_make_qr">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.plentysoftware.codescanner"
+            android:targetClass="org.plentysoftware.shell.PlentyActivity" android:data="plenty-codescanner:open/make-qr" />
+    </shortcut>
+    <shortcut android:shortcutId="my_card" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/cs_short_my_card">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.plentysoftware.codescanner"
+            android:targetClass="org.plentysoftware.shell.PlentyActivity" android:data="plenty-codescanner:open/my-card" />
+    </shortcut>
+</shortcuts>
