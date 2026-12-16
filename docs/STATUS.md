@@ -6,13 +6,12 @@ _Branch `rust`. Version 0.1.0 (beta), VERSION_CODE 1, a new app in Rust on Plent
 
 - **Done:** outline; engine `crates/codescanner` (23 tests); Core pieces on `codes-core` (852d773, Core main 0.28.0 already merged in); `crates/logic` (store, scans with Undo and the bin, folders, count lists, My card, search sites, Plenty Connect's round with the Wi-Fi rule, Other ways to sync, Settings pages, backups, JSON/CSV, label-sheet PDFs; tests); `crates/app` (Scan with the camera, Keep scanning, Count; results by kind; Scan a picture/PDF/clipboard; History with chips, folders, private folder, select, filter, sort; Make's 21 forms with live preview and read-back; Design; My card; Batch make + label sheet; Check a barcode; Write an NFC tag; Show full screen; Settings; widgets, tile, shortcuts); `android/` (now with the shell's camera part); build.yml makes three debug APKs.
 - **Plenty Connect:** `codes-connect`, draft PR plentysoftware/plenty-connect#8 (b7a6df8, all four checks green): `codes` collection, `ha-tags` (`POST /api/v1/ha/tag`, also `/api/ha/tag`; admin "Allow tag scans"), web page row (data and Download only).
-- **Builds:** see the last commit on `rust` and its Build run.
+- **Green on GitHub (17 Dec):** app `rust` c29e857 (Build: engine and logic tests, licences, the app's tests, clippy for Android, three debug APKs); Core `codes-core` 852d773 (Check); Plenty Connect `codes-connect` b7a6df8 (PR #8, all checks).
 
 ## Next
 
-1. Part A: fix whatever GitHub's Build reports for `crates/app` until it's green (it was written without a local compile, as the laptop rules ask).
-2. Part B on the Pixel: every screen (camera frames and rxing speed, NFC on a tag), screenshots, docs.
-3. Not built yet (small, for part B or 0.1.1): Home Assistant tag sending from the app (server side is ready: `ha-tags`); text shared in from other apps (pictures and PDFs are read); Saved styles' preview; drag to arrange search sites; Open in Restock stays hidden (S1).
+1. Part B on the Pixel: every screen (camera frames and rxing speed, NFC on a tag), screenshots, docs.
+2. Not built yet (small, for part B or 0.1.1): Home Assistant tag sending from the app (server side is ready: `ha-tags`); text shared in from other apps (pictures and PDFs are read); Saved styles' preview; drag to arrange search sites; Open in Restock stays hidden (S1).
 
 ## Decisions made for Declan
 
