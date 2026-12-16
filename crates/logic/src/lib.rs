@@ -6,6 +6,7 @@
 //!   state beside it.
 //! - [`act`]: the changes people make: scans, made codes, folders, count lists, My card, Undo and the bin.
 //! - [`sync`]: Plenty Connect's round, with the Wi-Fi password rule (answer C2).
+//! - [`rekey`]: records made before joining Plenty Connect take this phone's ids when it joins.
 //! - [`devices`]: Other ways to sync (paired phones, end to end).
 //! - [`pages`]: Codes' own Settings pages.
 //! - [`data`]: backups, exports and imports.
@@ -28,6 +29,7 @@ pub mod devices;
 pub mod keep;
 pub mod pages;
 pub mod phone;
+pub mod rekey;
 pub mod sheet;
 pub mod sync;
 pub mod words;
