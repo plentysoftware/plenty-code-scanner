@@ -230,7 +230,7 @@ impl Kept {
     /// The count lists, newest first.
     pub fn counts(&self) -> Vec<(String, Count)> {
         let mut v: Vec<(String, Count)> = self.typed("count");
-        v.sort_by(|a, b| b.1.started.cmp(&a.1.started));
+        v.sort_by_key(|c| std::cmp::Reverse(c.1.started));
         v
     }
 
