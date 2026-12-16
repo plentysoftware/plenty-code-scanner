@@ -212,7 +212,7 @@ impl crate::AppPhone for Android<'static> {
             move |got| then(got.and_then(|address| plenty_shell::files::read(p, &address).ok())),
         );
     }
-    fn pick_picture(&self, then: Box<dyn FnOnce(Option<(u32, u32, Vec<u32>)>) + Send>) {
+    fn pick_picture(&self, then: crate::PixelsThen) {
         let p = self.0;
         let _ = plenty_shell::files::pick(p, &plenty_shell::files::Pick::Image, move |got| {
             then(
@@ -221,7 +221,7 @@ impl crate::AppPhone for Android<'static> {
             )
         });
     }
-    fn pick_pdf_page(&self, then: Box<dyn FnOnce(Option<(u32, u32, Vec<u32>)>) + Send>) {
+    fn pick_pdf_page(&self, then: crate::PixelsThen) {
         let p = self.0;
         let _ = plenty_shell::files::pick(
             p,

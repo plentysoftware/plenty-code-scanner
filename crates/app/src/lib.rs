@@ -71,6 +71,11 @@ pub(crate) fn icon(name: &str) -> slint::Image {
 /// The app's own icon, for the Settings header card.
 const APP_ICON: &[u8] = include_bytes!("../ui/logo.svg");
 
+/// A picture's pixels: width, height, ARGB.
+pub type Pixels = (u32, u32, Vec<u32>);
+/// What hears a picked picture's pixels.
+pub type PixelsThen = Box<dyn FnOnce(Option<Pixels>) + Send>;
+
 /// An NFC tag held to the phone, as the shell read it.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Tag {
@@ -135,11 +140,11 @@ pub trait AppPhone: Phone {
         then(None);
     }
     /// One picture through Android's photo picker: its pixels (width, height, ARGB).
-    fn pick_picture(&self, then: Box<dyn FnOnce(Option<(u32, u32, Vec<u32>)>) + Send>) {
+    fn pick_picture(&self, then: crate::PixelsThen) {
         then(None);
     }
     /// A PDF's first page as pixels (width, height, ARGB).
-    fn pick_pdf_page(&self, then: Box<dyn FnOnce(Option<(u32, u32, Vec<u32>)>) + Send>) {
+    fn pick_pdf_page(&self, then: crate::PixelsThen) {
         then(None);
     }
     /// A picture or PDF page handed in by another app (Share): its pixels, once.

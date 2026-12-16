@@ -81,16 +81,14 @@ pub fn file(
         }
         _ => {
             let (rgba, w, h) = draw::pixels(&s)?;
-            let argb: Vec<u32> = rgba
-                .chunks_exact(4)
-                .map(|p| match p {
-                    [r, g, b, a] => {
-                        (u32::from(*a) << 24)
-                            | (u32::from(*r) << 16)
-                            | (u32::from(*g) << 8)
-                            | u32::from(*b)
-                    }
-                    _ => 0,
+            let (px, _) = rgba.as_chunks::<4>();
+            let argb: Vec<u32> = px
+                .iter()
+                .map(|[r, g, b, a]| {
+                    (u32::from(*a) << 24)
+                        | (u32::from(*r) << 16)
+                        | (u32::from(*g) << 8)
+                        | u32::from(*b)
                 })
                 .collect();
             let pic = plenty_ui::picture::Picture::from_argb(w, h, argb)?;
