@@ -155,6 +155,11 @@ pub trait AppPhone: Phone {
     fn handed_text(&self) -> Option<String> {
         None
     }
+    /// Debug builds only: the code kind a shared text pretends to come from (a made-up barcode for testing, no
+    /// camera needed); None in release builds.
+    fn handed_format(&self) -> Option<String> {
+        None
+    }
     /// The phone has NFC.
     fn has_nfc(&self) -> bool {
         false

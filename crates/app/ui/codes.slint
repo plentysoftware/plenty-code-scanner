@@ -506,7 +506,9 @@ export component CodesWindow inherits PlentyWindow {
             VerticalLayout {
                 padding: 16px;
                 spacing: 10px;
+                alignment: start;
                 for it in root.pg-items: VerticalLayout {
+                    alignment: start;
                     if it.kind == 0: SectionTitle { text: it.title; }
                     if it.kind == 1: Row { label: it.title; line: it.line; value: it.value; opens: it.id != ""; clicked => { root.pg-tapped(it.id); } }
                     if it.kind == 2: Text { text: it.title; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
@@ -599,6 +601,7 @@ export component CodesWindow inherits PlentyWindow {
         background: #FFFFFF;
         VerticalLayout {
             padding: 24px;
+            padding-top: 24px + PlentyTheme.inset-top;
             spacing: 12px;
             Text { text: root.full-name; color: #000000; font-size: 1.286rem; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; }
             Image { source: root.full-picture; vertical-stretch: 1; image-fit: contain; accessible-role: image; accessible-label: root.full-name; }
