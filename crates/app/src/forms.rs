@@ -10,6 +10,7 @@ use plenty_codes::gs1::{self, CheckDigit};
 use plenty_codes::labels::{Layout, Paper};
 use plenty_codes::make::Format;
 use serde_json::Value;
+use slint::Model;
 
 use crate::{model, strings, AppPhone, CodesWindow, FormField, Ui};
 
@@ -506,6 +507,8 @@ pub fn open_site(win: &CodesWindow, st: &mut Ui, _phone: &dyn AppPhone, row: Opt
 fn show_form(win: &CodesWindow, st: &mut Ui, f: Form, title: &str) {
     win.set_fm_title(title.into());
     st.form = Some(f);
+    // a new form starts with a new list of rows; edits after that change the rows in place
+    win.set_fm_fields(model(Vec::new()));
     redraw(win, st);
     win.set_screen(8);
 }
@@ -618,7 +621,21 @@ fn redraw(win: &CodesWindow, st: &mut Ui) {
             },
         })
         .collect();
-    win.set_fm_fields(model(fields));
+    // Rows are changed in place: replacing the whole list rebuilt the box being typed in, so the keyboard
+    // closed and the cursor was lost after every letter (Pixel check, 17 Dec).
+    let rows = win.get_fm_fields();
+    let same = rows.row_count() == fields.len()
+        && fields.iter().enumerate().all(|(i, n)| {
+            rows.row_data(i)
+                .is_some_and(|r| r.key == n.key && r.kind == n.kind)
+        });
+    if same {
+        for (i, n) in fields.into_iter().enumerate() {
+            rows.set_row_data(i, n);
+        }
+    } else {
+        win.set_fm_fields(model(fields));
+    }
     win.set_fm_problem(if f.what == What::Check {
         "".into()
     } else {

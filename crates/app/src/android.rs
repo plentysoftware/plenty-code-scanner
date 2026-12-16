@@ -20,6 +20,7 @@ use crate::CodesWindow;
 static CLIENT: OnceLock<Option<Arc<Client>>> = OnceLock::new();
 /// One change at a time from the hooks (background sync, the widgets).
 static HOOKS: Mutex<()> = Mutex::new(());
+static HANDED: Mutex<Option<String>> = Mutex::new(None);
 
 const FAVOURITE: &str = "org.plentysoftware.codescanner.FavouriteWidget";
 const SCAN: &str = "org.plentysoftware.codescanner.ScanWidget";
@@ -366,8 +367,18 @@ impl crate::AppPhone for Android<'static> {
         if !FIRST.swap(false, Ordering::SeqCst) && !plenty_shell::widget::took_new_intent(self.0) {
             return None;
         }
+        // text shared in from another app (Share, or `am start` with a SEND of plain text) comes with the same new
+        // intent: kept for `handed_text`
+        if let Some(t) = plenty_shell::widget::opened_text(self.0) {
+            if let Ok(mut h) = HANDED.lock() {
+                *h = Some(t);
+            }
+        }
         plenty_shell::nfc::opened_with(self.0, codescanner_logic::APP)
             .or_else(|| plenty_shell::widget::opened_at(self.0, &[]))
+    }
+    fn handed_text(&self) -> Option<String> {
+        HANDED.lock().ok().and_then(|mut h| h.take())
     }
     fn other_sync_status(&self) -> Option<plenty_ui::settings::OtherSync> {
         let keep = sync_keep(self.0)?;
