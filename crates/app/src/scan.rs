@@ -164,7 +164,7 @@ pub fn tick(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     }
     if let Some(t) = phone.handed_text() {
         let found = plenty_codes::Code {
-            format: "QR_CODE".into(),
+            format: phone.handed_format().unwrap_or_else(|| "QR_CODE".into()),
             text: t,
         };
         crate::result::open_scanned(win, st, phone, &found, "share");

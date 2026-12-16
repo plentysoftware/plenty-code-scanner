@@ -591,6 +591,14 @@ fn redraw(win: &CodesWindow, st: &mut Ui) {
                 ));
             }
             f.problem = lines.join("\n");
+            // the Number box's label carries the answer (set before the rows are made, or it showed the last edit's)
+            if let Some(x) = f.fields.first_mut() {
+                x.label = if f.problem.is_empty() {
+                    w("cs_number")
+                } else {
+                    f.problem.clone()
+                };
+            }
         }
         What::Site(_) => {}
     }
@@ -641,15 +649,6 @@ fn redraw(win: &CodesWindow, st: &mut Ui) {
     } else {
         f.problem.as_str().into()
     });
-    if f.what == What::Check {
-        if let Some(x) = f.fields.first_mut() {
-            x.label = if f.problem.is_empty() {
-                w("cs_number")
-            } else {
-                f.problem.clone()
-            };
-        }
-    }
     win.set_fm_save(
         w(match f.what {
             What::Batch => "cs_make_sheet",

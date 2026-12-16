@@ -21,6 +21,7 @@ static CLIENT: OnceLock<Option<Arc<Client>>> = OnceLock::new();
 /// One change at a time from the hooks (background sync, the widgets).
 static HOOKS: Mutex<()> = Mutex::new(());
 static HANDED: Mutex<Option<String>> = Mutex::new(None);
+static HANDED_FORMAT: Mutex<Option<String>> = Mutex::new(None);
 
 const FAVOURITE: &str = "org.plentysoftware.codescanner.FavouriteWidget";
 const SCAN: &str = "org.plentysoftware.codescanner.ScanWidget";
@@ -374,8 +375,21 @@ impl crate::AppPhone for Android<'static> {
                 *h = Some(t);
             }
         }
+        // debug builds only (stripped from release): the mail subject of the share names the code kind to pretend
+        if cfg!(debug_assertions) {
+            if let Ok(mut f) = HANDED_FORMAT.lock() {
+                *f = plenty_shell::widget::opened_subject(self.0);
+            }
+        }
         plenty_shell::nfc::opened_with(self.0, codescanner_logic::APP)
             .or_else(|| plenty_shell::widget::opened_at(self.0, &[]))
+    }
+    fn handed_format(&self) -> Option<String> {
+        if cfg!(debug_assertions) {
+            HANDED_FORMAT.lock().ok().and_then(|mut f| f.take())
+        } else {
+            None
+        }
     }
     fn handed_text(&self) -> Option<String> {
         HANDED.lock().ok().and_then(|mut h| h.take())
