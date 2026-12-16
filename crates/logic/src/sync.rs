@@ -87,10 +87,63 @@ impl SyncSource for Source<'_> {
     }
 }
 
+/// A record's id once the phone has joined, for one made before (`crate::rekey`): a code, folder, style or count list
+/// (hex, `crate::act::next_id` with no prefix) takes the phone's prefix; the person's card (`<own id>.mycard`, `before`:
+/// this phone's own id then) becomes the person's.
+pub fn joined_id(id: &str, before: &str, person: &str, prefix: &str) -> Option<String> {
+    if id.len() >= 5
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    {
+        return Some(format!("{prefix}{id}"));
+    }
+    (!person.is_empty() && before != person && id == codescanner::model::mycard_id(before))
+        .then(|| codescanner::model::mycard_id(person))
+}
+
+/// Records made before joining take this phone's ids (`crate::rekey`); the count list being scanned into and the
+/// widget's code follow theirs.
+pub fn own_ids(k: &mut Kept, prefix: &str, person: &str) -> Result<crate::rekey::Moves, String> {
+    let before = k.state.me.clone();
+    let moves = crate::rekey::on_join(&k.store, crate::COLLECTION, prefix, |id, _| {
+        joined_id(id, &before, person, prefix)
+    })?;
+    let mut changed = false;
+    for kept in [&mut k.state.count, &mut k.state.widget_code] {
+        if let Some(to) = moves.get(kept.as_str()) {
+            *kept = to.clone();
+            changed = true;
+        }
+    }
+    if changed {
+        let _ = k.save();
+    }
+    Ok(moves)
+}
+
+/// Before the first push to a server: what's there comes down first (a paired phone's records, already sent under
+/// its prefix), then the records made before joining take this phone's ids. Nothing is sent until that's done.
+fn ready(client: &Client, k: &mut Kept) -> Result<(), String> {
+    let prefix = client.prefix().unwrap_or_default();
+    if !crate::rekey::due(&k.store, crate::COLLECTION, &prefix) {
+        return Ok(());
+    }
+    let mut report = plenty_sync::Report::default();
+    Engine::new(client, &Source(&k.store))
+        .pull(&mut report)
+        .map_err(|e| e.message)?;
+    own_ids(k, &prefix, &client.person_id().unwrap_or_default()).map(|_| ())
+}
+
 /// One round with the server: what was sent and fetched, or the problem in plain words.
 pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize, usize), String> {
     let _ = client.hello();
     let dir = k.dir().to_path_buf();
+    if let Err(e) = ready(client, k) {
+        crate::keep::SyncInfo::change(&dir, |i| i.problem = e.clone());
+        return Err(e);
+    }
     let report = match Engine::new(client, &Source(&k.store)).sync() {
         Ok(r) => r,
         Err(e) => {
@@ -115,6 +168,59 @@ pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize,
 mod tests {
     use super::*;
     use serde_json::json;
+
+    fn fields(v: Value) -> serde_json::Map<String, Value> {
+        v.as_object().cloned().unwrap()
+    }
+
+    #[test]
+    fn records_made_before_joining_sync_under_the_phones_prefix() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut k = Kept::open(dir.path()).unwrap();
+        k.put(
+            "1abcd",
+            fields(json!({"kind": "folder", "name": "Tickets"})),
+            1,
+        )
+        .unwrap();
+        k.put(
+            "2abcd",
+            fields(json!({"kind": "code", "content": "text", "format": "QR_CODE", "text": "hi", "folder": "1abcd"})),
+            1,
+        )
+        .unwrap();
+        k.put(
+            ".mycard",
+            fields(json!({"kind": "mycard", "name": "Sam"})),
+            1,
+        )
+        .unwrap();
+        k.state.widget_code = "2abcd".into();
+        let p = "dev_abcdefgh.";
+        own_ids(&mut k, p, "per_aaaaaaaa").unwrap();
+        let mut sent: Vec<String> = k
+            .store
+            .pending(crate::COLLECTION)
+            .unwrap()
+            .into_iter()
+            .map(|x| x.change.id)
+            .collect();
+        sent.sort();
+        assert_eq!(
+            sent,
+            vec![
+                format!("{p}1abcd"),
+                format!("{p}2abcd"),
+                "per_aaaaaaaa.mycard".to_string()
+            ]
+        );
+        // the code is still in its folder, still on the widget
+        assert_eq!(
+            k.fields(&format!("{p}2abcd")).unwrap()["folder"],
+            json!(format!("{p}1abcd"))
+        );
+        assert_eq!(k.state.widget_code, format!("{p}2abcd"));
+    }
 
     #[test]
     fn a_wifi_password_never_goes_to_the_server_and_stays_here() {
