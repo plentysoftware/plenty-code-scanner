@@ -50,7 +50,7 @@ component CodePicture inherits Rectangle {
     HorizontalLayout {
         alignment: center;
         padding: 12px;
-        Image { source: root.picture; width: min(root.side, parent.width - 24px); height: root.side; image-fit: contain; accessible-role: none; }
+        Image { source: root.picture; width: root.side; height: root.side; image-fit: contain; accessible-role: none; }
     }
 }
 
