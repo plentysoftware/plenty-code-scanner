@@ -354,6 +354,12 @@ pub struct Ui {
     pub(crate) pairing: more::Pairing,
     /// Write was tapped and a tag is being waited for (the outcome means nothing before that).
     pub(crate) nfc_waiting: bool,
+    /// Where the codes in `found` came from (`picture`, `share`).
+    pub(crate) found_source: String,
+    /// The page the last share opened and where it sits, so the next share replaces it.
+    pub(crate) share_page: Option<(usize, result::Pg)>,
+    /// A Home Assistant tag to send when Undo's time is up ("Send straight away"): when, and the tag.
+    pub(crate) ha_wait: Option<(i64, String)>,
 }
 
 impl Ui {
@@ -812,6 +818,9 @@ pub fn run(win: &CodesWindow, phone: Rc<dyn AppPhone>) {
         full_from: 0,
         pairing: more::Pairing::default(),
         nfc_waiting: false,
+        found_source: "picture".into(),
+        share_page: None,
+        ha_wait: None,
     }));
     words(win);
     win.set_tabs(tab_bar());
@@ -988,6 +997,11 @@ fn wire(win: &CodesWindow, st: &St, phone: &Rc<dyn AppPhone>) {
         refresh(&win, st, phone);
     });
     on!(on_undo, |win, st, phone| {
+        // "Send straight away": Undo within 5 seconds and the tag never goes
+        if st.ha_wait.take().is_some() {
+            say(&win, &w("cs_ha_not_sent"), false);
+            return;
+        }
         let ids = std::mem::take(&mut st.undo);
         codescanner_logic::act::put_back(&mut st.k, phone, &ids);
         refresh(&win, st, phone);

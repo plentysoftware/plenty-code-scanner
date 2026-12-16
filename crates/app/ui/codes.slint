@@ -290,7 +290,7 @@ export component CodesWindow inherits PlentyWindow {
             chips: root.scan-modes;
             chip <=> root.scan-mode;
             chip-chosen(i) => { root.scan-mode-chosen(i); }
-            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/flash-always.svg"); label: root.w-torch; clicked => { root.torch-tapped(); } }
+            if root.cam-allowed: IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/flash-always.svg"); label: root.w-torch; clicked => { root.torch-tapped(); } }
             IconButton { icon: @image-url("icons/scan-picture.svg"); label: root.w-picture; clicked => { root.picture-tapped(); } }
             IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.menu-opened(); } }
             IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.settings-opened(); } }
@@ -339,7 +339,8 @@ export component CodesWindow inherits PlentyWindow {
                         Text { text: root.cam-ask-line; color: #FFFFFF; font-size: 1rem; horizontal-alignment: center; wrap: word-wrap; }
                         Button { label: root.cam-allow; main: true; clicked => { root.cam-allow-tapped(); } }
                     }
-                    VerticalLayout {
+                    // without the camera, only the explanation shows (no torch, zoom or "Point at a barcode")
+                    if root.cam-allowed: VerticalLayout {
                         alignment: end;
                         padding: 12px;
                         spacing: 8px;
@@ -564,7 +565,9 @@ export component CodesWindow inherits PlentyWindow {
                 for f[i] in root.fm-fields: VerticalLayout {
                     spacing: 6px;
                     alignment: start;
-                    if f.kind == 0 || f.kind == 1 || f.kind == 7: TextBox {
+                    // 8: several lines (Batch make's list, one code a line)
+                    if f.kind == 0 || f.kind == 1 || f.kind == 7 || f.kind == 8: TextBox {
+                        long: f.kind == 8;
                         label: f.label;
                         hint: f.hint;
                         text: f.value;

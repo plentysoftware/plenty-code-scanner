@@ -74,6 +74,119 @@ pub fn open_scanned(
         crate::say(win, &w("cs_seen_before"), false);
     }
     open(win, st, phone, pg);
+    if let Content::HaTag(tag) = content::read(&c.format, &c.text) {
+        ha_straight_away(win, st, phone, tag);
+    }
+}
+
+/// Text shared in from another app: one code opens its result; two or more codes, one a line, are listed as several
+/// codes in one picture are (`codescanner::history::shared_codes`).
+pub fn open_shared(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str, format: &str) {
+    let mut codes: Vec<plenty_codes::Code> = codescanner::history::shared_codes(text)
+        .into_iter()
+        .map(|t| plenty_codes::Code {
+            format: format.to_string(),
+            text: t,
+        })
+        .collect();
+    match codes.len() {
+        0 => {}
+        1 => {
+            if let Some(c) = codes.pop() {
+                open_scanned(win, st, phone, &c, "share");
+            }
+        }
+        _ => {
+            for c in &mut codes {
+                c.format = "QR_CODE".into();
+            }
+            st.found = codes;
+            st.found_source = "share".into();
+            open(win, st, phone, Pg::Found);
+        }
+    }
+}
+
+/// After a share: the page it opened replaces the one the last share opened (Back goes to where the app was, not
+/// through earlier shares), and is noted for the next one. Nothing opened, nothing changes.
+pub fn after_share(st: &mut Ui, before: usize) {
+    if st.pages.len() <= before {
+        return;
+    }
+    if let Some((i, pg)) = st.share_page.take() {
+        if i < before && st.pages.get(i) == Some(&pg) {
+            for _ in i..before {
+                st.pages.remove(i);
+            }
+        }
+    }
+    let top = st.pages.len().saturating_sub(1);
+    st.share_page = st.pages.last().cloned().map(|p| (top, p));
+}
+
+/// The Home Assistant tag a code's text is, if it is one.
+fn ha_tag(text: &str) -> Option<String> {
+    match content::read("QR_CODE", text) {
+        Content::HaTag(t) => Some(t),
+        _ => None,
+    }
+}
+
+/// "Send straight away" (handover §8): on a phone joined to Plenty Connect, "Sent to Home Assistant" with Undo, and
+/// the tag goes 5 seconds later unless Undo is tapped. Not joined, nothing is sent (the result's card says why).
+fn ha_straight_away(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, tag: String) {
+    if st.k.text("codes.ha.mode") != "send" || crate::joined(phone).is_none() {
+        return;
+    }
+    st.ha_wait = Some((phone.now() + 5_000, tag));
+    crate::say(win, &w("cs_ha_sent"), true);
+}
+
+/// Sends a Home Assistant tag through Plenty Connect (`POST /api/v1/ha/tag`, the server's `ha-tags`), off the
+/// screen's thread, and says how it went (`quiet`: "Sent" was already said). Not joined, nothing is sent.
+pub fn send_ha(win: &CodesWindow, phone: &dyn AppPhone, tag: String, quiet: bool) {
+    let Some(client) = phone.client().filter(|c| c.is_joined()) else {
+        let said = format!("{}. {}", w("cs_ha_needs"), w("cs_ha_join"));
+        crate::say(win, &said, false);
+        return;
+    };
+    if !quiet {
+        crate::say(win, &w("cs_ha_sending"), false);
+    }
+    std::thread::spawn(move || {
+        let body = serde_json::json!({ "tag": tag });
+        let said = match client.call("POST", "/api/v1/ha/tag", Some(&body)) {
+            Ok(_) if quiet => None,
+            Ok(_) => Some(w("cs_ha_sent")),
+            // a server from before Plenty Connect 0.33.0 has no tag call
+            Err(e) if e.status == 404 => Some(w("cs_ha_old_server")),
+            Err(e) if !e.message.is_empty() => Some(e.message),
+            Err(_) => Some(w("cs_ha_failed")),
+        };
+        if let Some(said) = said {
+            crate::later(move |win, _, _| crate::say(win, &said, false));
+        }
+    });
+}
+
+/// What a result says about a Home Assistant tag: who it goes as, or that it needs Plenty Connect. Gives the main
+/// button's words (Send to Home Assistant, when joined).
+fn ha_items(phone: &dyn AppPhone, items: &mut Vec<PageItem>) -> String {
+    match crate::joined(phone) {
+        Some((_, name)) => {
+            let as_who = if name.is_empty() {
+                w("cs_ha_note")
+            } else {
+                fill("cs_ha_as", &[&name])
+            };
+            items.push(item(2, "", &as_who, "", ""));
+            w("cs_ha_send")
+        }
+        None => {
+            items.push(item(3, "", &w("cs_ha_needs"), &w("cs_ha_join"), ""));
+            String::new()
+        }
+    }
 }
 
 /// A tag held to the phone: what's on it.
@@ -106,7 +219,11 @@ pub fn open_tag(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, tag: &crat
     if texts.is_empty() {
         facts.push((w("cs_on_tag"), w("cs_tag_empty")));
     }
+    let ha = texts.iter().find_map(|t| ha_tag(t.as_str()));
     open(win, st, phone, Pg::Tag(facts, texts));
+    if let Some(tag) = ha {
+        ha_straight_away(win, st, phone, tag);
+    }
 }
 
 fn code_of(st: &Ui, p: &Pg) -> Option<(Option<String>, Code)> {
@@ -178,7 +295,12 @@ pub fn show(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 ));
             }
             main = fill("cs_keep_all", &[&st.found.len().to_string()]);
-            (w("cs_scan_picture"), String::new())
+            let title = if st.found_source == "share" {
+                "cs_shared_in"
+            } else {
+                "cs_scan_picture"
+            };
+            (w(title), String::new())
         }
         Pg::Folders => {
             let counts = codescanner::history::folder_counts(&st.k.codes());
@@ -212,6 +334,9 @@ pub fn show(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
         Pg::Tag(facts, texts) => {
             for (a, b) in facts {
                 items.push(item(1, "", a, "", b));
+            }
+            if texts.iter().any(|t| ha_tag(t.as_str()).is_some()) {
+                main = ha_items(phone, &mut items);
             }
             for (i, t) in texts.iter().enumerate() {
                 let (kind, title) = codescanner::kinds::describe("QR_CODE", t);
@@ -426,13 +551,13 @@ fn code_page(
         Content::Product(n) | Content::Isbn(n) => {
             items.push(item(1, "", &w("cs_number"), "", &n));
             if let Some(p) = plenty_codes::gs1::prefix(&n) {
-                items.push(item(
-                    1,
-                    "",
-                    &w("cs_registered"),
-                    codescanner::words::prefix_use(p.used_for),
-                    p.place,
-                ));
+                let used_for = codescanner::words::prefix_use(p.used_for);
+                // a book's or a magazine's prefix (978, 979, 977) says what it is, not a country
+                if p.place.is_empty() {
+                    items.push(item(1, "", &w("cs_used_for"), "", used_for));
+                } else {
+                    items.push(item(1, "", &w("cs_registered"), used_for, p.place));
+                }
             }
             for s in codescanner::lookups::to_ask(&c.content, |k| st.k.on(k)) {
                 let key = format!("{}:{n}", s.key());
@@ -487,7 +612,7 @@ fn code_page(
         }
         Content::HaTag(t) => {
             items.push(item(1, "", &w("cs_ha_tag"), "", &t));
-            items.push(item(2, "", &w("cs_ha_note"), "", ""));
+            main = ha_items(phone, items);
         }
         Content::Text(t) => {
             items.push(item(3, "", &w("cs_text"), "", &t));
@@ -612,7 +737,8 @@ pub fn tapped(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
                     .ok()
                     .and_then(|i| st.found.get(i).cloned());
                 if let Some(c) = c {
-                    open_scanned(win, st, phone, &c, "picture");
+                    let source = st.found_source.clone();
+                    open_scanned(win, st, phone, &c, &source);
                 }
             } else if let Some(fid) = other.strip_prefix("folder:") {
                 let names = vec![w("cs_rename"), w("cs_move_to_bin")];
@@ -715,7 +841,7 @@ pub fn main_tapped(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 let scan = codescanner::history::Scan {
                     format: c.format.clone(),
                     text: c.text.clone(),
-                    source: "picture".into(),
+                    source: st.found_source.clone(),
                 };
                 act::scanned(&mut st.k, phone, &crate::prefix(phone), &scan);
             }
@@ -737,6 +863,11 @@ pub fn main_tapped(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 .map(|(n, t)| (n, "text/csv".into(), t.into_bytes()))
                 .collect();
             let _ = phone.share_files(&files);
+        }
+        Some(Pg::Tag(_, texts)) => {
+            if let Some(tag) = texts.iter().find_map(|t| ha_tag(t.as_str())) {
+                send_ha(win, phone, tag, false);
+            }
         }
         Some(Pg::Write(text)) => {
             phone.nfc_write(&ndef_for(&text), st.scan.paused);
@@ -817,7 +948,7 @@ fn act_on(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, c: &Code) {
         )),
         Content::Phone(n) => phone.open_link(&format!("tel:{n}")),
         Content::Place(p) => phone.open_link(&format!("geo:{},{}", p.lat, p.lon)),
-        Content::HaTag(_) => crate::say(win, &w("cs_ha_note"), false),
+        Content::HaTag(t) => send_ha(win, phone, t, false),
         _ => {
             let names: Vec<String> = st.k.sites().into_iter().map(|(_, s)| s.name).collect();
             crate::choose(win, st, "search", &w("cs_search"), names, 0);
