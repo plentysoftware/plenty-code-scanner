@@ -17,3 +17,5 @@ rootProject.name = "plenty-code-scanner"
 include(":app")
 include(":shell")
 project(":shell").projectDir = file("../plenty-core/crates/plenty-shell/android")
+include(":shell-camera")
+project(":shell-camera").projectDir = file("../plenty-core/crates/plenty-shell/android-camera")
