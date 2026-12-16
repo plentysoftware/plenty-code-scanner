@@ -21,6 +21,10 @@ static CLIENT: OnceLock<Option<Arc<Client>>> = OnceLock::new();
 /// One change at a time from the hooks (background sync, the widgets).
 static HOOKS: Mutex<()> = Mutex::new(());
 static HANDED: Mutex<Option<String>> = Mutex::new(None);
+/// The test build (`org.plentysoftware.codescanner.debug`): release builds never read the shared subject.
+fn is_test_build(phone: &plenty_shell::phone::Phone) -> bool {
+    plenty_shell::phone::package(phone).is_some_and(|p| p.ends_with(".debug"))
+}
 static HANDED_FORMAT: Mutex<Option<String>> = Mutex::new(None);
 
 const FAVOURITE: &str = "org.plentysoftware.codescanner.FavouriteWidget";
@@ -375,8 +379,8 @@ impl crate::AppPhone for Android<'static> {
                 *h = Some(t);
             }
         }
-        // debug builds only (stripped from release): the mail subject of the share names the code kind to pretend
-        if cfg!(debug_assertions) {
+        // debug builds only (release builds don't read it): the mail subject of the share names the code kind to pretend
+        if is_test_build(self.0) {
             if let Ok(mut f) = HANDED_FORMAT.lock() {
                 *f = plenty_shell::widget::opened_subject(self.0);
             }
@@ -385,7 +389,7 @@ impl crate::AppPhone for Android<'static> {
             .or_else(|| plenty_shell::widget::opened_at(self.0, &[]))
     }
     fn handed_format(&self) -> Option<String> {
-        if cfg!(debug_assertions) {
+        if is_test_build(self.0) {
             HANDED_FORMAT.lock().ok().and_then(|mut f| f.take())
         } else {
             None
