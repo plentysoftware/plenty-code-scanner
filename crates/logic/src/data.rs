@@ -29,11 +29,13 @@ pub fn backup_name(phone: &dyn Phone) -> String {
 
 /// Codes' backup: every record (with its id, share and whether it's in the bin) and the settings.
 pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
+    // the bin's records go too (store.list leaves them out), marked as deleted
     let records: Vec<Value> = k
         .store
         .list(COLLECTION)
         .unwrap_or_default()
         .into_iter()
+        .chain(k.store.bin(COLLECTION).unwrap_or_default())
         .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "data": s.data}))
         .collect();
     let data = serde_json::to_vec(&json!({"collection": COLLECTION, "records": records}))
@@ -250,5 +252,29 @@ mod tests {
         assert_eq!(k3.codes().len(), 1);
         assert!(history_csv(&k, &phone).contains("hello"));
         assert!(restore(&mut k3, &phone, b"not a zip").is_err());
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = Fake::new(dir.path());
+        let mut k = Kept::open(dir.path()).unwrap();
+        crate::act::save_made(&mut k, &phone, "", None, "QR_CODE", "kept", "Kept", None).unwrap();
+        let gone = crate::act::save_made(&mut k, &phone, "", None, "QR_CODE", "gone", "Gone", None)
+            .unwrap();
+        assert_eq!(crate::act::to_bin(&mut k, &phone, &[gone.clone()]), 1);
+        assert_eq!(k.bin().len(), 1);
+        let zip = backup(&k, &phone).unwrap();
+        let other = tempfile::tempdir().unwrap();
+        let mut k2 = Kept::open(other.path()).unwrap();
+        assert_eq!(
+            restore(&mut k2, &phone, &zip).unwrap(),
+            2,
+            "the bin's code too"
+        );
+        let bin = k2.bin();
+        assert_eq!(bin.len(), 1, "the binned code is back in the bin");
+        assert_eq!(bin[0].0, gone);
+        assert_eq!(k2.codes().len(), 1, "and not in History");
     }
 }
