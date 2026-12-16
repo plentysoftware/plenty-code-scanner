@@ -5,6 +5,7 @@ _Branch `rust`. Version 0.1.0 (beta), VERSION_CODE 1, a new app in Rust on Plent
 ## Where it's at (17 December 2026, part A in progress)
 
 - **Done:** the outline (`docs/outlines/`); the engine `crates/codescanner` with 23 tests, green on GitHub (records, History, batch, count lists, the Wi-Fi rule, lookups, search sites, settings, JSON/CSV, words); Plenty Core's pieces on `codes-core` (plenty-codes: content, gs1, make, draw, link, ndef, labels, reader; shell: any NFC tag, `handoff`, `screen::allow_while`, NFC and Wi-Fi settings pages; the `code-scan` icon); `android/` (manifest, widgets, tile, four shortcuts, `proguard-rules.pro`) and `release.yml` (signed APKs, GitHub release, plenty-fdroid told).
+- **Green on GitHub (17 Dec):** app `rust` 8575b7c (Build), Core `codes-core` 852d773 (Check, scan-back tests included).
 - **Not yet:** `crates/logic` and `crates/app` (every screen), so Build runs only the engine's stage; Plenty Connect (`codes`, `ha-tags`).
 
 ## Next (part A, in order)
@@ -18,7 +19,7 @@ _Branch `rust`. Version 0.1.0 (beta), VERSION_CODE 1, a new app in Rust on Plent
 
 - 17 Dec: Restock's "Open in Restock" and Show Restock are built hidden (no Restock door yet; answer S1).
 - 17 Dec: Core work goes into the existing `plenty-codes` crate as modules, not new crates (no clashing names).
-- 17 Dec: Wi-Fi passwords (C2): Core has no key shared by one person's devices yet, so a synced Wi-Fi code goes without its password (the phone keeps it); with a key it's sealed (`wifi::for_sync`). Asked of the Plenty Core chat.
+- 17 Dec: Wi-Fi passwords (C2): Core has no silent key shared by one person's devices yet (Bookmarks' `plenty_crypto::container` needs a password typed once per phone), so a synced Wi-Fi code goes without its password (the phone keeps it); with a key it's sealed (`wifi::for_sync`). Asked of the Plenty Core chat.
 - 17 Dec: the look-alike check and Codes' tracking list live in `plenty_codes::link`; the list moves to `plenty_links::clean` (Bookmarks' branch) once both are on main.
 - 17 Dec: pixels for PNG/JPEG and the scan-back check come from our SVG through resvg (already in every app through Slint), not a second drawing.
 - 17 Dec: a bare 10-digit number reads as an ISBN only with "ISBN", hyphens or an X (it's more often a phone number).
