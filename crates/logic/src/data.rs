@@ -262,7 +262,10 @@ mod tests {
         crate::act::save_made(&mut k, &phone, "", None, "QR_CODE", "kept", "Kept", None).unwrap();
         let gone = crate::act::save_made(&mut k, &phone, "", None, "QR_CODE", "gone", "Gone", None)
             .unwrap();
-        assert_eq!(crate::act::to_bin(&mut k, &phone, &[gone.clone()]), 1);
+        assert_eq!(
+            crate::act::to_bin(&mut k, &phone, std::slice::from_ref(&gone)),
+            1
+        );
         assert_eq!(k.bin().len(), 1);
         let zip = backup(&k, &phone).unwrap();
         let other = tempfile::tempdir().unwrap();
