@@ -257,7 +257,7 @@ fn feedback(st: &Ui, phone: &dyn AppPhone) {
 
 /// Picks a picture (or a PDF page) and reads every code in it.
 pub fn pick_picture(phone: &dyn AppPhone, pdf: bool) {
-    let then: Box<dyn FnOnce(Option<(u32, u32, Vec<u32>)>) + Send> = Box::new(move |got| {
+    let then: crate::PixelsThen = Box::new(move |got| {
         let Some((wd, ht, px)) = got else { return };
         crate::later(move |win, st, phone| read_picture(win, st, phone, wd, ht, &px));
     });

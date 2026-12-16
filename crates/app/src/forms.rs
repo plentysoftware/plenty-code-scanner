@@ -133,9 +133,7 @@ fn made(f: &Form) -> Result<(String, String), String> {
     let t = match kind.as_str() {
         "link" => {
             let l = f.get("link");
-            if l.contains("://") {
-                l
-            } else if l.is_empty() {
+            if l.contains("://") || l.is_empty() {
                 l
             } else {
                 format!("https://{l}")
