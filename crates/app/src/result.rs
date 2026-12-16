@@ -612,7 +612,7 @@ fn code_page(
         }
         Content::HaTag(t) => {
             items.push(item(1, "", &w("cs_ha_tag"), "", &t));
-            main = ha_items(phone, items);
+            main.push_str(&ha_items(phone, items));
         }
         Content::Text(t) => {
             items.push(item(3, "", &w("cs_text"), "", &t));
