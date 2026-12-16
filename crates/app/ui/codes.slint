@@ -394,6 +394,7 @@ export component CodesWindow inherits PlentyWindow {
                 VerticalLayout {
                     padding: 16px;
                     spacing: 8px;
+                    alignment: start;
                     if root.folder-chips.length > 0 && !root.selecting: HorizontalLayout {
                         spacing: 8px;
                         alignment: start;
@@ -402,12 +403,14 @@ export component CodesWindow inherits PlentyWindow {
                     if root.rows.length == 0: VerticalLayout {
                         padding: 24px;
                         spacing: 12px;
+                        alignment: start;
                         Text { text: root.nothing-yet; color: PlentyTheme.text; font-size: 1.286rem; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; }
                         Text { text: root.nothing-yet-line; color: PlentyTheme.quiet; font-size: 1rem; horizontal-alignment: center; wrap: word-wrap; }
                         Button { label: root.scan-a-code; main: true; clicked => { root.tab-chosen(0); } }
                     }
                     for r in root.rows: VerticalLayout {
                         spacing: 6px;
+                        alignment: start;
                         if r.first-of-day: SectionTitle { text: r.day; }
                         Rectangle {
                             min-height: max(64px, PlentyTheme.touch);
@@ -555,8 +558,10 @@ export component CodesWindow inherits PlentyWindow {
             VerticalLayout {
                 padding: 16px;
                 spacing: 12px;
+                alignment: start;
                 for f[i] in root.fm-fields: VerticalLayout {
                     spacing: 6px;
+                    alignment: start;
                     if f.kind == 0 || f.kind == 1 || f.kind == 7: TextBox {
                         label: f.label;
                         hint: f.hint;
