@@ -342,6 +342,8 @@ pub struct Ui {
     pub(crate) pages: Vec<result::Pg>,
     /// The form open.
     pub(crate) form: Option<forms::Form>,
+    /// The form was opened from Settings (My card, a search site), so leaving it goes back there.
+    pub(crate) form_from_settings: bool,
     /// What a choice (dialog 1), a line to type (8) or a question (9) is for.
     pub(crate) asking: String,
     /// The codes found in a picture.
@@ -874,6 +876,7 @@ pub fn run(win: &CodesWindow, phone: Rc<dyn AppPhone>) {
         hist: tabs::History::default(),
         pages: Vec::new(),
         form: None,
+        form_from_settings: false,
         asking: String::new(),
         found: Vec::new(),
         private_open: false,

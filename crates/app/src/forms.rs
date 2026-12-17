@@ -522,6 +522,10 @@ pub fn open_site(win: &CodesWindow, st: &mut Ui, _phone: &dyn AppPhone, row: Opt
 
 fn show_form(win: &CodesWindow, st: &mut Ui, f: Form, title: &str) {
     win.set_fm_title(title.into());
+    // a form opened over another form (Design) keeps where the first came from
+    if win.get_screen() != 8 {
+        st.form_from_settings = win.get_screen() == 1;
+    }
     st.form = Some(f);
     // a new form starts with a new list of rows; edits after that change the rows in place
     win.set_fm_fields(model(Vec::new()));
@@ -1045,13 +1049,15 @@ fn leave(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     ) {
         phone.allow_screenshots(false);
     }
-    if matches!(
-        f,
-        Some(Form {
-            what: What::Site(_),
-            ..
-        })
-    ) {
+    if std::mem::take(&mut st.form_from_settings)
+        || matches!(
+            f,
+            Some(Form {
+                what: What::Site(_),
+                ..
+            })
+        )
+    {
         win.set_screen(1);
         crate::show_settings(win, st, phone);
         return;
