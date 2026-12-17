@@ -82,7 +82,7 @@ None.
 - `031.png` sideways: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
 - `032.png` sideways: Settings › Scanning › Code 39 (switched)
-  - Code 39: switched on, then back
+  - Code 39: switched (no change shown), then back
 - `033.png` sideways: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
 - `034.png` sideways: Settings › Scanning › Codabar (switched)
@@ -90,13 +90,13 @@ None.
 - `035.png` sideways: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
 - `036.png` sideways: Settings › Scanning › GS1 DataBar (read only) (switched)
-  - GS1 DataBar (read only): switched (no change shown), then back
+  - GS1 DataBar (read only): switched on, then back
 - `037.png` sideways: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `038.png` sideways: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
 - `039.png` sideways: Settings › Scanning › Warn when scanned before (switched)
-  - Warn when scanned before: switched on, then back
+  - Warn when scanned before: switched (no change shown), then back
 - `040.png` sideways: Settings › Results
   - Results: opened Results
 - `041.png` sideways: Settings › Results › Take tracking off links (switched)
