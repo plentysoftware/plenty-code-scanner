@@ -1,17 +1,15 @@
-# screens-rust-large-text: failure
+# screens-rust-large-text: success
 
 - commit: 0343f41d7bdcf4234ddbc36509f036329f96eeda
 - ref: rust
 - run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/49967437718
-- time: 2026-12-17T03:29:34Z
+- time: 2026-12-17T04:41:18Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-Note: Recompile with -Xlint:deprecation for details.
-
 > Task :shell-camera:generateDebugAssets UP-TO-DATE
 > Task :shell-camera:bundleLibCompileToJarDebug
 > Task :shell-camera:mergeDebugAssets
@@ -130,4 +128,6 @@ For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/comman
 BUILD SUCCESSFUL in 1m 26s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+made-up person seeded and screenshots allowed (files/rust: 2 files)
+81 screenshots, 0 problems: out/report.md
 ```

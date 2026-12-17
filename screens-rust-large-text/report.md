@@ -174,5 +174,13 @@ None.
   - Address in the code: switched on, then back
 - `077.png` large-text: Settings › Making codes › My card › Show full screen
   - Show full screen: opened Brightness turned up · Tap to close
-  - (came back to Scan, not Making codes)
-  - (came back to , not Settings)
+- `078.png` large-text: Settings › Making codes › Paper, A4 (over the page)
+  - Paper, A4: opened a dialog
+- `079.png` large-text: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+  - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
+- `080.png` large-text: Settings › NFC
+  - NFC: opened NFC
+- `081.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
