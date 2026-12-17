@@ -1,21 +1,20 @@
-# screens-rust-dark: cancelled
+# screens-rust-dark: success
 
-- commit: 8ea256f03b9a26b67b52e656b55521d9d443e5bd
+- commit: 2b198d6975bcdf6497ae4eab630b9fa32773102f
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50001421366
-- time: 2026-12-17T07:45:02Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50003484542
+- time: 2026-12-17T08:24:38Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+> Task :shell-camera:generateDebugAssets UP-TO-DATE
 > Task :shell-camera:bundleLibCompileToJarDebug
-> Task :shell:mergeDebugAssets
+> Task :shell-camera:mergeDebugAssets
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
-> Task :shell-camera:generateDebugAssets UP-TO-DATE
-> Task :shell-camera:mergeDebugAssets
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:generateDebugGlobalSynthetics
@@ -25,27 +24,27 @@
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell-camera:bundleLibRuntimeToDirDebug
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :app:mergeExtDexDebug
 > Task :shell:writeDebugAarMetadata
 > Task :shell-camera:writeDebugAarMetadata
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
-> Task :app:mergeExtDexDebug
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
+> Task :app:mergeLibDexDebug
 > Task :shell-camera:extractDeepLinksDebug
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-code-scanner/plenty-code-scanner/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
-> Task :app:mergeLibDexDebug
 > Task :shell-camera:processDebugManifest
 > Task :shell:mapDebugSourceSetPaths
+> Task :app:mergeDebugResources
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
@@ -66,8 +65,8 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 
 > Task :app:processDebugManifest
 > Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
 > Task :shell-camera:mapDebugSourceSetPaths
+> Task :shell:compileDebugLibraryResources
 > Task :shell-camera:compileDebugLibraryResources
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
@@ -116,7 +115,7 @@ Unable to strip the following libraries, packaging them as they are: libimage_pr
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797492811801.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797493683405.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-code-scanner/plenty-code-scanner/android/build/reports/problems/problems-report.html
 
@@ -126,8 +125,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 46s
+BUILD SUCCESSFUL in 1m 56s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
+90 screenshots, 0 problems: out/report.md
 ```
