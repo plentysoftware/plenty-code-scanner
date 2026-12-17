@@ -248,7 +248,7 @@
   "cs_ha_not_sent": "Not sent",
   "cs_ha_needs": "Home Assistant tags go through Plenty Connect",
   "cs_ha_join": "Join a Plenty Connect server whose admin allows them. Nothing was sent.",
-  "cs_ha_old_server": "This Plenty Connect server can't pass on Home Assistant tags yet. It needs Plenty Connect 0.33.0 or newer.",
+  "cs_ha_old_server": "This Plenty Connect server can't pass on Home Assistant tags yet. It needs Plenty Connect 0.34.0 or newer.",
   "cs_ha_failed": "It couldn't be sent to Home Assistant. Try again in a moment.",
   "cs_has_note": "Has a note",
   "cs_hidden": "Hidden network",

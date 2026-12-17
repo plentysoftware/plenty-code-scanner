@@ -2,6 +2,9 @@
 
 _Branch `rust`. Version 0.1.0 (beta), VERSION_CODE 1, a new app in Rust on Plenty Core. Under 40 lines._
 
+## Release 0.1.0 (17 Dec)
+- **0.1.0 (beta) released from `rust` to `main` at Declan's word, without the phone click-check** (Declan checks after release; list under Decisions). Release note: `.github/release-note.md` (Plenty Core 0.31.1; says it isn't checked on a real phone yet and that the Wi-Fi password lock needs a second phone). The Home Assistant "old server" words now name Plenty Connect 0.34.0 (where `ha-tags` shipped; they said 0.33.0).
+
 ## Part B, the Pixel 9a check (17 Dec; debug builds, no camera, no pickers)
 - **On Plenty Core 0.31.1 (17 Dec):** the `plenty-core` submodule is at the released `v0.31.1` (488bed2; a text box opens the keyboard only on a tap), not this app's own Core branch; 0.30.0's changes are in (Help's Plenty Software row answered with `Tapped::Open`, privacy and export at their defaults, Slint's private keyboard patch after the download); the Screens check uses the submodule's own `tools/screens.py` (it carries on after a form's Save) instead of the `screens-tool` branch's. Gradle gets 4 GB on GitHub on the command line (with `-p android` it never read the repo's `gradle.properties`, so packaging ran on the 512 MB default and sometimes ran out). The bin in backups is Plenty Core's `plenty_store::binfile` (`bin.json`); a backup made before still brings its bin back (tests). The Wi-Fi password lock is Plenty Core's `plenty_crypto::container::Lock` (the same format: locks already kept still open, test added). `rust` 2b198d6: Build 50003484532 and Screens 50003484542 green (90 pictures on the phone).
 
@@ -51,6 +54,8 @@ _Branch `rust`. Version 0.1.0 (beta), VERSION_CODE 1, a new app in Rust on Plent
 - 17 Dec, Declan: **Home Assistant gets its own `tag_scanned` event.** Confirmed in Plenty Connect's `codes-connect` (PR #8, b7a6df8, `server/src/ha.rs` `app_tag`): `POST /api/events/tag_scanned` with `tag_id`, the person and the phone, so existing tag automations work. No change needed.
 - 17 Dec, Declan: **every app's backup carries the bin.** Codes' already did (records marked deleted); now each keeps the day it was deleted (`deletedAt`), so its 30 days run on, and what has waited 30 days stays out.
 - 17 Dec, Declan: Screens pictures keep showing the app already set up for first open; the privacy round's design calls are accepted as in Plenty Core's STATUS.
+
+- 17 Dec: **released without the phone click-check at Declan's word; he checks after release.** Click-test list left to do: live camera scanning (one code, Keep scanning, Count, torch, zoom, the other camera) and rxing's speed; Scan a picture, a PDF page and the clipboard; reading and writing a real NFC tag; App lock with a PIN, pattern and fingerprint; Join Wi-Fi, Add to contacts, Add to calendar, Open in maps, Call; Save, Share and Export through Android's pickers; the widgets and tile on the home screen; a lookup switched on; a Home Assistant tag, joined and not (Send straight away and Undo); a share of two links; Batch make's list; the beep; the Wi-Fi password lock set on one phone and typed on a second (needs a second Android device).
 
 ## Held
 
