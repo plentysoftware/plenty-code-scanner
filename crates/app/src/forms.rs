@@ -99,6 +99,8 @@ pub struct Form {
     what: What,
     fields: Vec<Field>,
     dirty: bool,
+    /// The rows and the design as the form opened (or was last saved): Back asks only when they differ.
+    start: Option<(Vec<Field>, Design)>,
     problem: String,
     design: Design,
     parent: Option<Box<Form>>,
@@ -222,6 +224,7 @@ pub fn tile(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str) {
                     what: What::Check,
                     fields: vec![f_number("number", "cs_number", "")],
                     dirty: false,
+                    start: None,
                     problem: String::new(),
                     design: Design::default(),
                     parent: None,
@@ -326,6 +329,7 @@ fn open_make(
         what: What::Make(format.into(), kind.into(), id),
         fields,
         dirty: false,
+        start: None,
         problem: String::new(),
         design,
         parent: None,
@@ -380,6 +384,7 @@ pub fn open_card(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
         what: What::Card,
         fields,
         dirty: false,
+        start: None,
         problem: String::new(),
         design: Design::default(),
         parent: None,
@@ -455,6 +460,7 @@ fn open_batch(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
         what: What::Batch,
         fields,
         dirty: false,
+        start: None,
         problem: String::new(),
         design: Design::default(),
         parent: None,
@@ -500,6 +506,7 @@ pub fn open_site(win: &CodesWindow, st: &mut Ui, _phone: &dyn AppPhone, row: Opt
         what: What::Site(row),
         fields,
         dirty: false,
+        start: None,
         problem: String::new(),
         design: Design::default(),
         parent: None,
@@ -519,6 +526,12 @@ fn show_form(win: &CodesWindow, st: &mut Ui, f: Form, title: &str) {
     // a new form starts with a new list of rows; edits after that change the rows in place
     win.set_fm_fields(model(Vec::new()));
     redraw(win, st);
+    // as it opened, once drawn (the drawing fills in rows worked out from the others)
+    if let Some(f) = st.form.as_mut() {
+        if f.start.is_none() {
+            f.start = Some((f.fields.clone(), f.design.clone()));
+        }
+    }
     win.set_screen(8);
 }
 
@@ -775,6 +788,7 @@ pub fn button(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) {
                 what: What::Design,
                 fields,
                 dirty: false,
+                start: None,
                 problem: String::new(),
                 design: d,
                 parent: Some(Box::new(f)),
@@ -914,6 +928,7 @@ pub fn save(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
             act::save_card(&mut st.k, phone, &card);
             if let Some(x) = st.form.as_mut() {
                 x.dirty = false;
+                x.start = Some((x.fields.clone(), x.design.clone()));
             }
             crate::say(win, &w("cs_saved"), false);
         }
@@ -991,7 +1006,9 @@ pub fn back(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
         win.set_screen(0);
         return;
     };
-    if f.dirty && !matches!(f.what, What::Batch | What::Check | What::Design) {
+    // changed and then put back as it was (a switch turned on and off again) isn't a change
+    let changed = f.dirty && f.start.as_ref() != Some(&(f.fields.clone(), f.design.clone()));
+    if changed && !matches!(f.what, What::Batch | What::Check | What::Design) {
         crate::ask(
             win,
             st,
