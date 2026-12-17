@@ -45,6 +45,10 @@ _Branch `rust`. Version 0.1.0 (beta), VERSION_CODE 1, a new app in Rust on Plent
 - 17 Dec: Save and Share use Android's share sheet (Save to Files is in it) rather than a folder picker in 0.1.0; the file kind and size come from Settings › Making codes.
 - 17 Dec: History's select starts from ⋮ › Select (tap to choose), so holding never also taps.
 - 17 Dec: Plenty Connect's tag call fires Home Assistant's own `tag_scanned` event (so existing tag automations work); the handover's `plenty_tag_scanned` can be added if wanted.
+- 17 Dec, Declan ("all yes"): **Wi-Fi passwords sync through Plenty Connect sealed with a password typed once on each phone** (as Bookmarks' locked folders). Built on `rust` 9902317: Settings › Privacy and security › **Wi-Fi passwords on Plenty Connect** (joined only). The first phone sets the password (6 or more characters, PBKDF2 600,000 rounds); a lock (salt, rounds, a check, never the key) goes beside the codes as the person's private `<person>.wifilock` record, the key is kept under this phone's Keystore (`plenty_codes_wifi`), and every Wi-Fi code is sent again with its password sealed (AES-256-GCM, `codescanner::wifi::for_sync`). Each other phone types the same password once; codes that came sealed (kept sealed until then) open. The lock is Plenty Core's `container::Lock` format, written in `codescanner::wifi` because this app's Core (`codes-core`) predates `container`; take Core's when Codes moves to Core 0.30.x. Until the password is set, a Wi-Fi password stays on the phone (and goes to paired phones), as before. Phone check to do: set on one phone, type on a second (needs a second Android device).
+- 17 Dec, Declan: **Home Assistant gets its own `tag_scanned` event.** Confirmed in Plenty Connect's `codes-connect` (PR #8, b7a6df8, `server/src/ha.rs` `app_tag`): `POST /api/events/tag_scanned` with `tag_id`, the person and the phone, so existing tag automations work. No change needed.
+- 17 Dec, Declan: **every app's backup carries the bin.** Codes' already did (records marked deleted); now each keeps the day it was deleted (`deletedAt`), so its 30 days run on, and what has waited 30 days stays out.
+- 17 Dec, Declan: Screens pictures keep showing the app already set up for first open; the privacy round's design calls are accepted as in Plenty Core's STATUS.
 
 ## Held
 
@@ -52,5 +56,4 @@ Nothing.
 
 ## Open questions
 
-- **C2 follow-up:** to sync Wi-Fi passwords through Plenty Connect too, Core needs a key shared by one person's devices. Suggested: a password typed once per phone, as Bookmarks' locked folders do (`plenty_crypto::container`); until then the password stays on the phone (and goes to paired phones). Yes?
-- **Home Assistant event:** keep `tag_scanned` (works with existing automations), or also fire `plenty_tag_scanned`? Suggested: keep `tag_scanned`. Built (17 Dec): a Home Assistant tag with "Send straight away" on a phone not on Plenty Connect shows the "go through Plenty Connect" card and sends nothing; to see on the Pixel.
+None open: Declan answered both on 17 Dec ("all yes"; see Decisions).
