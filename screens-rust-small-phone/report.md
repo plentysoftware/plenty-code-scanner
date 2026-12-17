@@ -60,7 +60,7 @@ None.
 - `020.png` small-phone: Settings › Scanning › Keep the screen on while scanning (switched)
   - Keep the screen on while scanning: switched on, then back
 - `021.png` small-phone: Settings › Scanning › Torch starts on (switched)
-  - Torch starts on: switched on, then back
+  - Torch starts on: switched (no change shown), then back
 - `022.png` small-phone: Settings › Scanning › QR code (switched)
   - QR code: switched on, then back
 - `023.png` small-phone: Settings › Scanning › Data Matrix (switched)
@@ -82,7 +82,7 @@ None.
 - `031.png` small-phone: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
 - `032.png` small-phone: Settings › Scanning › Code 39 (switched)
-  - Code 39: switched on, then back
+  - Code 39: switched (no change shown), then back
 - `033.png` small-phone: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
 - `034.png` small-phone: Settings › Scanning › Codabar (switched)
