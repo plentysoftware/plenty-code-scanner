@@ -680,9 +680,9 @@ fn settings_action(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, id: &st
             show_settings(win, st, phone);
         }
         "backup_folder" | "choose_folder" => more::pick_backup_folder(win, phone),
-        "cs_going_online" => {
-            st.nav = Nav::default();
-            st.nav.open(ids::PRIVACY);
+        // Results › Product lookups: its own page, so Back comes back to Results
+        "cs_lookups_page" => {
+            st.nav.open(pages::LOOKUPS);
             show_settings(win, st, phone);
         }
         "cs_private_needs_lock" => say(win, &w("cs_needs_lock_line"), false),

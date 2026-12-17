@@ -22,6 +22,9 @@ pub const NFC: &str = "cs_nfc";
 pub const SITES: &str = "cs_sites";
 /// Saved styles.
 pub const STYLES: &str = "cs_styles";
+/// Product lookups (Results › Product lookups): each site's own switch, the same ones as Privacy and security ›
+/// Going online.
+pub const LOOKUPS: &str = "cs_lookups";
 
 /// The app, as Plenty Core's Settings sees it.
 pub fn app() -> App {
@@ -219,7 +222,7 @@ pub fn own_page(id: &str, k: &Kept, has_nfc: bool, nfc_on: bool) -> Option<Page>
                         action(
                             &w("cs_lookups"),
                             Some(&w("cs_lookups_info")),
-                            "cs_going_online",
+                            "cs_lookups_page",
                             Some(&crate::fill(
                                 "cs_n_of_6_on",
                                 &[&codescanner::settings::lookups_on(&k.settings)],
@@ -420,6 +423,27 @@ pub fn own_page(id: &str, k: &Kept, has_nfc: bool, nfc_on: bool) -> Option<Page>
                 vec![section(None, rows)],
             )
         }
+        LOOKUPS => {
+            let mut rows: Vec<Row> = codescanner::lookups::ALL
+                .iter()
+                .map(|s| {
+                    toggle(
+                        s.name(),
+                        Some(&crate::fill("cs_sends_number", &[s.what()])),
+                        s.key(),
+                        k.on(s.key()),
+                        None,
+                    )
+                })
+                .collect();
+            rows.push(note(&w("cs_online_note")));
+            page(
+                LOOKUPS,
+                &w("cs_lookups"),
+                &w("cs_lookups_line"),
+                vec![section(None, rows)],
+            )
+        }
         _ => return None,
     })
 }
@@ -529,7 +553,7 @@ mod tests {
     fn own_pages_build_and_switches_keep() {
         let dir = tempfile::tempdir().unwrap();
         let mut k = Kept::open(dir.path()).unwrap();
-        for id in [SCANNING, RESULTS, MAKING, NFC, SITES, STYLES] {
+        for id in [SCANNING, RESULTS, MAKING, NFC, SITES, STYLES, LOOKUPS] {
             assert!(own_page(id, &k, true, false).is_some(), "{id}");
         }
         assert!(own_page("plenty_about", &k, true, true).is_none());
