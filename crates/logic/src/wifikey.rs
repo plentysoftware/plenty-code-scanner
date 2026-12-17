@@ -112,7 +112,7 @@ pub fn set_password(k: &mut Kept, phone: &dyn Phone, password: &str, rounds: u32
 /// The password typed on another of the person's phones: right, and the key kept here; the Wi-Fi codes that came
 /// sealed open now.
 pub fn with_password(k: &mut Kept, phone: &dyn Phone, password: &str) -> bool {
-    let Some(key) = lock_of(k).and_then(|l| l.key(password)) else {
+    let Some(key) = lock_of(k).and_then(|l| l.key(password).ok()) else {
         return false;
     };
     if !keep_key(k, phone, &key) {
