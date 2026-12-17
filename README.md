@@ -33,7 +33,7 @@
 </p>
 
 
-Plenty Code Scanner (Codes on your home screen) reads barcodes, QR codes and NFC tags on the phone, says plainly what each one is, and makes and designs codes of your own. Links never open by themselves, and every online lookup is off until you turn it on. New in the family (0.1.0, beta).
+Plenty Code Scanner (Codes on your home screen) reads barcodes, QR codes and NFC tags on the phone, says plainly what each one is, and makes and designs codes of your own. Links never open by themselves, and every online lookup is off until you turn it on. New in the family (0.1.0, beta, released 17 December 2026 and not yet checked on a real phone).
 
 > **Beta.** Plenty Code Scanner is in beta (versions 0.x; the badge above shows the newest). It works and people use it every day, but expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
 
@@ -41,7 +41,7 @@ Plenty Code Scanner (Codes on your home screen) reads barcodes, QR codes and NFC
 
 - **Three tabs**: Scan, History and Make, in a coloured bar at the bottom.
 - **Scan**: One code, Keep scanning for many, or Count, with torch, zoom and the other camera. It also reads a picture, a PDF page and the clipboard, and NFC tags when you switch that on.
-- **What it is, in plain words**: A link (checked on the phone for look-alike names, number addresses and other tricks, with tracking bits taken off, and its real address shown first), Wi-Fi, a contact, an event, an email, a text, a phone number, a place, a product, a book, a medicine's GS1 details or a Home Assistant tag, each with the right next step. Sending a tag to Home Assistant comes later.
+- **What it is, in plain words**: A link (checked on the phone for look-alike names, number addresses and other tricks, with tracking bits taken off, and its real address shown first), Wi-Fi, a contact, an event, an email, a text, a phone number, a place, a product, a book, a medicine's GS1 details or a Home Assistant tag, each with the right next step. A Home Assistant tag can be sent to your Home Assistant through your own Plenty Connect server (0.34.0 or newer).
 - **Lookups, only if you want them**: Open Food Facts, Open Beauty Facts, Open Pet Food Facts, Open Products Facts, Open Library and MusicBrainz, each its own switch, all off to start. Only the barcode number is sent.
 - **History**: Codes by day, with search, filter and sort, folders, favourites and a private folder.
 - **Make**: 21 kinds of code, from links and Wi-Fi to contacts, events and product barcodes, each checked as you type, with a live preview that's read back to be sure it scans.
@@ -51,9 +51,9 @@ Plenty Code Scanner (Codes on your home screen) reads barcodes, QR codes and NFC
 - **Check a barcode**: Type a product number to check its digit and see where it was registered.
 - **NFC**: Read and write NFC tags (links, text, contacts, Wi-Fi), format an empty tag, and lock one after a question.
 - **Quick to reach**: Favourite code and Scan widgets, a Scan a code tile, and shortcuts for Scan, Scan a picture, Make a QR code and My card.
-- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
+- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link (Plenty Connect 0.34.0 or newer keeps Codes). Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Sync with your other phone**: no server needed. Pair two phones once with a QR code and they stay in step over your Wi-Fi, encrypted, or through a folder you pick (**Settings › Plenty Connect › Other ways to sync**).
-- **Wi-Fi passwords**: go between your own paired phones, encrypted. Through Plenty Connect a Wi-Fi code syncs without its password, which stays on the phone.
+- **Wi-Fi passwords**: go between your own paired phones, encrypted. Through Plenty Connect they go only sealed, once you set a password typed once on each phone (**Settings › Privacy and security › Wi-Fi passwords on Plenty Connect**); until then a Wi-Fi code syncs without its password, which stays on the phone.
 - **Your data**: choose what to export or import, with a tick box for each part (your settings too), or move everything to a new phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
@@ -336,7 +336,7 @@ Every library it uses, with its licence: [the credits page](https://plentysoftwa
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Codes are read on the phone, and the camera's pictures never leave it. Your codes stay on your phone unless you join your own Plenty Connect server or pair your other phone; a Wi-Fi password goes only to your paired phones, never to the server. Codes goes online only for a lookup you've switched on: world.openfoodfacts.org, world.openbeautyfacts.org, world.openpetfoodfacts.org, world.openproductsfacts.org, openlibrary.org or musicbrainz.org get the barcode number and nothing else, and a product's picture is fetched only with Show product pictures on. Links and search sites open in your browser only when you tap them.
+No ads, no account, no analytics, no tracking. Codes are read on the phone, and the camera's pictures never leave it. Your codes stay on your phone unless you join your own Plenty Connect server or pair your other phone; a Wi-Fi password goes only to your paired phones, and to the server only sealed with a password the server never sees. Codes goes online only for a lookup you've switched on: world.openfoodfacts.org, world.openbeautyfacts.org, world.openpetfoodfacts.org, world.openproductsfacts.org, openlibrary.org or musicbrainz.org get the barcode number and nothing else, and a product's picture is fetched only with Show product pictures on. Links and search sites open in your browser only when you tap them.
 
 ## Part of Plenty Apps
 

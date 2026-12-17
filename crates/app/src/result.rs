@@ -158,7 +158,7 @@ pub fn send_ha(win: &CodesWindow, phone: &dyn AppPhone, tag: String, quiet: bool
         let said = match client.call("POST", "/api/v1/ha/tag", Some(&body)) {
             Ok(_) if quiet => None,
             Ok(_) => Some(w("cs_ha_sent")),
-            // a server from before Plenty Connect 0.33.0 has no tag call
+            // a server from before Plenty Connect 0.34.0 has no tag call
             Err(e) if e.status == 404 => Some(w("cs_ha_old_server")),
             Err(e) if !e.message.is_empty() => Some(e.message),
             Err(_) => Some(w("cs_ha_failed")),
