@@ -74,6 +74,9 @@ export component CodesWindow inherits PlentyWindow {
 
     // 0 the tabs, 1 Settings, 2 first open, 6 the bin, 7 a page, 8 a form, 9 Show full screen
     in-out property <int> screen: 2;
+    // a new screen takes Back's focus: My card's Show full screen keeps Back's depth, and the button that had the focus
+    // is gone, so Back never arrived back on My card (Plenty Core's take-back-focus, as Budget)
+    changed screen => { self.take-back-focus(); }
     // 0 none, 1 a choice (and menus), 8 a line to type, 9 a question, 11 a colour, 12 a QR code
     in-out property <int> dialog;
     in-out property <string> message;
