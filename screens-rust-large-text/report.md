@@ -23,7 +23,7 @@ None.
 - `008.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: did nothing on screen
-  - Share: did nothing on screen
+  - Share: opened another app or Android's own screen
   - Send to a device nearby: did nothing on screen
   - From a file: opened another app or Android's own screen
   - Scan another device's code: did nothing on screen
@@ -60,13 +60,13 @@ None.
 - `020.png` large-text: Settings › Scanning › Keep the screen on while scanning (switched)
   - Keep the screen on while scanning: switched on, then back
 - `021.png` large-text: Settings › Scanning › Torch starts on (switched)
-  - Torch starts on: switched (no change shown), then back
+  - Torch starts on: switched on, then back
 - `022.png` large-text: Settings › Scanning › QR code (switched)
   - QR code: switched on, then back
 - `023.png` large-text: Settings › Scanning › Data Matrix (switched)
   - Data Matrix: switched on, then back
 - `024.png` large-text: Settings › Scanning › PDF 417 (switched)
-  - PDF 417: switched (no change shown), then back
+  - PDF 417: switched on, then back
 - `025.png` large-text: Settings › Scanning › Aztec (switched)
   - Aztec: switched on, then back
 - `026.png` large-text: Settings › Scanning › MaxiCode (read only) (switched)
