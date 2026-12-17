@@ -72,7 +72,7 @@ None.
 - `026.png` tablet: Settings › Scanning › MaxiCode (read only) (switched)
   - MaxiCode (read only): switched on, then back
 - `027.png` tablet: Settings › Scanning › EAN-13 (switched)
-  - EAN-13: switched on, then back
+  - EAN-13: switched (no change shown), then back
 - `028.png` tablet: Settings › Scanning › EAN-8 (switched)
   - EAN-8: switched on, then back
 - `029.png` tablet: Settings › Scanning › UPC-A (switched)
@@ -82,9 +82,9 @@ None.
 - `031.png` tablet: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
 - `032.png` tablet: Settings › Scanning › Code 39 (switched)
-  - Code 39: switched on, then back
+  - Code 39: switched (no change shown), then back
 - `033.png` tablet: Settings › Scanning › Code 93 (switched)
-  - Code 93: switched (no change shown), then back
+  - Code 93: switched on, then back
 - `034.png` tablet: Settings › Scanning › Codabar (switched)
   - Codabar: switched on, then back
 - `035.png` tablet: Settings › Scanning › ITF (switched)
@@ -94,7 +94,7 @@ None.
 - `037.png` tablet: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `038.png` tablet: Settings › Scanning › Look harder (switched)
-  - Look harder: switched (no change shown), then back
+  - Look harder: switched on, then back
 - `039.png` tablet: Settings › Scanning › Warn when scanned before (switched)
   - Warn when scanned before: switched on, then back
 - `040.png` tablet: Settings › Results
@@ -202,95 +202,94 @@ None.
   - Same colours in every Plenty app: switched on, then back
 - `089.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `090.png` tablet: Settings › Make it yours › Corners, Round (over the page)
-  - Corners, Round: opened a dialog
-- `091.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+  - Corners, Round: did nothing on screen
+- `090.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `092.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `091.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `093.png` tablet: Settings › Accessibility
+- `092.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `094.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `093.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `095.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `094.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `096.png` tablet: Settings › Accessibility › Bold text (switched)
+- `095.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `097.png` tablet: Settings › Accessibility › High contrast (switched)
+- `096.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `098.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `097.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `099.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `098.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `100.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `099.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `101.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `100.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `102.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `101.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `103.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `102.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `104.png` tablet: Settings › Accessibility › No swiping (switched)
+- `103.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `105.png` tablet: Settings › Accessibility › Less motion (switched)
+- `104.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `106.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `105.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `107.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `106.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `108.png` tablet: Settings › Language and region
+- `107.png` tablet: Settings › Language and region
   - Language and region: opened Language and region
-- `109.png` tablet: Settings › Language and region › Language, English (over the page)
+- `108.png` tablet: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `110.png` tablet: Settings › Language and region › Region, As the phone: United States (a list of 14)
+- `109.png` tablet: Settings › Language and region › Region, As the phone: United States (a list of 14)
   - Region, As the phone: United States: opened a list of 14 choices
-- `111.png` tablet: Settings › Language and region › Format
+- `110.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `112.png` tablet: Settings › Language and region › Format › Units, Region default: Imperial (over the page)
+- `111.png` tablet: Settings › Language and region › Format › Units, Region default: Imperial (over the page)
   - Units, Region default: Imperial: opened a dialog
-- `113.png` tablet: Settings › Language and region › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
+- `112.png` tablet: Settings › Language and region › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
   - Temperature, Region default: Fahrenheit (°F): opened a dialog
-- `114.png` tablet: Settings › Language and region › Format › Currency, Region default: USD (a list of 14)
+- `113.png` tablet: Settings › Language and region › Format › Currency, Region default: USD (a list of 14)
   - Currency, Region default: USD: opened a list of 14 choices
-- `115.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `114.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `116.png` tablet: Settings › Language and region › Format › Energy, Region default: Calories (Cal) (over the page)
+- `115.png` tablet: Settings › Language and region › Format › Energy, Region default: Calories (Cal) (over the page)
   - Energy, Region default: Calories (Cal): opened a dialog
-- `117.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/17/2026 (a list of 10)
+- `116.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/17/2026 (a list of 10)
   - Date format, Region default: 12/17/2026: opened a list of 10 choices
-- `118.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `117.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `119.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
+- `118.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
   - First day of the week, Region default: Sunday: opened a dialog
-- `120.png` tablet: Settings › Format
+- `119.png` tablet: Settings › Format
   - Format: opened Format
-- `121.png` tablet: Settings › Privacy and security
+- `120.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `122.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `121.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `123.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `122.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `124.png` tablet: Settings › Privacy and security › Private folder, Needs App lock (over the page)
+- `123.png` tablet: Settings › Privacy and security › Private folder, Needs App lock (over the page)
   - Private folder, Needs App lock: changed the page
-- `125.png` tablet: Settings › Privacy and security › Open Food Facts (switched)
+- `124.png` tablet: Settings › Privacy and security › Open Food Facts (switched)
   - Open Food Facts: switched on, then back
-- `126.png` tablet: Settings › Privacy and security › Open Beauty Facts (switched)
+- `125.png` tablet: Settings › Privacy and security › Open Beauty Facts (switched)
   - Open Beauty Facts: switched on, then back
-- `127.png` tablet: Settings › Privacy and security › Open Pet Food Facts (switched)
+- `126.png` tablet: Settings › Privacy and security › Open Pet Food Facts (switched)
   - Open Pet Food Facts: switched on, then back
-- `128.png` tablet: Settings › Privacy and security › Open Products Facts (switched)
+- `127.png` tablet: Settings › Privacy and security › Open Products Facts (switched)
   - Open Products Facts: switched on, then back
-- `129.png` tablet: Settings › Privacy and security › Open Library (switched)
+- `128.png` tablet: Settings › Privacy and security › Open Library (switched)
   - Open Library: switched on, then back
-- `130.png` tablet: Settings › Privacy and security › MusicBrainz (switched)
+- `129.png` tablet: Settings › Privacy and security › MusicBrainz (switched)
   - MusicBrainz: switched on, then back
-- `131.png` tablet: Settings › Privacy and security › Find out where short links go (switched)
+- `130.png` tablet: Settings › Privacy and security › Find out where short links go (switched)
   - Find out where short links go: switched on, then back
-- `132.png` tablet: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
+- `131.png` tablet: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
   - Wi-Fi passwords on Plenty Connect: changed the page
   - Help: did nothing on screen
-- `133.png` tablet: Settings › About
+- `132.png` tablet: Settings › About
   - About: opened About
   - App version, 0.1.0: did nothing on screen
   - Core version, 0.31.1: did nothing on screen
