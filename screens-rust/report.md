@@ -174,5 +174,37 @@ None.
   - Address in the code: switched on, then back
 - `077.png` normal: Settings › Making codes › My card › Show full screen
   - Show full screen: opened Brightness turned up · Tap to close
-  - (came back to Scan, not Making codes)
-  - (came back to , not Settings)
+- `078.png` normal: Settings › Making codes › Paper, A4 (over the page)
+  - Paper, A4: opened a dialog
+- `079.png` normal: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+  - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
+- `080.png` normal: Settings › NFC
+  - NFC: opened NFC
+- `081.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `082.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Favourite code widget: opened another app or Android's own screen
+  - Add the Scan widget: opened another app or Android's own screen
+- `083.png` normal: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `084.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `085.png` normal: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `086.png` normal: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `087.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `088.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `089.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `090.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `091.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `092.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
