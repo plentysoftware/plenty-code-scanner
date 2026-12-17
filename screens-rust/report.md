@@ -123,11 +123,56 @@ None.
   - Show product pictures: switched on, then back
 - `052.png` normal: Settings › Results › Search sites
   - Search sites: opened Search sites
-- `053.png` normal: Settings › Results › Search sites › DuckDuckGo (over the page)
-  - DuckDuckGo: changed the page
-- `054.png` normal: Settings › Results › Search sites › Save (over the page)
+- `053.png` normal: Settings › Results › Search sites › DuckDuckGo
+  - DuckDuckGo: opened DuckDuckGo
+- `054.png` normal: Settings › Results › Search sites › Google
+  - Google: opened Google
+- `055.png` normal: Settings › Results › Search sites › eBay
+  - eBay: opened eBay
+- `056.png` normal: Settings › Results › Search sites › Bunnings
+  - Bunnings: opened Bunnings
+- `057.png` normal: Settings › Results › Search sites › Booktopia (books)
+  - Booktopia (books): opened Booktopia (books)
+- `058.png` normal: Settings › Results › Search sites › Discogs (music)
+  - Discogs (music): opened Discogs (music)
+- `059.png` normal: Settings › Results › Search sites › Add a site
+  - Add a site: opened Add a site
+  - Go back to the starting sites: did nothing on screen
+- `060.png` normal: Settings › Results › Home Assistant tags, Ask first (over the page)
+  - Home Assistant tags, Ask first: opened a dialog
+- `061.png` normal: Settings › Making codes
+  - Making codes: opened Making codes
+- `062.png` normal: Settings › Making codes › Code colour, #000000 (over the page)
+  - Code colour, #000000: opened a dialog
+- `063.png` normal: Settings › Making codes › Background, #FFFFFF (over the page)
+  - Background, #FFFFFF: opened a dialog
+- `064.png` normal: Settings › Making codes › Dots, Square (over the page)
+  - Dots, Square: opened a dialog
+- `065.png` normal: Settings › Making codes › Corners, Square (over the page)
+  - Corners, Square: opened a dialog
+- `066.png` normal: Settings › Making codes › Error correction, Medium (over the page)
+  - Error correction, Medium: opened a dialog
+- `067.png` normal: Settings › Making codes › Margin, 4 (a list of 9)
+  - Margin, 4: opened a list of 9 choices
+- `068.png` normal: Settings › Making codes › Kind of file, PNG (over the page)
+  - Kind of file, PNG: opened a dialog
+- `069.png` normal: Settings › Making codes › Size, 1024 px (over the page)
+  - Size, 1024 px: opened a dialog
+- `070.png` normal: Settings › Making codes › Saved styles
+  - Saved styles: opened Saved styles
+- `071.png` normal: Settings › Making codes › My card
+  - My card: opened My card
+- `072.png` normal: Settings › Making codes › My card › Mobile in the code (switched)
+  - Mobile in the code: switched on, then back
+- `073.png` normal: Settings › Making codes › My card › Save (over the page)
   - Save: changed the page
-- `055.png` normal: Settings › Results › Search sites › Google (over the page)
-  - Google: changed the page
-  - (came back to Search sites, not Results)
-  - (came back to Results, not Settings)
+- `074.png` normal: Settings › Making codes › My card › Email in the code (switched)
+  - Email in the code: switched on, then back
+- `075.png` normal: Settings › Making codes › My card › Work in the code (switched)
+  - Work in the code: switched on, then back
+- `076.png` normal: Settings › Making codes › My card › Address in the code (switched)
+  - Address in the code: switched on, then back
+- `077.png` normal: Settings › Making codes › My card › Show full screen
+  - Show full screen: opened Brightness turned up · Tap to close
+  - (came back to My card, not Making codes)
+  - (came back to My card, not Settings)
