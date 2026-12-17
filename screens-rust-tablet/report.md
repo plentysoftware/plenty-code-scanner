@@ -106,26 +106,28 @@ None.
 - `043.png` tablet: Settings › Results › Ask which browser each time (switched)
   - Ask which browser each time: switched on, then back
 - `044.png` tablet: Settings › Results › Product lookups, 0 of 6 on
-  - Product lookups, 0 of 6 on: opened Privacy and security
-- `045.png` tablet: Settings › Results › Product lookups, 0 of 6 on › App lock, Off (a list of 16)
-  - App lock, Off: opened a list of 16 choices
-- `046.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Hide from screenshots (switched)
-  - Hide from screenshots: switched on, then back
-- `047.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Private folder, Needs App lock (over the page)
-  - Private folder, Needs App lock: changed the page
-- `048.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
+  - Product lookups, 0 of 6 on: opened Product lookups
+- `045.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
   - Open Food Facts: switched on, then back
-- `049.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
+- `046.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
   - Open Beauty Facts: switched on, then back
-- `050.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
+- `047.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
   - Open Pet Food Facts: switched on, then back
-- `051.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
+- `048.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
   - Open Products Facts: switched on, then back
-- `052.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
+- `049.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
   - Open Library: switched on, then back
-- `053.png` tablet: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
+- `050.png` tablet: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
   - MusicBrainz: switched on, then back
-- `054.png` tablet: Settings › Results › Product lookups, 0 of 6 on › Find out where short links go (switched)
-  - Find out where short links go: switched on, then back
-  - (came back to Settings, not Results)
-  - (came back to Scan, not Settings)
+- `051.png` tablet: Settings › Results › Show product pictures (switched)
+  - Show product pictures: switched on, then back
+- `052.png` tablet: Settings › Results › Search sites
+  - Search sites: opened Search sites
+- `053.png` tablet: Settings › Results › Search sites › DuckDuckGo (over the page)
+  - DuckDuckGo: changed the page
+- `054.png` tablet: Settings › Results › Search sites › Save (over the page)
+  - Save: changed the page
+- `055.png` tablet: Settings › Results › Search sites › Google (over the page)
+  - Google: changed the page
+  - (came back to Search sites, not Results)
+  - (came back to Results, not Settings)
