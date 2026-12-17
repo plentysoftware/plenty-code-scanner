@@ -59,7 +59,7 @@ None.
 - `019.png` large-text: Settings › Scanning › Keep the screen on while scanning (switched)
   - Keep the screen on while scanning: switched on, then back
 - `020.png` large-text: Settings › Scanning › Torch starts on (switched)
-  - Torch starts on: switched on, then back
+  - Torch starts on: switched (no change shown), then back
 - `021.png` large-text: Settings › Scanning › QR code (switched)
   - QR code: switched on, then back
 - `022.png` large-text: Settings › Scanning › Data Matrix (switched)
@@ -85,7 +85,7 @@ None.
 - `032.png` large-text: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
 - `033.png` large-text: Settings › Scanning › Codabar (switched)
-  - Codabar: switched (no change shown), then back
+  - Codabar: switched on, then back
 - `034.png` large-text: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
 - `035.png` large-text: Settings › Scanning › GS1 DataBar (read only) (switched)
