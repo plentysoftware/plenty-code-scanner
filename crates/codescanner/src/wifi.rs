@@ -2,13 +2,124 @@
 //! a Wi-Fi code's network name but never its password; **included when sharing** to someone, after a short note.
 //!
 //! The synced copy's `text` has the `P:` field taken out; the whole text goes in `sealed`, AES-256-GCM under the
-//! person's own key, which only their devices hold. Until Plenty Core gives every app that key, Codes is given none,
-//! and the password simply stays on this phone (stricter than sealing; nothing is lost on this phone, and a second
-//! phone shows the network without the password).
+//! person's own key, which only their phones hold. The key comes from a password the person types once on each phone
+//! (Declan, 17 December 2026, "all yes": as Bookmarks' locked folders), kept beside the codes as a [`Lock`] (salt,
+//! rounds and a check, never the key). Until it's set, the password simply stays on this phone (and a second phone
+//! shows the network without it).
 
 use plenty_codes::content::{self, Content};
-use plenty_crypto::keys::{gcm_open, gcm_seal, Key};
+use plenty_crypto::encoding::{b64u, unb64u};
+/// The person's key for Wi-Fi passwords.
+pub use plenty_crypto::keys::Key;
+use plenty_crypto::keys::{gcm_open, gcm_seal, random_bytes};
+use plenty_crypto::locked::password_key;
 use serde_json::{json, Map, Value};
+
+/// Rounds a new lock takes (PBKDF2-HMAC-SHA256, as Plenty Core's locked containers).
+pub const ROUNDS: u32 = 600_000;
+const MIN_ROUNDS: u32 = 10_000;
+const MAX_ROUNDS: u32 = 5_000_000;
+const PREFIX: &str = "pcl1:";
+const CHECK: &[u8] = b"plenty-container-check-v1";
+/// The lock record's kind.
+pub const LOCK_KIND: &str = "wifilock";
+
+/// What's kept beside the codes (the person's `<person>.wifilock` record, private, synced): enough to check a
+/// password and make the key again, never the key. The same format as Plenty Core's `container::Lock` (Core
+/// 0.29.0), so Codes can take that when it moves to a newer Core, with nothing to change in what's kept.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Lock {
+    /// The salt, base64url.
+    pub salt: String,
+    /// The rounds.
+    pub rounds: u32,
+    /// A known text sealed with the key.
+    pub check: String,
+}
+
+impl Lock {
+    /// A new lock for a password: the lock to keep, and the key.
+    pub fn new(password: &str, rounds: u32) -> Option<(Lock, Key)> {
+        if password.is_empty() {
+            return None;
+        }
+        let rounds = rounds.clamp(MIN_ROUNDS, MAX_ROUNDS);
+        let salt = random_bytes(16);
+        let key = password_key(password, &salt, rounds);
+        let iv = random_bytes(12);
+        let sealed = gcm_seal(&key, &iv, CHECK, b"check").ok()?;
+        let check = format!("{PREFIX}{}", b64u(&[iv, sealed].concat()));
+        Some((
+            Lock {
+                salt: b64u(&salt),
+                rounds,
+                check,
+            },
+            key,
+        ))
+    }
+
+    /// The key, if the password is the right one.
+    pub fn key(&self, password: &str) -> Option<Key> {
+        if !(MIN_ROUNDS..=MAX_ROUNDS).contains(&self.rounds) {
+            return None;
+        }
+        let salt = unb64u(&self.salt).ok()?;
+        let key = password_key(password, &salt, self.rounds);
+        self.fits(&key).then_some(key)
+    }
+
+    /// Whether a key is this lock's (one kept under the Keystore, after the password changed on another phone).
+    pub fn fits(&self, key: &Key) -> bool {
+        let Some(bytes) = self.check.strip_prefix(PREFIX).and_then(|b| unb64u(b).ok()) else {
+            return false;
+        };
+        if bytes.len() < 12 + 16 {
+            return false;
+        }
+        let (iv, rest) = bytes.split_at(12);
+        gcm_open(key, iv, rest, b"check").is_ok_and(|c| c == CHECK)
+    }
+
+    /// As a record's fields.
+    pub fn to_fields(&self) -> Map<String, Value> {
+        let mut m = Map::new();
+        m.insert("kind".into(), Value::String(LOCK_KIND.into()));
+        m.insert("salt".into(), Value::String(self.salt.clone()));
+        m.insert("rounds".into(), json!(self.rounds));
+        m.insert("check".into(), Value::String(self.check.clone()));
+        m
+    }
+
+    /// From a record's fields.
+    pub fn from_fields(m: &Map<String, Value>) -> Option<Lock> {
+        Some(Lock {
+            salt: m.get("salt")?.as_str()?.to_string(),
+            rounds: u32::try_from(m.get("rounds")?.as_u64()?).ok()?,
+            check: m.get("check")?.as_str()?.to_string(),
+        })
+    }
+}
+
+/// 12 random bytes, for sealing one Wi-Fi code.
+pub fn new_iv() -> Vec<u8> {
+    random_bytes(12)
+}
+
+/// A key as bytes (to seal under the Keystore) and back.
+pub fn key_from(bytes: &[u8]) -> Option<Key> {
+    Key::from_slice(bytes).ok()
+}
+
+/// Bytes as text to keep in a file (hex), and back.
+pub fn to_text(bytes: &[u8]) -> String {
+    hex(bytes)
+}
+
+/// Text kept by [`to_text`], as bytes again.
+pub fn from_text(text: &str) -> Option<Vec<u8>> {
+    unhex(text)
+}
 
 /// The note before sharing a Wi-Fi code with its password.
 pub const SHARE_NOTE: &str = "This includes the Wi-Fi password";
@@ -42,7 +153,8 @@ fn without_password(text: &str) -> Option<String> {
 }
 
 /// The copy of a code record that goes to Plenty Connect: a Wi-Fi password taken out of `text` and, with a key,
-/// sealed in `sealed` (`iv` 12 random bytes). Other records go as they are.
+/// sealed in `sealed` (`iv` 12 random bytes). Other records go as they are (a code this phone can't open yet keeps
+/// the `sealed` it came with).
 pub fn for_sync(fields: &Map<String, Value>, key: Option<&Key>, iv: &[u8]) -> Map<String, Value> {
     let mut out = fields.clone();
     let text = fields.get("text").and_then(Value::as_str).unwrap_or("");
@@ -63,7 +175,8 @@ pub fn for_sync(fields: &Map<String, Value>, key: Option<&Key>, iv: &[u8]) -> Ma
 }
 
 /// A record received from Plenty Connect, ready to keep: the sealed text opened with the key; without it (or
-/// when it won't open), this phone's own password is kept if it has the same network.
+/// when it won't open), this phone's own password is kept if it has the same network, and the sealed copy is kept
+/// too, to open once the password is typed here ([`open_kept`]).
 pub fn received(
     incoming: &Map<String, Value>,
     local: Option<&Map<String, Value>>,
@@ -80,6 +193,9 @@ pub fn received(
         out.insert("text".into(), Value::String(t));
         return out;
     }
+    if let Some(s) = sealed {
+        out.insert("sealed".into(), s);
+    }
     let local_text = local.and_then(|l| l.get("text")).and_then(Value::as_str);
     let incoming_text = incoming.get("text").and_then(Value::as_str);
     if let (Some(lt), Some(it)) = (local_text, incoming_text) {
@@ -88,6 +204,14 @@ pub fn received(
         }
     }
     out
+}
+
+/// A kept code with a sealed copy this phone couldn't open before, opened now that it has the key: its full text
+/// back, the sealed copy gone. `None` when there's nothing to open (or it won't open).
+pub fn open_kept(fields: &Map<String, Value>, key: &Key) -> Option<Map<String, Value>> {
+    fields.get("sealed")?;
+    let out = received(fields, None, Some(key));
+    (!out.contains_key("sealed")).then_some(out)
 }
 
 fn hex(b: &[u8]) -> String {
@@ -145,6 +269,39 @@ mod tests {
             .as_str()
             .unwrap()
             .contains("hunter22"));
+    }
+
+    #[test]
+    fn a_lock_made_from_a_password() {
+        let (lock, key) = Lock::new("kettle reef night", 10_000).unwrap();
+        let back = Lock::from_fields(&lock.to_fields()).unwrap();
+        assert_eq!(back, lock);
+        assert_eq!(lock.to_fields()["kind"], LOCK_KIND);
+        let again = back.key("kettle reef night").unwrap();
+        assert_eq!(again.bytes(), key.bytes());
+        assert!(back.key("wrong").is_none());
+        assert!(back.fits(&key));
+        assert!(!back.fits(&Key::from_slice(&[9; 32]).unwrap()));
+        assert!(Lock::new("", 10_000).is_none());
+        assert_eq!(key_from(key.bytes()).unwrap().bytes(), key.bytes());
+    }
+
+    #[test]
+    fn a_phone_without_the_key_keeps_the_sealed_copy_and_opens_it_later() {
+        let k = Key::from_slice(&[7; 32]).unwrap();
+        let r = rec("WIFI:T:WPA;S:Home;P:hunter22;;");
+        let sent = for_sync(&r, Some(&k), &new_iv());
+        // no key here yet: the network without its password, and the sealed copy kept
+        let kept = received(&sent, None, None);
+        assert!(!kept["text"].as_str().unwrap().contains("hunter22"));
+        assert!(kept.contains_key("sealed"));
+        // it goes on with its sealed copy if this phone sends it again
+        assert_eq!(for_sync(&kept, None, &[0; 12])["sealed"], sent["sealed"]);
+        // the password typed here: opened
+        let opened = open_kept(&kept, &k).unwrap();
+        assert_eq!(opened["text"], "WIFI:T:WPA;S:Home;P:hunter22;;");
+        assert!(!opened.contains_key("sealed"));
+        assert!(open_kept(&r, &k).is_none());
     }
 
     #[test]

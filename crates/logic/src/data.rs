@@ -36,7 +36,7 @@ pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
         .unwrap_or_default()
         .into_iter()
         .chain(k.store.bin(COLLECTION).unwrap_or_default())
-        .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "data": s.data}))
+        .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "deletedAt": s.deleted_at, "data": s.data}))
         .collect();
     let data = serde_json::to_vec(&json!({"collection": COLLECTION, "records": records}))
         .map_err(|e| e.to_string())?;
@@ -86,10 +86,19 @@ pub fn restore(k: &mut Kept, phone: &dyn Phone, zip: &[u8]) -> Result<usize, Str
         {
             continue;
         }
+        // the bin's keep the day they were deleted, so their 30 days run on (older backups: from now)
+        let binned = r.get("deleted").and_then(Value::as_bool) == Some(true);
+        let deleted_at = r
+            .get("deletedAt")
+            .and_then(Value::as_i64)
+            .unwrap_or_else(|| phone.now());
+        if binned && phone.now() - deleted_at >= 30 * 86_400_000 {
+            continue;
+        }
         if k.store.put(COLLECTION, id, d.clone(), phone.now()).is_ok() {
             added += 1;
-            if r.get("deleted").and_then(Value::as_bool) == Some(true) {
-                let _ = k.store.delete(COLLECTION, id, phone.now());
+            if binned {
+                let _ = k.store.delete(COLLECTION, id, deleted_at);
             }
         }
     }

@@ -232,6 +232,8 @@ export component CodesWindow inherits PlentyWindow {
     in-out property <string> link-text;
     in property <string> link-hint;
     in property <string> link-problem;
+    // a password (Wi-Fi passwords' password): typed hidden
+    in property <bool> link-secret;
     callback link-done(string);
     // a question
     in property <string> ask-title;
@@ -655,7 +657,7 @@ export component CodesWindow inherits PlentyWindow {
         title: root.link-title;
         main-label: root.w-use;
         cancel-label: root.w-cancel;
-        TextBox { label: root.link-hint; text <=> root.link-text; problem: root.link-problem; }
+        TextBox { label: root.link-hint; text <=> root.link-text; problem: root.link-problem; input-type: root.link-secret ? InputType.password : InputType.text; }
         main => { root.link-done(root.link-text); }
         cancel => { root.dialog = 0; }
     }
