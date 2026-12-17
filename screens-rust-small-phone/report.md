@@ -60,7 +60,7 @@ None.
 - `020.png` small-phone: Settings › Scanning › Keep the screen on while scanning (switched)
   - Keep the screen on while scanning: switched on, then back
 - `021.png` small-phone: Settings › Scanning › Torch starts on (switched)
-  - Torch starts on: switched (no change shown), then back
+  - Torch starts on: switched on, then back
 - `022.png` small-phone: Settings › Scanning › QR code (switched)
   - QR code: switched on, then back
 - `023.png` small-phone: Settings › Scanning › Data Matrix (switched)
@@ -82,7 +82,7 @@ None.
 - `031.png` small-phone: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
 - `032.png` small-phone: Settings › Scanning › Code 39 (switched)
-  - Code 39: switched (no change shown), then back
+  - Code 39: switched on, then back
 - `033.png` small-phone: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
 - `034.png` small-phone: Settings › Scanning › Codabar (switched)
@@ -90,13 +90,13 @@ None.
 - `035.png` small-phone: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
 - `036.png` small-phone: Settings › Scanning › GS1 DataBar (read only) (switched)
-  - GS1 DataBar (read only): switched (no change shown), then back
+  - GS1 DataBar (read only): switched on, then back
 - `037.png` small-phone: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `038.png` small-phone: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
 - `039.png` small-phone: Settings › Scanning › Warn when scanned before (switched)
-  - Warn when scanned before: switched (no change shown), then back
+  - Warn when scanned before: switched on, then back
 - `040.png` small-phone: Settings › Results
   - Results: opened Results
 - `041.png` small-phone: Settings › Results › Take tracking off links (switched)
