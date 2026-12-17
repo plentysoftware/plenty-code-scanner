@@ -30,6 +30,8 @@ pub struct State {
     pub count: String,
     /// The code on the Favourite code widget ("" for none).
     pub widget_code: String,
+    /// The Wi-Fi passwords' key, sealed under the Keystore (hex), once the password has been typed here ("" before).
+    pub wifi_key: String,
 }
 
 impl State {
@@ -48,6 +50,7 @@ impl State {
             person: s("person"),
             count: s("count"),
             widget_code: s("widgetCode"),
+            wifi_key: s("wifiKey"),
         }
     }
 
@@ -61,6 +64,7 @@ impl State {
             "person": self.person,
             "count": self.count,
             "widgetCode": self.widget_code,
+            "wifiKey": self.wifi_key,
         })
     }
 }

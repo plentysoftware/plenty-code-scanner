@@ -21,6 +21,14 @@ pub trait Phone {
     fn widgets_changed(&self) {}
     /// A line in the phone's log: ids and counts only, never a code's text.
     fn log(&self, _line: &str) {}
+    /// Seals bytes under the phone's Keystore (the Wi-Fi passwords' key); `None` when it can't.
+    fn seal(&self, _plain: &[u8]) -> Option<Vec<u8>> {
+        None
+    }
+    /// Opens bytes the Keystore sealed.
+    fn open_sealed(&self, _sealed: &[u8]) -> Option<Vec<u8>> {
+        None
+    }
 }
 
 /// The phone's time zone, as jiff knows it (UTC when the name isn't known).
@@ -75,6 +83,13 @@ pub mod fake {
         }
         fn data_dir(&self) -> Option<PathBuf> {
             Some(self.dir.clone())
+        }
+        // a "Keystore" that only turns the bytes round
+        fn seal(&self, plain: &[u8]) -> Option<Vec<u8>> {
+            Some(plain.iter().rev().copied().collect())
+        }
+        fn open_sealed(&self, sealed: &[u8]) -> Option<Vec<u8>> {
+            Some(sealed.iter().rev().copied().collect())
         }
     }
 }

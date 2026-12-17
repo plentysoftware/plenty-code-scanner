@@ -3,14 +3,15 @@
 //!
 //! Wi-Fi passwords (answer C2, 16 December 2026: "sealed like the others"): Music's sign-ins and News' feed logins
 //! travel only between the person's own paired phones, end to end ([`crate::devices`]), never readable by the
-//! server. Plenty Core has no key shared by one person's devices for the Plenty Connect route yet, so here a Wi-Fi
-//! code goes without its password (`codescanner::wifi::for_sync` with no key) and a phone keeps its own password
-//! when its code comes back (`wifi::received`). Paired phones get the whole code. Codes kept "on this phone only"
-//! never go (the store's own rule).
+//! server. For the Plenty Connect route the person sets a password once on each phone (Declan, 17 December 2026,
+//! [`crate::wifikey`]): with it, a Wi-Fi code goes with its password sealed (`codescanner::wifi::for_sync` with the
+//! key); until then it goes without its password and a phone keeps its own when its code comes back
+//! (`wifi::received`). Paired phones get the whole code. Codes kept "on this phone only" never go (the store's own
+//! rule).
 
 use std::io::Read;
 
-use codescanner::wifi;
+use codescanner::wifi::{self, Key};
 use plenty_model::record::{Change, Record as SyncRecord};
 use plenty_model::source::{FileHash, Pending, SourceError, SyncSource};
 use plenty_store::Store;
@@ -21,26 +22,29 @@ use crate::keep::Kept;
 use crate::phone::Phone;
 use crate::COLLECTION;
 
-/// The store, always syncing Codes' collection, with the Wi-Fi password rule.
-pub struct Source<'a>(pub &'a Store);
+/// The store, always syncing Codes' collection, with the Wi-Fi password rule (and the person's key, when this phone
+/// has it).
+pub struct Source<'a>(pub &'a Store, pub Option<&'a Key>);
 
 fn is_code(v: &Value) -> bool {
     v.get("kind").and_then(Value::as_str) == Some("code")
 }
 
-/// The copy of a record that goes to the server: a Wi-Fi password taken out (no key yet: see the module's words).
-pub fn outgoing(data: &Value) -> Value {
+/// The copy of a record that goes to the server: a Wi-Fi password taken out, and sealed with the key when there is
+/// one.
+pub fn outgoing(data: &Value, key: Option<&Key>) -> Value {
     match data.as_object() {
-        Some(m) if is_code(data) => Value::Object(wifi::for_sync(m, None, &[0; 12])),
+        Some(m) if is_code(data) => Value::Object(wifi::for_sync(m, key, &wifi::new_iv())),
         _ => data.clone(),
     }
 }
 
-/// A record from the server, ready to keep: this phone's own Wi-Fi password kept when the network's the same.
-pub fn incoming(data: &Value, local: Option<&Value>) -> Value {
+/// A record from the server, ready to keep: a sealed Wi-Fi password opened with the key; without it, this phone's
+/// own password kept when the network's the same.
+pub fn incoming(data: &Value, local: Option<&Value>, key: Option<&Key>) -> Value {
     match data.as_object() {
         Some(m) if is_code(data) => {
-            Value::Object(wifi::received(m, local.and_then(Value::as_object), None))
+            Value::Object(wifi::received(m, local.and_then(Value::as_object), key))
         }
         _ => data.clone(),
     }
@@ -54,7 +58,7 @@ impl SyncSource for Source<'_> {
         let mut out = self.0.pending(collection)?;
         for p in &mut out {
             if let Some(d) = p.change.data.as_ref() {
-                p.change.data = Some(outgoing(d));
+                p.change.data = Some(outgoing(d, self.1));
             }
         }
         Ok(out)
@@ -73,7 +77,7 @@ impl SyncSource for Source<'_> {
             .flatten()
             .map(|s| s.data);
         let mut r = record.clone();
-        r.data = incoming(&record.data, local.as_ref());
+        r.data = incoming(&record.data, local.as_ref(), self.1);
         self.0.apply(&r)
     }
     fn open_file(&self, hash: &FileHash) -> Result<Box<dyn Read + Send>, SourceError> {
@@ -124,13 +128,13 @@ pub fn own_ids(k: &mut Kept, prefix: &str, person: &str) -> Result<crate::rekey:
 
 /// Before the first push to a server: what's there comes down first (a paired phone's records, already sent under
 /// its prefix), then the records made before joining take this phone's ids. Nothing is sent until that's done.
-fn ready(client: &Client, k: &mut Kept) -> Result<(), String> {
+fn ready(client: &Client, k: &mut Kept, key: Option<&Key>) -> Result<(), String> {
     let prefix = client.prefix().unwrap_or_default();
     if !crate::rekey::due(&k.store, crate::COLLECTION, &prefix) {
         return Ok(());
     }
     let mut report = plenty_sync::Report::default();
-    Engine::new(client, &Source(&k.store))
+    Engine::new(client, &Source(&k.store, key))
         .pull(&mut report)
         .map_err(|e| e.message)?;
     own_ids(k, &prefix, &client.person_id().unwrap_or_default()).map(|_| ())
@@ -140,11 +144,12 @@ fn ready(client: &Client, k: &mut Kept) -> Result<(), String> {
 pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize, usize), String> {
     let _ = client.hello();
     let dir = k.dir().to_path_buf();
-    if let Err(e) = ready(client, k) {
+    let key = crate::wifikey::open_key(k, phone);
+    if let Err(e) = ready(client, k, key.as_ref()) {
         crate::keep::SyncInfo::change(&dir, |i| i.problem = e.clone());
         return Err(e);
     }
-    let report = match Engine::new(client, &Source(&k.store)).sync() {
+    let report = match Engine::new(client, &Source(&k.store, key.as_ref())).sync() {
         Ok(r) => r,
         Err(e) => {
             crate::keep::SyncInfo::change(&dir, |i| i.problem = e.message.clone());
@@ -225,10 +230,10 @@ mod tests {
     #[test]
     fn a_wifi_password_never_goes_to_the_server_and_stays_here() {
         let here = json!({"kind": "code", "content": "wifi", "format": "QR_CODE", "text": "WIFI:T:WPA;S:Home;P:hunter22;;"});
-        let out = outgoing(&here);
+        let out = outgoing(&here, None);
         assert!(!out.to_string().contains("hunter22"));
-        assert_eq!(incoming(&out, Some(&here))["text"], here["text"]);
+        assert_eq!(incoming(&out, Some(&here), None)["text"], here["text"]);
         let folder = json!({"kind": "folder", "name": "Pantry"});
-        assert_eq!(outgoing(&folder), folder);
+        assert_eq!(outgoing(&folder, None), folder);
     }
 }

@@ -127,6 +127,19 @@ impl Phone for Android<'_> {
     fn log(&self, line: &str) {
         self.0.log(line);
     }
+    fn seal(&self, plain: &[u8]) -> Option<Vec<u8>> {
+        use plenty_sync::phone::keep::Sealer;
+        wifi_sealer(self.0)?.seal(plain).ok()
+    }
+    fn open_sealed(&self, sealed: &[u8]) -> Option<Vec<u8>> {
+        use plenty_sync::phone::keep::Sealer;
+        wifi_sealer(self.0)?.open(sealed)
+    }
+}
+
+/// The Keystore key the Wi-Fi passwords' key is kept under on this phone.
+fn wifi_sealer(p: &ShellPhone) -> Option<plenty_shell::secret::KeystoreSealer> {
+    plenty_shell::secret::KeystoreSealer::named(p, "plenty_codes_wifi").ok()
 }
 
 impl crate::AppPhone for Android<'static> {

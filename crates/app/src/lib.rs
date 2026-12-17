@@ -545,7 +545,67 @@ pub(crate) fn type_line(
     win.set_link_hint(hint.into());
     win.set_link_text(text.into());
     win.set_link_problem(SharedString::new());
+    win.set_link_secret(what.starts_with("wifi_pw"));
     win.set_dialog(8);
+}
+
+/// Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (Declan, 17 December 2026): set the password
+/// on the first phone, type it once on each other one.
+fn wifi_sync_tapped(win: &CodesWindow, st: &mut Ui) {
+    use codescanner_logic::wifikey::{status, Status};
+    match status(&st.k) {
+        Status::NotJoined => say(win, &w("cs_wifi_sync_join"), false),
+        Status::NotSet => type_line(
+            win,
+            st,
+            "wifi_pw_new",
+            &w("cs_wifi_pw_new"),
+            &w("cs_wifi_pw_new_hint"),
+            "",
+        ),
+        Status::TypeHere => type_line(
+            win,
+            st,
+            "wifi_pw_type",
+            &w("cs_wifi_pw_type"),
+            &w("cs_wifi_pw_type_hint"),
+            "",
+        ),
+        Status::On => say(win, &w("cs_wifi_sync_on"), false),
+    }
+}
+
+/// The Wi-Fi passwords' password typed: kept, or the problem shown in the dialog.
+fn wifi_password_typed(
+    win: &CodesWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    what: &str,
+    text: &str,
+) {
+    use codescanner_logic::wifikey;
+    let first = what == "wifi_pw_new";
+    let problem = if first && text.chars().count() < wifikey::MIN_CHARS {
+        Some("cs_wifi_pw_short")
+    } else if first {
+        (!wifikey::set_password(&mut st.k, phone, text, codescanner::wifi::ROUNDS))
+            .then_some("cs_wifi_pw_failed")
+    } else {
+        (!wifikey::with_password(&mut st.k, phone, text)).then_some("cs_wifi_pw_wrong")
+    };
+    match problem {
+        Some(p) => {
+            win.set_link_problem(w(p).into());
+            st.asking = what.to_string();
+        }
+        None => {
+            win.set_link_text(SharedString::new());
+            win.set_link_secret(false);
+            win.set_dialog(0);
+            say(win, &w("cs_wifi_pw_done"), false);
+            show_settings(win, st, phone);
+        }
+    }
 }
 
 fn settings_tapped(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, s: usize, r: usize) {
@@ -687,6 +747,7 @@ fn settings_action(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, id: &st
         }
         "cs_private_needs_lock" => say(win, &w("cs_needs_lock_line"), false),
         "cs_always_on" => say(win, &w("cs_always_on_line"), false),
+        "cs_wifi_sync" => wifi_sync_tapped(win, st),
         "cs_my_card" => forms::open_card(win, st, phone),
         "cs_fg" | "cs_bg" => {
             let key = if id == "cs_fg" {
@@ -782,6 +843,7 @@ fn link_done(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
                 }
             }
         }
+        "wifi_pw_new" | "wifi_pw_type" => wifi_password_typed(win, st, phone, &what, text),
         _ => {
             win.set_dialog(0);
             forms::line_typed(win, st, phone, &what, text);

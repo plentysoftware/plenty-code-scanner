@@ -509,6 +509,20 @@ pub fn privacy_rows(k: &Kept, lock_on: bool) -> Vec<Row> {
         Some("cs_unshorten_info"),
     ));
     rows.push(note(&w("cs_online_note")));
+    // Wi-Fi passwords through Plenty Connect, sealed with a password typed once on each phone (Declan, 17 Dec)
+    let line = match crate::wifikey::status(k) {
+        crate::wifikey::Status::NotJoined => "cs_wifi_sync_join",
+        crate::wifikey::Status::NotSet => "cs_wifi_sync_off",
+        crate::wifikey::Status::TypeHere => "cs_wifi_sync_type",
+        crate::wifikey::Status::On => "cs_wifi_sync_on",
+    };
+    rows.push(action(
+        &w("cs_wifi_sync"),
+        Some(&w(line)),
+        "cs_wifi_sync",
+        None,
+        false,
+    ));
     rows
 }
 
@@ -565,6 +579,6 @@ mod tests {
         assert!(set(&mut k, qr.key(), &Value::Bool(true)));
         assert_eq!(formats_on(&k).len(), ALL.len());
         assert!(!set(&mut k, "plenty_bold", &Value::Bool(true)));
-        assert_eq!(privacy_rows(&k, false).len(), 9);
+        assert_eq!(privacy_rows(&k, false).len(), 10);
     }
 }
