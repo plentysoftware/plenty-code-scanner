@@ -1,22 +1,22 @@
 # screens-rust-dark: success
 
-- commit: 2b198d6975bcdf6497ae4eab630b9fa32773102f
+- commit: 5b61826649b1e1030f183cdd560577abd0fb7bed
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50003484542
-- time: 2026-12-17T08:24:38Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50046508630
+- time: 2026-12-17T12:22:11Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :shell-camera:generateDebugAssets UP-TO-DATE
+Note: /home/runner/work/plenty-code-scanner/plenty-code-scanner/plenty-core/crates/plenty-shell/android-camera/src/main/java/org/plentysoftware/shell/camera/PlentyCamera.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
 > Task :shell-camera:bundleLibCompileToJarDebug
-> Task :shell-camera:mergeDebugAssets
+> Task :app:compressDebugAssets
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:compressDebugJavaRes NO-SOURCE
 > Task :shell:compressDebugJavaRes NO-SOURCE
@@ -24,9 +24,8 @@
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
-> Task :shell-camera:bundleLibRuntimeToDirDebug
 > Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mergeExtDexDebug
+> Task :shell-camera:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
 > Task :shell-camera:writeDebugAarMetadata
 > Task :app:checkDebugAarMetadata
@@ -35,16 +34,17 @@
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugResources
 > Task :shell-camera:extractDeepLinksDebug
+> Task :app:mergeLibDexDebug
+> Task :shell:mapDebugSourceSetPaths
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-code-scanner/plenty-code-scanner/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
 > Task :shell-camera:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:mergeDebugResources
+> Task :shell:compileDebugLibraryResources
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
@@ -64,12 +64,12 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
 > Task :shell-camera:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
 > Task :shell-camera:compileDebugLibraryResources
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeExtDexDebug
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :shell-camera:mergeDebugJniLibFolders
@@ -115,7 +115,7 @@ Unable to strip the following libraries, packaging them as they are: libimage_pr
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797493683405.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797508477969.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-code-scanner/plenty-code-scanner/android/build/reports/problems/problems-report.html
 
@@ -125,9 +125,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 56s
+BUILD SUCCESSFUL in 1m 20s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
-90 screenshots, 0 problems: out/report.md
+91 screenshots, 0 problems: out/report.md
 ```
