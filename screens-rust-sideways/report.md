@@ -74,7 +74,7 @@ None.
 - `027.png` sideways: Settings › Scanning › EAN-13 (switched)
   - EAN-13: switched on, then back
 - `028.png` sideways: Settings › Scanning › EAN-8 (switched)
-  - EAN-8: switched on, then back
+  - EAN-8: switched (no change shown), then back
 - `029.png` sideways: Settings › Scanning › UPC-A (switched)
   - UPC-A: switched on, then back
 - `030.png` sideways: Settings › Scanning › UPC-E (switched)
@@ -90,7 +90,7 @@ None.
 - `035.png` sideways: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
 - `036.png` sideways: Settings › Scanning › GS1 DataBar (read only) (switched)
-  - GS1 DataBar (read only): switched on, then back
+  - GS1 DataBar (read only): switched (no change shown), then back
 - `037.png` sideways: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `038.png` sideways: Settings › Scanning › Look harder (switched)
@@ -157,52 +157,53 @@ None.
   - Kind of file, PNG: opened a dialog
 - `068.png` sideways: Settings › Making codes › Size, 1024 px (over the page)
   - Size, 1024 px: opened a dialog
-  - Saved styles: did nothing on screen
-- `069.png` sideways: Settings › Making codes › My card
+- `069.png` sideways: Settings › Making codes › Saved styles
+  - Saved styles: opened Saved styles
+- `070.png` sideways: Settings › Making codes › My card
   - My card: opened My card
-- `070.png` sideways: Settings › Making codes › My card › Mobile in the code (switched)
+- `071.png` sideways: Settings › Making codes › My card › Mobile in the code (switched)
   - Mobile in the code: switched on, then back
-- `071.png` sideways: Settings › Making codes › My card › Save (over the page)
+- `072.png` sideways: Settings › Making codes › My card › Save (over the page)
   - Save: changed the page
-- `072.png` sideways: Settings › Making codes › My card › Email in the code (switched)
+- `073.png` sideways: Settings › Making codes › My card › Email in the code (switched)
   - Email in the code: switched on, then back
-- `073.png` sideways: Settings › Making codes › My card › Work in the code (switched)
+- `074.png` sideways: Settings › Making codes › My card › Work in the code (switched)
   - Work in the code: switched on, then back
-- `074.png` sideways: Settings › Making codes › My card › Address in the code (switched)
+- `075.png` sideways: Settings › Making codes › My card › Address in the code (switched)
   - Address in the code: switched on, then back
-- `075.png` sideways: Settings › Making codes › My card › Show full screen
+- `076.png` sideways: Settings › Making codes › My card › Show full screen
   - Show full screen: opened Brightness turned up · Tap to close
-- `076.png` sideways: Settings › Making codes › Paper, A4 (over the page)
+- `077.png` sideways: Settings › Making codes › Paper, A4 (over the page)
   - Paper, A4: opened a dialog
-- `077.png` sideways: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+- `078.png` sideways: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
   - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
-- `078.png` sideways: Settings › NFC
+- `079.png` sideways: Settings › NFC
   - NFC: opened NFC
-- `079.png` sideways: Settings › Permissions
+- `080.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `080.png` sideways: Settings › Make it yours
+- `081.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Favourite code widget: opened another app or Android's own screen
   - Add the Scan widget: opened another app or Android's own screen
-- `081.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
+- `082.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
-- `082.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+- `083.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `083.png` sideways: Settings › Make it yours › Theme, True black (over the page)
+- `084.png` sideways: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `084.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `085.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `085.png` sideways: Settings › Make it yours › Accent (a list of 10)
+- `086.png` sideways: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `086.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `087.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `087.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `088.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `088.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `089.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `089.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+- `090.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `090.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `091.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
