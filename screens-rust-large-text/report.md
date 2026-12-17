@@ -23,7 +23,7 @@ None.
 - `008.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: did nothing on screen
-  - Share: opened another app or Android's own screen
+  - Share: did nothing on screen
   - Send to a device nearby: did nothing on screen
   - From a file: opened another app or Android's own screen
   - Scan another device's code: did nothing on screen
@@ -53,121 +53,119 @@ None.
   - Copy it by itself: switched on, then back
 - `017.png` large-text: Settings › Scanning › Keep scanning: wait between codes, 1 second (over the page)
   - Keep scanning: wait between codes, 1 second: opened a dialog
-- `018.png` large-text: Settings › Scanning › Codes opens on, Scan (over the page)
-  - Codes opens on, Scan: opened a dialog
-- `019.png` large-text: Settings › Scanning › Camera, Back (over the page)
+  - Codes opens on, Scan: did nothing on screen
+- `018.png` large-text: Settings › Scanning › Camera, Back (over the page)
   - Camera, Back: opened a dialog
-- `020.png` large-text: Settings › Scanning › Keep the screen on while scanning (switched)
+- `019.png` large-text: Settings › Scanning › Keep the screen on while scanning (switched)
   - Keep the screen on while scanning: switched on, then back
-- `021.png` large-text: Settings › Scanning › Torch starts on (switched)
+- `020.png` large-text: Settings › Scanning › Torch starts on (switched)
   - Torch starts on: switched on, then back
-- `022.png` large-text: Settings › Scanning › QR code (switched)
+- `021.png` large-text: Settings › Scanning › QR code (switched)
   - QR code: switched on, then back
-- `023.png` large-text: Settings › Scanning › Data Matrix (switched)
+- `022.png` large-text: Settings › Scanning › Data Matrix (switched)
   - Data Matrix: switched on, then back
-- `024.png` large-text: Settings › Scanning › PDF 417 (switched)
-  - PDF 417: switched on, then back
-- `025.png` large-text: Settings › Scanning › Aztec (switched)
+- `023.png` large-text: Settings › Scanning › PDF 417 (switched)
+  - PDF 417: switched (no change shown), then back
+- `024.png` large-text: Settings › Scanning › Aztec (switched)
   - Aztec: switched on, then back
-- `026.png` large-text: Settings › Scanning › MaxiCode (read only) (switched)
+- `025.png` large-text: Settings › Scanning › MaxiCode (read only) (switched)
   - MaxiCode (read only): switched on, then back
-- `027.png` large-text: Settings › Scanning › EAN-13 (switched)
+- `026.png` large-text: Settings › Scanning › EAN-13 (switched)
   - EAN-13: switched on, then back
-- `028.png` large-text: Settings › Scanning › EAN-8 (switched)
+- `027.png` large-text: Settings › Scanning › EAN-8 (switched)
   - EAN-8: switched on, then back
-- `029.png` large-text: Settings › Scanning › UPC-A (switched)
+- `028.png` large-text: Settings › Scanning › UPC-A (switched)
   - UPC-A: switched on, then back
-- `030.png` large-text: Settings › Scanning › UPC-E (switched)
+- `029.png` large-text: Settings › Scanning › UPC-E (switched)
   - UPC-E: switched on, then back
-- `031.png` large-text: Settings › Scanning › Code 128 (switched)
-  - Code 128: switched (no change shown), then back
-- `032.png` large-text: Settings › Scanning › Code 39 (switched)
+- `030.png` large-text: Settings › Scanning › Code 128 (switched)
+  - Code 128: switched on, then back
+- `031.png` large-text: Settings › Scanning › Code 39 (switched)
   - Code 39: switched on, then back
-- `033.png` large-text: Settings › Scanning › Code 93 (switched)
+- `032.png` large-text: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
-- `034.png` large-text: Settings › Scanning › Codabar (switched)
-  - Codabar: switched on, then back
-- `035.png` large-text: Settings › Scanning › ITF (switched)
+- `033.png` large-text: Settings › Scanning › Codabar (switched)
+  - Codabar: switched (no change shown), then back
+- `034.png` large-text: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
-- `036.png` large-text: Settings › Scanning › GS1 DataBar (read only) (switched)
+- `035.png` large-text: Settings › Scanning › GS1 DataBar (read only) (switched)
   - GS1 DataBar (read only): switched on, then back
-- `037.png` large-text: Settings › Scanning › Light-on-dark codes (switched)
+- `036.png` large-text: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
-- `038.png` large-text: Settings › Scanning › Look harder (switched)
+- `037.png` large-text: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
-- `039.png` large-text: Settings › Scanning › Warn when scanned before (switched)
+- `038.png` large-text: Settings › Scanning › Warn when scanned before (switched)
   - Warn when scanned before: switched on, then back
-- `040.png` large-text: Settings › Results
+- `039.png` large-text: Settings › Results
   - Results: opened Results
-- `041.png` large-text: Settings › Results › Take tracking off links (switched)
+- `040.png` large-text: Settings › Results › Take tracking off links (switched)
   - Take tracking off links: switched on, then back
-- `042.png` large-text: Settings › Results › Look-alike warnings, Always on (over the page)
+- `041.png` large-text: Settings › Results › Look-alike warnings, Always on (over the page)
   - Look-alike warnings, Always on: changed the page
-- `043.png` large-text: Settings › Results › Ask which browser each time (switched)
+- `042.png` large-text: Settings › Results › Ask which browser each time (switched)
   - Ask which browser each time: switched on, then back
-- `044.png` large-text: Settings › Results › Product lookups, 0 of 6 on
+- `043.png` large-text: Settings › Results › Product lookups, 0 of 6 on
   - Product lookups, 0 of 6 on: opened Product lookups
-- `045.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
+- `044.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
   - Open Food Facts: switched on, then back
-- `046.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
+- `045.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
   - Open Beauty Facts: switched on, then back
-- `047.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
+- `046.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
   - Open Pet Food Facts: switched on, then back
-- `048.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
+- `047.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
   - Open Products Facts: switched on, then back
-- `049.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
+- `048.png` large-text: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
   - Open Library: switched on, then back
-- `050.png` large-text: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
+- `049.png` large-text: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
   - MusicBrainz: switched on, then back
-- `051.png` large-text: Settings › Results › Show product pictures (switched)
+- `050.png` large-text: Settings › Results › Show product pictures (switched)
   - Show product pictures: switched on, then back
-- `052.png` large-text: Settings › Results › Search sites
+- `051.png` large-text: Settings › Results › Search sites
   - Search sites: opened Search sites
-- `053.png` large-text: Settings › Results › Search sites › DuckDuckGo
+- `052.png` large-text: Settings › Results › Search sites › DuckDuckGo
   - DuckDuckGo: opened DuckDuckGo
-- `054.png` large-text: Settings › Results › Search sites › Google
+- `053.png` large-text: Settings › Results › Search sites › Google
   - Google: opened Google
-- `055.png` large-text: Settings › Results › Search sites › eBay
+- `054.png` large-text: Settings › Results › Search sites › eBay
   - eBay: opened eBay
-- `056.png` large-text: Settings › Results › Search sites › Bunnings
+- `055.png` large-text: Settings › Results › Search sites › Bunnings
   - Bunnings: opened Bunnings
-- `057.png` large-text: Settings › Results › Search sites › Booktopia (books)
+- `056.png` large-text: Settings › Results › Search sites › Booktopia (books)
   - Booktopia (books): opened Booktopia (books)
-- `058.png` large-text: Settings › Results › Search sites › Discogs (music)
+- `057.png` large-text: Settings › Results › Search sites › Discogs (music)
   - Discogs (music): opened Discogs (music)
-- `059.png` large-text: Settings › Results › Search sites › Add a site
+- `058.png` large-text: Settings › Results › Search sites › Add a site
   - Add a site: opened Add a site
   - Go back to the starting sites: did nothing on screen
-- `060.png` large-text: Settings › Results › Home Assistant tags, Ask first (over the page)
+- `059.png` large-text: Settings › Results › Home Assistant tags, Ask first (over the page)
   - Home Assistant tags, Ask first: opened a dialog
-- `061.png` large-text: Settings › Making codes
+- `060.png` large-text: Settings › Making codes
   - Making codes: opened Making codes
-- `062.png` large-text: Settings › Making codes › Code colour, #000000 (over the page)
+- `061.png` large-text: Settings › Making codes › Code colour, #000000 (over the page)
   - Code colour, #000000: opened a dialog
-- `063.png` large-text: Settings › Making codes › Background, #FFFFFF (over the page)
+- `062.png` large-text: Settings › Making codes › Background, #FFFFFF (over the page)
   - Background, #FFFFFF: opened a dialog
-- `064.png` large-text: Settings › Making codes › Dots, Square (over the page)
+- `063.png` large-text: Settings › Making codes › Dots, Square (over the page)
   - Dots, Square: opened a dialog
-- `065.png` large-text: Settings › Making codes › Corners, Square (over the page)
+- `064.png` large-text: Settings › Making codes › Corners, Square (over the page)
   - Corners, Square: opened a dialog
-- `066.png` large-text: Settings › Making codes › Error correction, Medium (over the page)
+- `065.png` large-text: Settings › Making codes › Error correction, Medium (over the page)
   - Error correction, Medium: opened a dialog
-- `067.png` large-text: Settings › Making codes › Margin, 4 (a list of 9)
+- `066.png` large-text: Settings › Making codes › Margin, 4 (a list of 9)
   - Margin, 4: opened a list of 9 choices
-- `068.png` large-text: Settings › Making codes › Kind of file, PNG (over the page)
-  - Kind of file, PNG: opened a dialog
-- `069.png` large-text: Settings › Making codes › Size, 1024 px (over the page)
+  - Kind of file, PNG: did nothing on screen
+- `067.png` large-text: Settings › Making codes › Size, 1024 px (over the page)
   - Size, 1024 px: opened a dialog
-- `070.png` large-text: Settings › Making codes › Saved styles
+- `068.png` large-text: Settings › Making codes › Saved styles
   - Saved styles: opened Saved styles
   - My card: did nothing on screen
-- `071.png` large-text: Settings › Making codes › Paper, A4 (over the page)
+- `069.png` large-text: Settings › Making codes › Paper, A4 (over the page)
   - Paper, A4: opened a dialog
-- `072.png` large-text: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+- `070.png` large-text: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
   - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
-- `073.png` large-text: Settings › NFC
+- `071.png` large-text: Settings › NFC
   - NFC: opened NFC
-- `074.png` large-text: Settings › Permissions
+- `072.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
