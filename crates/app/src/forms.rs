@@ -504,7 +504,13 @@ pub fn open_site(win: &CodesWindow, st: &mut Ui, _phone: &dyn AppPhone, row: Opt
         design: Design::default(),
         parent: None,
     };
-    show_form(win, st, f, &w("cs_set_sites"));
+    // titled for the site (or Add a site), apart from the Search sites page it opens from
+    let title = if row.is_some() && !s.name.trim().is_empty() {
+        s.name.trim().to_string()
+    } else {
+        w("cs_add_site")
+    };
+    show_form(win, st, f, &title);
 }
 
 fn show_form(win: &CodesWindow, st: &mut Ui, f: Form, title: &str) {
