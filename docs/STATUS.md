@@ -2,6 +2,10 @@
 
 _Branch `rust`. Version 0.1.0 (beta), VERSION_CODE 1, a new app in Rust on Plenty Core. Under 40 lines._
 
+## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+
+- First open's link says "Read the privacy policy", the family's fixed words (was "Read the privacy promise"). d7d5e53: Build 50073438101, Screens 50073438010 green.
+
 ## Release 0.1.0 (17 Dec)
 - **0.1.0 (beta) released from `rust` to `main` at Declan's word, without the phone click-check** (Declan checks after release; list under Decisions). **Released:** `main` 5b61826 (fast-forwarded from GitHub's Initial commit), tag `v0.1.0`, Release 50053371585 green (https://github.com/plentysoftware/plenty-code-scanner/releases/tag/v0.1.0); on that commit on `rust` Build 50046508469 and Screens 50046508630 green. The three APKs (version codes 11, 12, 13) carry the family fingerprint 1a5e1a45…45d83b (apksigner). F-Droid and the website are updated separately. Release note: `.github/release-note.md` (Plenty Core 0.31.1; says it isn't checked on a real phone yet and that the Wi-Fi password lock needs a second phone). The Home Assistant "old server" words now name Plenty Connect 0.34.0 (where `ha-tags` shipped; they said 0.33.0).
 
