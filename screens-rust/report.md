@@ -74,7 +74,7 @@ None.
 - `027.png` normal: Settings › Scanning › EAN-13 (switched)
   - EAN-13: switched on, then back
 - `028.png` normal: Settings › Scanning › EAN-8 (switched)
-  - EAN-8: switched (no change shown), then back
+  - EAN-8: switched on, then back
 - `029.png` normal: Settings › Scanning › UPC-A (switched)
   - UPC-A: switched on, then back
 - `030.png` normal: Settings › Scanning › UPC-E (switched)
@@ -82,7 +82,7 @@ None.
 - `031.png` normal: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
 - `032.png` normal: Settings › Scanning › Code 39 (switched)
-  - Code 39: switched (no change shown), then back
+  - Code 39: switched on, then back
 - `033.png` normal: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
 - `034.png` normal: Settings › Scanning › Codabar (switched)
@@ -90,13 +90,13 @@ None.
 - `035.png` normal: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
 - `036.png` normal: Settings › Scanning › GS1 DataBar (read only) (switched)
-  - GS1 DataBar (read only): switched on, then back
+  - GS1 DataBar (read only): switched (no change shown), then back
 - `037.png` normal: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `038.png` normal: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
 - `039.png` normal: Settings › Scanning › Warn when scanned before (switched)
-  - Warn when scanned before: switched (no change shown), then back
+  - Warn when scanned before: switched on, then back
 - `040.png` normal: Settings › Results
   - Results: opened Results
 - `041.png` normal: Settings › Results › Take tracking off links (switched)
