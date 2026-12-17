@@ -1,15 +1,16 @@
-# screens-rust-dark: success
+# screens-rust-dark: cancelled
 
-- commit: 333989233a5b70917c5d5939b47eb11b376ffeb0
+- commit: f2f4d437d821b97becc6830ca04b1455b3758bf4
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/49944239059
-- time: 2026-12-17T01:04:12Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/49948886300
+- time: 2026-12-17T01:22:04Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+
 > Task :shell-camera:generateDebugAssets UP-TO-DATE
 > Task :shell-camera:bundleLibCompileToJarDebug
 > Task :shell-camera:mergeDebugAssets
@@ -22,15 +23,14 @@
 > Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell-camera:compressDebugJavaRes NO-SOURCE
 > Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
 > Task :shell-camera:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mergeExtDexDebug
 > Task :shell-camera:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
+> Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -41,10 +41,8 @@
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:81 to replace other declarations but no other declaration present
 
 > Task :shell-camera:extractDeepLinksDebug
-> Task :app:mergeLibDexDebug
-> Task :shell:mapDebugSourceSetPaths
 > Task :shell-camera:processDebugManifest
-> Task :shell:compileDebugLibraryResources
+> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugResources
 
 > Task :app:processDebugMainManifest
@@ -65,14 +63,17 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
 > Task :shell-camera:mapDebugSourceSetPaths
+> Task :shell:compileDebugLibraryResources
 > Task :shell-camera:compileDebugLibraryResources
-> Task :app:processDebugManifestForPackage
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
 > Task :shell-camera:mergeDebugJniLibFolders
+> Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeExtDexDebug
 > Task :shell-camera:mergeDebugNativeLibs NO-SOURCE
 > Task :shell-camera:copyDebugJniLibsProjectOnly
 > Task :app:processDebugResources
@@ -96,26 +97,26 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libimage_processing_util_jni.so, libplenty_code_scanner.so, libsurface_util_jni.so. Run with --info option to learn more.
 
+> Task :shell-camera:checkDebugAarMetadata
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
 > Task :shell-camera:stripDebugDebugSymbols NO-SOURCE
-> Task :shell-camera:checkDebugAarMetadata
-> Task :shell-camera:copyDebugJniLibsProjectAndLocalJars
 > Task :shell-camera:extractDebugAnnotations
 > Task :shell-camera:extractDeepLinksForAarDebug
 > Task :shell-camera:mergeDebugGeneratedProguardFiles
 > Task :shell-camera:mergeDebugConsumerProguardFiles
 > Task :shell-camera:prepareDebugArtProfile
 > Task :shell-camera:prepareLintJarForPublish
+> Task :shell-camera:copyDebugJniLibsProjectAndLocalJars
 > Task :shell-camera:mergeDebugJavaResource
 > Task :shell-camera:syncDebugLibJars
 > Task :shell-camera:bundleDebugAar
+> Task :shell-camera:assembleDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-> Task :shell-camera:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797468433405.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797470210744.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-code-scanner/plenty-code-scanner/android/build/reports/problems/problems-report.html
 
@@ -125,9 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 56s
+BUILD SUCCESSFUL in 1m 27s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
-55 screenshots, 0 problems: out/report.md
 ```
