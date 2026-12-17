@@ -94,7 +94,7 @@ None.
 - `037.png` tablet: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `038.png` tablet: Settings › Scanning › Look harder (switched)
-  - Look harder: switched on, then back
+  - Look harder: switched (no change shown), then back
 - `039.png` tablet: Settings › Scanning › Warn when scanned before (switched)
   - Warn when scanned before: switched on, then back
 - `040.png` tablet: Settings › Results
@@ -289,7 +289,7 @@ None.
   - Find out where short links go: switched on, then back
 - `132.png` tablet: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
   - Wi-Fi passwords on Plenty Connect: changed the page
-  - Help: opened another app or Android's own screen
+  - Help: did nothing on screen
 - `133.png` tablet: Settings › About
   - About: opened About
   - App version, 0.1.0: did nothing on screen
