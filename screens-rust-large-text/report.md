@@ -23,11 +23,11 @@ None.
 - `008.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: did nothing on screen
-  - Share: opened another app or Android's own screen
+  - Share: did nothing on screen
   - Send to a device nearby: did nothing on screen
   - From a file: opened another app or Android's own screen
   - Scan another device's code: did nothing on screen
-  - Bring in a CSV: opened another app or Android's own screen
+  - Bring in a CSV: did nothing on screen
   - Bring in a JSON export or a backup: opened another app or Android's own screen
   - Export History as CSV: opened another app or Android's own screen
   - Export count lists as CSV: opened another app or Android's own screen
@@ -60,13 +60,13 @@ None.
 - `020.png` large-text: Settings › Scanning › Keep the screen on while scanning (switched)
   - Keep the screen on while scanning: switched on, then back
 - `021.png` large-text: Settings › Scanning › Torch starts on (switched)
-  - Torch starts on: switched on, then back
+  - Torch starts on: switched (no change shown), then back
 - `022.png` large-text: Settings › Scanning › QR code (switched)
   - QR code: switched on, then back
 - `023.png` large-text: Settings › Scanning › Data Matrix (switched)
   - Data Matrix: switched on, then back
 - `024.png` large-text: Settings › Scanning › PDF 417 (switched)
-  - PDF 417: switched on, then back
+  - PDF 417: switched (no change shown), then back
 - `025.png` large-text: Settings › Scanning › Aztec (switched)
   - Aztec: switched on, then back
 - `026.png` large-text: Settings › Scanning › MaxiCode (read only) (switched)
@@ -80,7 +80,7 @@ None.
 - `030.png` large-text: Settings › Scanning › UPC-E (switched)
   - UPC-E: switched on, then back
 - `031.png` large-text: Settings › Scanning › Code 128 (switched)
-  - Code 128: switched on, then back
+  - Code 128: switched (no change shown), then back
 - `032.png` large-text: Settings › Scanning › Code 39 (switched)
   - Code 39: switched on, then back
 - `033.png` large-text: Settings › Scanning › Code 93 (switched)
@@ -160,27 +160,14 @@ None.
   - Size, 1024 px: opened a dialog
 - `070.png` large-text: Settings › Making codes › Saved styles
   - Saved styles: opened Saved styles
-- `071.png` large-text: Settings › Making codes › My card
-  - My card: opened My card
-- `072.png` large-text: Settings › Making codes › My card › Mobile in the code (switched)
-  - Mobile in the code: switched on, then back
-- `073.png` large-text: Settings › Making codes › My card › Email in the code (switched)
-  - Email in the code: switched on, then back
-- `074.png` large-text: Settings › Making codes › My card › Save (over the page)
-  - Save: changed the page
-- `075.png` large-text: Settings › Making codes › My card › Work in the code (switched)
-  - Work in the code: switched on, then back
-- `076.png` large-text: Settings › Making codes › My card › Address in the code (switched)
-  - Address in the code: switched on, then back
-- `077.png` large-text: Settings › Making codes › My card › Show full screen
-  - Show full screen: opened Brightness turned up · Tap to close
-- `078.png` large-text: Settings › Making codes › Paper, A4 (over the page)
+  - My card: did nothing on screen
+- `071.png` large-text: Settings › Making codes › Paper, A4 (over the page)
   - Paper, A4: opened a dialog
-- `079.png` large-text: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+- `072.png` large-text: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
   - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
-- `080.png` large-text: Settings › NFC
+- `073.png` large-text: Settings › NFC
   - NFC: opened NFC
-- `081.png` large-text: Settings › Permissions
+- `074.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
