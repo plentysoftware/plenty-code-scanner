@@ -174,5 +174,5 @@ None.
   - Address in the code: switched on, then back
 - `077.png` sideways: Settings › Making codes › My card › Show full screen
   - Show full screen: opened Brightness turned up · Tap to close
-  - (came back to My card, not Making codes)
-  - (came back to My card, not Settings)
+  - (came back to Scan, not Making codes)
+  - (came back to , not Settings)
