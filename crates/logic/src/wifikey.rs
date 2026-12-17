@@ -38,7 +38,7 @@ pub fn lock_of(k: &Kept) -> Option<Lock> {
         return None;
     }
     k.fields(&lock_id(&k.state.person))
-        .and_then(|m| Lock::from_fields(&m))
+        .and_then(|m| wifi::lock_from_fields(&m))
 }
 
 /// Where Wi-Fi passwords stand on this phone.
@@ -88,14 +88,14 @@ pub fn set_password(k: &mut Kept, phone: &dyn Phone, password: &str, rounds: u32
     if k.state.person.is_empty() || password.chars().count() < MIN_CHARS || lock_of(k).is_some() {
         return false;
     }
-    let Some((lock, key)) = Lock::new(password, rounds) else {
+    let Ok((lock, key)) = Lock::new(password, rounds) else {
         return false;
     };
     if !keep_key(k, phone, &key) {
         return false;
     }
     let now = phone.now();
-    if k.put(&lock_id(&k.state.person), lock.to_fields(), now)
+    if k.put(&lock_id(&k.state.person), wifi::lock_fields(&lock), now)
         .is_err()
     {
         k.state.wifi_key.clear();

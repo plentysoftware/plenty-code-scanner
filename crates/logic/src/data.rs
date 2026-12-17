@@ -7,6 +7,7 @@ use std::io::Cursor;
 
 use codescanner::history::Scan;
 use plenty_backup::everything::{self, Entry as ZipEntry, Info, Part};
+use plenty_store::binfile;
 use serde_json::{json, Map, Value};
 
 use crate::keep::Kept;
@@ -27,15 +28,15 @@ pub fn backup_name(phone: &dyn Phone) -> String {
     format!("plenty-codescanner-{}.zip", stamp(phone, "%Y-%m-%d-%H%M"))
 }
 
-/// Codes' backup: every record (with its id, share and whether it's in the bin) and the settings.
+/// Codes' backup: every record (with its id and share), the recycle bin (Plenty Core's `bin.json`, each with its
+/// deletion day) and the settings.
 pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
-    // the bin's records go too (store.list leaves them out), marked as deleted
+    let now = phone.now();
     let records: Vec<Value> = k
         .store
         .list(COLLECTION)
         .unwrap_or_default()
         .into_iter()
-        .chain(k.store.bin(COLLECTION).unwrap_or_default())
         .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "deletedAt": s.deleted_at, "data": s.data}))
         .collect();
     let data = serde_json::to_vec(&json!({"collection": COLLECTION, "records": records}))
@@ -47,6 +48,9 @@ pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
         }),
         Part::new("settings", &["settings"], move || {
             Ok(ZipEntry::bytes("settings.json", settings))
+        }),
+        everything::bin_part(|| {
+            binfile::write(&k.store, &[COLLECTION], now).map_err(|e| e.to_string())
         }),
     ];
     let info = Info {
@@ -60,13 +64,15 @@ pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
     Ok(out.into_inner())
 }
 
-/// Brings a backup back: records that aren't here are added (the bin's stay in the bin). Gives how many were added.
+/// Brings a backup back: records that aren't here are added, and the bin's go back into the bin with their own
+/// deletion day (Plenty Core's `bin.json`; a backup made before it kept them in `data/codes.json` marked as deleted,
+/// and those still come back to the bin). Gives how many were added.
 pub fn restore(k: &mut Kept, phone: &dyn Phone, zip: &[u8]) -> Result<usize, String> {
     let mut data = Vec::new();
-    let opened = everything::open(Cursor::new(zip), &mut data).map_err(|e| e.to_string())?;
-    if opened.is_none() {
+    let Some(opened) = everything::open(Cursor::new(zip), &mut data).map_err(|e| e.to_string())?
+    else {
         return Err(w("cs_not_a_backup"));
-    }
+    };
     let v: Value = serde_json::from_slice(&data).map_err(|_| w("cs_not_a_backup"))?;
     let mut added = 0;
     for r in v
@@ -86,7 +92,8 @@ pub fn restore(k: &mut Kept, phone: &dyn Phone, zip: &[u8]) -> Result<usize, Str
         {
             continue;
         }
-        // the bin's keep the day they were deleted, so their 30 days run on (older backups: from now)
+        // a backup made before bin.json: the bin's keep the day they were deleted, so their 30 days run on (older
+        // backups: from now)
         let binned = r.get("deleted").and_then(Value::as_bool) == Some(true);
         let deleted_at = r
             .get("deletedAt")
@@ -101,6 +108,9 @@ pub fn restore(k: &mut Kept, phone: &dyn Phone, zip: &[u8]) -> Result<usize, Str
                 let _ = k.store.delete(COLLECTION, id, deleted_at);
             }
         }
+    }
+    if let Some(bin) = opened.bin() {
+        added += binfile::restore(&k.store, bin, &[COLLECTION], phone.now()).unwrap_or(0);
     }
     Ok(added)
 }
@@ -288,5 +298,54 @@ mod tests {
         assert_eq!(bin.len(), 1, "the binned code is back in the bin");
         assert_eq!(bin[0].0, gone);
         assert_eq!(k2.codes().len(), 1, "and not in History");
+        // in Plenty Core's bin.json, not in the data file
+        let mut data = Vec::new();
+        let opened = everything::open(Cursor::new(&zip), &mut data)
+            .unwrap()
+            .unwrap();
+        assert!(opened.bin().is_some());
+        assert!(!String::from_utf8(data).unwrap().contains(&gone));
+    }
+
+    #[test]
+    fn a_backup_from_before_bin_json_still_brings_its_bin_back() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = Fake::new(dir.path());
+        let mut k = Kept::open(dir.path()).unwrap();
+        crate::act::save_made(&mut k, &phone, "", None, "QR_CODE", "kept", "Kept", None).unwrap();
+        let gone = crate::act::save_made(&mut k, &phone, "", None, "QR_CODE", "gone", "Gone", None)
+            .unwrap();
+        crate::act::to_bin(&mut k, &phone, std::slice::from_ref(&gone));
+        // the backup as Codes wrote it before bin.json: the bin's records in data/codes.json, marked as deleted
+        let records: Vec<Value> = k
+            .store
+            .list(COLLECTION)
+            .unwrap()
+            .into_iter()
+            .chain(k.store.bin(COLLECTION).unwrap())
+            .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "deletedAt": s.deleted_at, "data": s.data}))
+            .collect();
+        let data =
+            serde_json::to_vec(&json!({"collection": COLLECTION, "records": records})).unwrap();
+        let parts = vec![Part::new("data:codes", &["data"], move || {
+            Ok(ZipEntry::bytes("data/codes.json", data))
+        })];
+        let info = Info {
+            app: crate::APP_ID.into(),
+            app_name: "Plenty Code Scanner".into(),
+            version: Some("0.1.0".into()),
+            made: phone.now(),
+        };
+        let mut zip = Cursor::new(Vec::new());
+        everything::write(&mut zip, parts, &info).unwrap();
+        let other = tempfile::tempdir().unwrap();
+        let mut k2 = Kept::open(other.path()).unwrap();
+        assert_eq!(restore(&mut k2, &phone, &zip.into_inner()).unwrap(), 2);
+        assert_eq!(
+            k2.bin().len(),
+            1,
+            "the old file's binned code is in the bin"
+        );
+        assert_eq!(k2.codes().len(), 1);
     }
 }

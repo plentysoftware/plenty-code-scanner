@@ -52,6 +52,7 @@ pub fn app() -> App {
         home_assistant: false,
         widgets: Vec::new(),
         bottom_bar: true,
+        export: Default::default(),
     }
 }
 

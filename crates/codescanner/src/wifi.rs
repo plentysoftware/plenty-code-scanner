@@ -8,97 +8,34 @@
 //! shows the network without it).
 
 use plenty_codes::content::{self, Content};
-use plenty_crypto::encoding::{b64u, unb64u};
 /// The person's key for Wi-Fi passwords.
 pub use plenty_crypto::keys::Key;
 use plenty_crypto::keys::{gcm_open, gcm_seal, random_bytes};
-use plenty_crypto::locked::password_key;
 use serde_json::{json, Map, Value};
 
 /// Rounds a new lock takes (PBKDF2-HMAC-SHA256, as Plenty Core's locked containers).
-pub const ROUNDS: u32 = 600_000;
-const MIN_ROUNDS: u32 = 10_000;
-const MAX_ROUNDS: u32 = 5_000_000;
-const PREFIX: &str = "pcl1:";
-const CHECK: &[u8] = b"plenty-container-check-v1";
+pub const ROUNDS: u32 = plenty_crypto::container::ROUNDS;
 /// The lock record's kind.
 pub const LOCK_KIND: &str = "wifilock";
 
 /// What's kept beside the codes (the person's `<person>.wifilock` record, private, synced): enough to check a
-/// password and make the key again, never the key. The same format as Plenty Core's `container::Lock` (Core
-/// 0.29.0), so Codes can take that when it moves to a newer Core, with nothing to change in what's kept.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Lock {
-    /// The salt, base64url.
-    pub salt: String,
-    /// The rounds.
-    pub rounds: u32,
-    /// A known text sealed with the key.
-    pub check: String,
+/// password and make the key again, never the key. Plenty Core's locked containers' own lock (Core 0.31.0); Codes
+/// kept a copy of the same format before, so the locks already kept still open.
+pub use plenty_crypto::container::Lock;
+
+/// A lock as a record's fields (its kind, salt, rounds and check).
+pub fn lock_fields(lock: &Lock) -> Map<String, Value> {
+    let mut m = Map::new();
+    m.insert("kind".into(), Value::String(LOCK_KIND.into()));
+    if let Value::Object(v) = lock.to_value() {
+        m.extend(v);
+    }
+    m
 }
 
-impl Lock {
-    /// A new lock for a password: the lock to keep, and the key.
-    pub fn new(password: &str, rounds: u32) -> Option<(Lock, Key)> {
-        if password.is_empty() {
-            return None;
-        }
-        let rounds = rounds.clamp(MIN_ROUNDS, MAX_ROUNDS);
-        let salt = random_bytes(16);
-        let key = password_key(password, &salt, rounds);
-        let iv = random_bytes(12);
-        let sealed = gcm_seal(&key, &iv, CHECK, b"check").ok()?;
-        let check = format!("{PREFIX}{}", b64u(&[iv, sealed].concat()));
-        Some((
-            Lock {
-                salt: b64u(&salt),
-                rounds,
-                check,
-            },
-            key,
-        ))
-    }
-
-    /// The key, if the password is the right one.
-    pub fn key(&self, password: &str) -> Option<Key> {
-        if !(MIN_ROUNDS..=MAX_ROUNDS).contains(&self.rounds) {
-            return None;
-        }
-        let salt = unb64u(&self.salt).ok()?;
-        let key = password_key(password, &salt, self.rounds);
-        self.fits(&key).then_some(key)
-    }
-
-    /// Whether a key is this lock's (one kept under the Keystore, after the password changed on another phone).
-    pub fn fits(&self, key: &Key) -> bool {
-        let Some(bytes) = self.check.strip_prefix(PREFIX).and_then(|b| unb64u(b).ok()) else {
-            return false;
-        };
-        if bytes.len() < 12 + 16 {
-            return false;
-        }
-        let (iv, rest) = bytes.split_at(12);
-        gcm_open(key, iv, rest, b"check").is_ok_and(|c| c == CHECK)
-    }
-
-    /// As a record's fields.
-    pub fn to_fields(&self) -> Map<String, Value> {
-        let mut m = Map::new();
-        m.insert("kind".into(), Value::String(LOCK_KIND.into()));
-        m.insert("salt".into(), Value::String(self.salt.clone()));
-        m.insert("rounds".into(), json!(self.rounds));
-        m.insert("check".into(), Value::String(self.check.clone()));
-        m
-    }
-
-    /// From a record's fields.
-    pub fn from_fields(m: &Map<String, Value>) -> Option<Lock> {
-        Some(Lock {
-            salt: m.get("salt")?.as_str()?.to_string(),
-            rounds: u32::try_from(m.get("rounds")?.as_u64()?).ok()?,
-            check: m.get("check")?.as_str()?.to_string(),
-        })
-    }
+/// A lock from a record's fields.
+pub fn lock_from_fields(m: &Map<String, Value>) -> Option<Lock> {
+    Lock::from_value(&Value::Object(m.clone()))
 }
 
 /// 12 random bytes, for sealing one Wi-Fi code.
@@ -274,16 +211,34 @@ mod tests {
     #[test]
     fn a_lock_made_from_a_password() {
         let (lock, key) = Lock::new("kettle reef night", 10_000).unwrap();
-        let back = Lock::from_fields(&lock.to_fields()).unwrap();
+        let back = lock_from_fields(&lock_fields(&lock)).unwrap();
         assert_eq!(back, lock);
-        assert_eq!(lock.to_fields()["kind"], LOCK_KIND);
+        assert_eq!(lock_fields(&lock)["kind"], LOCK_KIND);
         let again = back.key("kettle reef night").unwrap();
         assert_eq!(again.bytes(), key.bytes());
-        assert!(back.key("wrong").is_none());
+        assert!(back.key("wrong").is_err());
         assert!(back.fits(&key));
         assert!(!back.fits(&Key::from_slice(&[9; 32]).unwrap()));
-        assert!(Lock::new("", 10_000).is_none());
+        assert!(Lock::new("", 10_000).is_err());
         assert_eq!(key_from(key.bytes()).unwrap().bytes(), key.bytes());
+    }
+
+    #[test]
+    fn a_lock_kept_before_core_0_31_still_opens() {
+        // the check as Codes' own copy of the format made it: pcl1: and base64url of iv | the sealed known text
+        let salt = [3u8; 16];
+        let key = plenty_crypto::locked::password_key("kettle reef night", &salt, 10_000);
+        let iv = [5u8; 12];
+        let sealed = gcm_seal(&key, &iv, b"plenty-container-check-v1", b"check").unwrap();
+        let old = json!({
+            "kind": LOCK_KIND,
+            "salt": plenty_crypto::encoding::b64u(&salt),
+            "rounds": 10_000,
+            "check": format!("pcl1:{}", plenty_crypto::encoding::b64u(&[iv.to_vec(), sealed].concat())),
+        });
+        let lock = lock_from_fields(old.as_object().unwrap()).unwrap();
+        assert_eq!(lock.key("kettle reef night").unwrap().bytes(), key.bytes());
+        assert!(lock.fits(&key));
     }
 
     #[test]
