@@ -35,8 +35,15 @@ pub fn svg(format: &str, text: &str, d: &Design, px: u32) -> Option<(String, boo
         ecc = Ecc::from_key("high");
     }
     let sq = make::squares(f, &ready, ecc).ok()?;
-    let s = draw::svg(&sq, f.two_d(), d, None, px);
-    let ok = draw::scans_back(&sq, f.two_d(), d, None, &ready);
+    // an icon in the middle (Design's In the middle): Plenty Core's icon drawn there
+    let icon = if d.centre.kind == "icon" {
+        plenty_ui::icons::svg(&d.centre.icon)
+    } else {
+        None
+    };
+    let art = icon.map(|b| draw::Art::Icon(String::from_utf8_lossy(b).into_owned()));
+    let s = draw::svg(&sq, f.two_d(), d, art.as_ref(), px);
+    let ok = draw::scans_back(&sq, f.two_d(), d, art.as_ref(), &ready);
     Some((s, ok))
 }
 

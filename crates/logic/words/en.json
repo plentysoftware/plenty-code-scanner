@@ -393,10 +393,8 @@
     "cs_see_through": "See-through background",
     "cs_centre": "In the middle",
     "cs_centre_none": "Nothing",
-    "cs_centre_wifi": "Wi-Fi",
     "cs_centre_link": "Link",
     "cs_centre_phone": "Phone",
-    "cs_centre_email": "Email",
     "cs_centre_place": "Place",
     "cs_centre_contact": "Contact",
     "cs_centre_shop": "Shop",
@@ -413,6 +411,8 @@
     "cs_csv_heading": "The first row is a heading",
     "cs_csv_rows": "%1$s rows",
     "cs_csv_too_big": "That file is too big for a batch. Codes makes up to 5,000 at a time.",
-    "cs_sites_reset_done": "Search sites are back to the starting ones."
+    "cs_sites_reset_done": "Search sites are back to the starting ones.",
+    "cs_centre_message": "Message",
+    "cs_centre_heart": "Heart"
   }
 }

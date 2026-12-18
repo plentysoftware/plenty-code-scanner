@@ -1050,17 +1050,17 @@ pub fn button(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) {
     }
 }
 
-/// Design's middle: none, or one of the icons drawn there (`plenty_codes::draw`'s names).
+/// Design's middle: none, or one of Plenty Core's icons drawn there (`plenty_ui::icons`' names).
 const CENTRES: [(&str, &str); 9] = [
     ("none", "cs_centre_none"),
-    ("wifi", "cs_centre_wifi"),
     ("link", "cs_centre_link"),
-    ("phone", "cs_centre_phone"),
-    ("email", "cs_centre_email"),
+    ("call", "cs_centre_phone"),
+    ("message", "cs_centre_message"),
     ("place", "cs_centre_place"),
-    ("contact", "cs_centre_contact"),
-    ("shop", "cs_centre_shop"),
+    ("person", "cs_centre_contact"),
+    ("shopping", "cs_centre_shop"),
     ("home", "cs_centre_home"),
+    ("heart", "cs_centre_heart"),
 ];
 
 /// A colour picked in Design a code.
