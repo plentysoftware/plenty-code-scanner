@@ -4,205 +4,251 @@
 
 None.
 
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
 ## sideways
 
 - `001.png` sideways: first open 1
-- `002.png` sideways: main screen
-- `003.png` sideways: Settings
-- `004.png` sideways: Settings › Plenty Connect
+- `002.png` sideways: first open 2
+- `003.png` sideways: main screen
+- `004.png` sideways: the History tab
+  - History tab: pictured
+- `005.png` sideways: the Make tab
+  - Make tab: pictured
+- `006.png` sideways: Settings
+- `007.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `005.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+- `008.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `006.png` sideways: Settings › Other ways to sync
+- `009.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-  - Sync with another device, Off: did nothing on screen
-- `007.png` sideways: Settings › Your data
+- `010.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `011.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `012.png` sideways: Settings › Your data
   - Your data: opened Your data
-  - Choose what to export: opened another app or Android's own screen
+  - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `008.png` sideways: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-  - Save to a folder: did nothing on screen
-  - Share: opened another app or Android's own screen
-  - Send to a device nearby: did nothing on screen
-  - From a file: opened another app or Android's own screen
-  - Scan another device's code: did nothing on screen
+  - Transfer between devices: did nothing on screen
   - Bring in a CSV: opened another app or Android's own screen
   - Bring in a JSON export or a backup: opened another app or Android's own screen
   - Export History as CSV: opened another app or Android's own screen
   - Export count lists as CSV: opened another app or Android's own screen
-  - Export as JSON: opened another app or Android's own screen
-  - What's stored: did nothing on screen
-- `009.png` sideways: Settings › Backups
+  - Export as JSON: did nothing on screen
+- `013.png` sideways: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `014.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
   - Back up now, Never: opened another app or Android's own screen
-- `010.png` sideways: Settings › Recycle bin
+- `015.png` sideways: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `011.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
+- `016.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `012.png` sideways: Settings › Scanning
+- `017.png` sideways: Settings › Scanning
   - Scanning: opened Scanning
-- `013.png` sideways: Settings › Scanning › Beep when a code is read (switched)
+- `018.png` sideways: Settings › Scanning › Beep when a code is read (switched)
   - Beep when a code is read: switched on, then back
-- `014.png` sideways: Settings › Scanning › Buzz (switched)
-  - Buzz: switched on, then back
-- `015.png` sideways: Settings › Scanning › Save to History (switched)
+- `019.png` sideways: Settings › Scanning › Buzz (switched)
+  - Buzz: switched (no change shown), then back
+- `020.png` sideways: Settings › Scanning › Save to History (switched)
   - Save to History: switched on, then back
-- `016.png` sideways: Settings › Scanning › Copy it by itself (switched)
+- `021.png` sideways: Settings › Scanning › Copy it by itself (switched)
   - Copy it by itself: switched on, then back
-- `017.png` sideways: Settings › Scanning › Keep scanning: wait between codes, 1 second (over the page)
+- `022.png` sideways: Settings › Scanning › Keep scanning: wait between codes, 1 second (over the page)
   - Keep scanning: wait between codes, 1 second: opened a dialog
-- `018.png` sideways: Settings › Scanning › Codes opens on, Scan (over the page)
+- `023.png` sideways: Settings › Scanning › Codes opens on, Scan (over the page)
   - Codes opens on, Scan: opened a dialog
-- `019.png` sideways: Settings › Scanning › Camera, Back (over the page)
+- `024.png` sideways: Settings › Scanning › Camera, Back (over the page)
   - Camera, Back: opened a dialog
-- `020.png` sideways: Settings › Scanning › Keep the screen on while scanning (switched)
+- `025.png` sideways: Settings › Scanning › Keep the screen on while scanning (switched)
   - Keep the screen on while scanning: switched on, then back
-- `021.png` sideways: Settings › Scanning › Torch starts on (switched)
+- `026.png` sideways: Settings › Scanning › Torch starts on (switched)
   - Torch starts on: switched (no change shown), then back
-- `022.png` sideways: Settings › Scanning › QR code (switched)
+- `027.png` sideways: Settings › Scanning › QR code (switched)
   - QR code: switched on, then back
-- `023.png` sideways: Settings › Scanning › Data Matrix (switched)
+- `028.png` sideways: Settings › Scanning › Data Matrix (switched)
   - Data Matrix: switched on, then back
-- `024.png` sideways: Settings › Scanning › PDF 417 (switched)
+- `029.png` sideways: Settings › Scanning › PDF 417 (switched)
   - PDF 417: switched on, then back
-- `025.png` sideways: Settings › Scanning › Aztec (switched)
+- `030.png` sideways: Settings › Scanning › Aztec (switched)
   - Aztec: switched on, then back
-- `026.png` sideways: Settings › Scanning › MaxiCode (read only) (switched)
+- `031.png` sideways: Settings › Scanning › MaxiCode (read only) (switched)
   - MaxiCode (read only): switched on, then back
-- `027.png` sideways: Settings › Scanning › EAN-13 (switched)
+- `032.png` sideways: Settings › Scanning › EAN-13 (switched)
   - EAN-13: switched on, then back
-- `028.png` sideways: Settings › Scanning › EAN-8 (switched)
+- `033.png` sideways: Settings › Scanning › EAN-8 (switched)
   - EAN-8: switched on, then back
-- `029.png` sideways: Settings › Scanning › UPC-A (switched)
+- `034.png` sideways: Settings › Scanning › UPC-A (switched)
   - UPC-A: switched on, then back
-- `030.png` sideways: Settings › Scanning › UPC-E (switched)
-  - UPC-E: switched on, then back
-- `031.png` sideways: Settings › Scanning › Code 128 (switched)
+- `035.png` sideways: Settings › Scanning › UPC-E (switched)
+  - UPC-E: switched (no change shown), then back
+- `036.png` sideways: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
-- `032.png` sideways: Settings › Scanning › Code 39 (switched)
+- `037.png` sideways: Settings › Scanning › Code 39 (switched)
   - Code 39: switched on, then back
-- `033.png` sideways: Settings › Scanning › Code 93 (switched)
+- `038.png` sideways: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
-- `034.png` sideways: Settings › Scanning › Codabar (switched)
+- `039.png` sideways: Settings › Scanning › Codabar (switched)
   - Codabar: switched on, then back
-- `035.png` sideways: Settings › Scanning › ITF (switched)
-  - ITF: switched on, then back
-- `036.png` sideways: Settings › Scanning › GS1 DataBar (read only) (switched)
-  - GS1 DataBar (read only): switched (no change shown), then back
-- `037.png` sideways: Settings › Scanning › Light-on-dark codes (switched)
-  - Light-on-dark codes: switched on, then back
-- `038.png` sideways: Settings › Scanning › Look harder (switched)
+- `040.png` sideways: Settings › Scanning › ITF (switched)
+  - ITF: switched (no change shown), then back
+- `041.png` sideways: Settings › Scanning › GS1 DataBar (read only) (switched)
+  - GS1 DataBar (read only): switched on, then back
+- `042.png` sideways: Settings › Scanning › Light-on-dark codes (switched)
+  - Light-on-dark codes: switched (no change shown), then back
+- `043.png` sideways: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
-- `039.png` sideways: Settings › Scanning › Warn when scanned before (switched)
-  - Warn when scanned before: switched on, then back
-- `040.png` sideways: Settings › Results
-  - Results: opened Results
-- `041.png` sideways: Settings › Results › Take tracking off links (switched)
-  - Take tracking off links: switched on, then back
-- `042.png` sideways: Settings › Results › Look-alike warnings, Always on (over the page)
-  - Look-alike warnings, Always on: changed the page
-- `043.png` sideways: Settings › Results › Ask which browser each time (switched)
-  - Ask which browser each time: switched on, then back
-- `044.png` sideways: Settings › Results › Product lookups, 0 of 6 on
-  - Product lookups, 0 of 6 on: opened Product lookups
-- `045.png` sideways: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
-  - Open Food Facts: switched on, then back
-- `046.png` sideways: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
-  - Open Beauty Facts: switched on, then back
-- `047.png` sideways: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
-  - Open Pet Food Facts: switched on, then back
-- `048.png` sideways: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
-  - Open Products Facts: switched on, then back
-- `049.png` sideways: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
-  - Open Library: switched on, then back
-- `050.png` sideways: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
-  - MusicBrainz: switched on, then back
-- `051.png` sideways: Settings › Results › Show product pictures (switched)
-  - Show product pictures: switched (no change shown), then back
-- `052.png` sideways: Settings › Results › Search sites
-  - Search sites: opened Search sites
-- `053.png` sideways: Settings › Results › Search sites › DuckDuckGo
-  - DuckDuckGo: opened DuckDuckGo
-- `054.png` sideways: Settings › Results › Search sites › Google
-  - Google: opened Google
-- `055.png` sideways: Settings › Results › Search sites › eBay
-  - eBay: opened eBay
-- `056.png` sideways: Settings › Results › Search sites › Bunnings
-  - Bunnings: opened Bunnings
-- `057.png` sideways: Settings › Results › Search sites › Booktopia (books)
-  - Booktopia (books): opened Booktopia (books)
-- `058.png` sideways: Settings › Results › Search sites › Discogs (music)
-  - Discogs (music): opened Discogs (music)
-- `059.png` sideways: Settings › Results › Search sites › Add a site
-  - Add a site: opened Add a site
-  - Go back to the starting sites: did nothing on screen
-- `060.png` sideways: Settings › Results › Home Assistant tags, Ask first (over the page)
-  - Home Assistant tags, Ask first: opened a dialog
-- `061.png` sideways: Settings › Making codes
+- `044.png` sideways: Settings › Scanning › Warn when scanned before (switched)
+  - Warn when scanned before: switched (no change shown), then back
+  - Results: did nothing on screen
+- `045.png` sideways: Settings › Making codes
   - Making codes: opened Making codes
-- `062.png` sideways: Settings › Making codes › Code colour, #000000 (over the page)
+- `046.png` sideways: Settings › Making codes › Code colour, #000000 (over the page)
   - Code colour, #000000: opened a dialog
-- `063.png` sideways: Settings › Making codes › Background, #FFFFFF (over the page)
-  - Background, #FFFFFF: opened a dialog
-- `064.png` sideways: Settings › Making codes › Dots, Square (over the page)
+  - Background, #FFFFFF: did nothing on screen
+- `047.png` sideways: Settings › Making codes › Dots, Square (over the page)
   - Dots, Square: opened a dialog
-- `065.png` sideways: Settings › Making codes › Corners, Square (over the page)
+- `048.png` sideways: Settings › Making codes › Corners, Square (over the page)
   - Corners, Square: opened a dialog
-- `066.png` sideways: Settings › Making codes › Error correction, Medium (over the page)
-  - Error correction, Medium: opened a dialog
-  - Margin, 4: did nothing on screen
-- `067.png` sideways: Settings › Making codes › Kind of file, PNG (over the page)
-  - Kind of file, PNG: opened a dialog
-- `068.png` sideways: Settings › Making codes › Size, 1024 px (over the page)
+  - Error correction, Medium: did nothing on screen
+- `049.png` sideways: Settings › Making codes › Margin, 4 (over the page)
+  - Margin, 4: opened a dialog
+  - Kind of file, PNG: did nothing on screen
+- `050.png` sideways: Settings › Making codes › Size, 1024 px (over the page)
   - Size, 1024 px: opened a dialog
   - Saved styles: did nothing on screen
-- `069.png` sideways: Settings › Making codes › My card
+- `051.png` sideways: Settings › Making codes › My card
   - My card: opened My card
-- `070.png` sideways: Settings › Making codes › My card › Mobile in the code (switched)
-  - Mobile in the code: switched on, then back
-- `071.png` sideways: Settings › Making codes › My card › Save (over the page)
+- `052.png` sideways: Settings › Making codes › My card › Save (over the page)
   - Save: changed the page
-- `072.png` sideways: Settings › Making codes › My card › Email in the code (switched)
+- `053.png` sideways: Settings › Making codes › My card › Mobile in the code (switched)
+  - Mobile in the code: switched on, then back
+- `054.png` sideways: Settings › Making codes › My card › Email in the code (switched)
   - Email in the code: switched on, then back
-- `073.png` sideways: Settings › Making codes › My card › Work in the code (switched)
+- `055.png` sideways: Settings › Making codes › My card › Work in the code (switched)
   - Work in the code: switched on, then back
-- `074.png` sideways: Settings › Making codes › My card › Address in the code (switched)
+- `056.png` sideways: Settings › Making codes › My card › Address in the code (switched)
   - Address in the code: switched on, then back
-- `075.png` sideways: Settings › Making codes › My card › Show full screen
-  - Show full screen: opened Brightness turned up · Tap to close
-- `076.png` sideways: Settings › Making codes › Paper, A4 (over the page)
+  - Show full screen: did nothing on screen
+- `057.png` sideways: Settings › Making codes › Paper, A4 (over the page)
   - Paper, A4: opened a dialog
-- `077.png` sideways: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+- `058.png` sideways: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
   - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
-- `078.png` sideways: Settings › NFC
+- `059.png` sideways: Settings › NFC
   - NFC: opened NFC
-- `079.png` sideways: Settings › Permissions
+- `060.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed: opened another app or Android's own screen
-  - App permissions: opened another app or Android's own screen
-- `080.png` sideways: Settings › Make it yours
+  - App permissions: did nothing on screen
+- `061.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Favourite code widget: opened another app or Android's own screen
-  - Add the Scan widget: opened another app or Android's own screen
-- `081.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Scan widget: did nothing on screen
+- `062.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
-- `082.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
-  - Widget style, Match the app: opened a dialog
-- `083.png` sideways: Settings › Make it yours › Theme, True black (over the page)
+  - Widget style, Match the app: did nothing on screen
+- `063.png` sideways: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `084.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `064.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `085.png` sideways: Settings › Make it yours › Accent (a list of 10)
+- `065.png` sideways: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `086.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `066.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `087.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `067.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `088.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `068.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `089.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
-- `090.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Spacing, Normal: did nothing on screen
+- `069.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
+- `070.png` sideways: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `071.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `072.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
+- `073.png` sideways: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched (no change shown), then back
+- `074.png` sideways: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `075.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `076.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `077.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `078.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `079.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `080.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `081.png` sideways: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `082.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched (no change shown), then back
+- `083.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `084.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+- `085.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `086.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `087.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `088.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `089.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `090.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `091.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `092.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `093.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `094.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `095.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+  - Format: did nothing on screen
+- `096.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `097.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `098.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+  - Private folder, Needs App lock: did nothing on screen
+- `099.png` sideways: Settings › Privacy and security › Open Food Facts (switched)
+  - Open Food Facts: switched on, then back
+- `100.png` sideways: Settings › Privacy and security › Open Beauty Facts (switched)
+  - Open Beauty Facts: switched on, then back
+- `101.png` sideways: Settings › Privacy and security › Open Pet Food Facts (switched)
+  - Open Pet Food Facts: switched on, then back
+- `102.png` sideways: Settings › Privacy and security › Open Products Facts (switched)
+  - Open Products Facts: switched on, then back
+- `103.png` sideways: Settings › Privacy and security › Open Library (switched)
+  - Open Library: switched on, then back
+- `104.png` sideways: Settings › Privacy and security › MusicBrainz (switched)
+  - MusicBrainz: switched on, then back
+- `105.png` sideways: Settings › Privacy and security › Find out where short links go (switched)
+  - Find out where short links go: switched on, then back
+  - Wi-Fi passwords on Plenty Connect: did nothing on screen
+  - Help: did nothing on screen
+- `106.png` sideways: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.31.2: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
