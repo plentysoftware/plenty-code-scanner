@@ -1,6 +1,56 @@
 # Plenty Code Scanner: status
 
-_Branch `rust`. Version 0.1.0 (beta), VERSION_CODE 1, a new app in Rust on Plenty Core. Under 40 lines._
+_Branch `rust`. Version 0.22.0 (beta), VERSION_CODE 2, a new app in Rust on Plenty Core 0.32.0._
+
+## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
+- **Paused (18 Dec, heat):** b44099f: Build 50245182988 green; Screens 50245183011 was running. Pushed with this pause: Design's icon in the middle drawn (Plenty Core's icons as `Art::Icon`; the app passed no art before), so new runs start on it. Next: watch the new runs to green.
+- **Version** 0.22.0, VERSION_CODE 2 (APKs 21, 22, 23). Submodule at Core `origin/main` 43bf3ad (0.32.0's content;
+  from 0.31.1, so 0.31.2's screens fixes come too). Release note `.github/release-note.md` for Declan's users.
+- **Core 0.32.0 moves:** `Tapped::Move` answered in `more::moved` (Save to a folder, Share, Send to a device nearby
+  with `lan::send` and its QR code, From a file, Scan another device's code with `lan::receive`, What's stored with
+  codes, folders, count lists and the bin); the round uses `Engine::ready_to_push` and `sync_restoring` (a restore
+  wrapper opens a sealed Wi-Fi password with the person's key on the way in, as a sync does); `rekey.rs` gone; Slint
+  from `tools/slint.sh`; licence GPL-3.0-only (already); Screens job 150 min.
+- **Phone findings fixed** (click-through 1.2.0 §3): **Check a barcode** answers as you type on its own line under
+  the box (check digit right, wrong or needed, and where it was registered; the answer was the box's label, hidden
+  behind the number); **Batch make** shows one source's fields at a time and has a third source, a CSV file's column
+  (pick a file, its columns, "first row is a heading"); **every menu acts on one tap** (Scan's, History's, a code's,
+  a folder's, Move to, Search: no Use); a form's choices are one row each that opens them; **Design** has its colour
+  mode (one colour, a fade, corners), the fade's second colour, a see-through background, an icon in the middle
+  (drawn by Plenty Core's `Art::Icon`; error correction goes to High), a frame and the margin (the preview's "Scans
+  well" is the contrast check); Show the raw text and the original text show in full in a dialog; Scan without the
+  camera says a picture or a copied code can still be scanned.
+- **Alignment findings** (part 3 §5): first open's link already says "Read the privacy policy"; Go back to the
+  starting sites now says it's done (the list was already the starting one, so nothing seemed to happen).
+- **Left, and why:**
+  - Join Plenty Connect's QR scan and "use the Plenty Connect on this phone": Core 0.33.0's Join flow, per the brief.
+  - A Household check (part 3 §0.2): written with Core 0.33.0's join flow.
+  - The app's name inside is "Codes" (finding 4): the home-screen name from the design, as Find and Refuel use theirs;
+    Welcome and the launcher's app list show the full name, as in every family app. Kept.
+  - Make's first screen is long (finding 6) and Share/Show full screen only after saving (finding 8): the design's;
+    kept for Declan's own look on the phone.
+  - Saved styles' preview pictures and dragging search sites into order: need Settings rows with pictures and drag in
+    `plenty-ui` (Core items, already in Core's list); Open in Restock stays hidden (S1).
+
+### Feature parity (0.22.0)
+Code Scanner is new (no Kotlin app): parity is the outline (inbox `4-Apps/Code-Scanner/`), the README, the F-Droid
+description and what was decided since.
+- [x] Scan: one at a time, Keep scanning, Count; torch, zoom, switch camera; a picture, the clipboard, a PDF page, NFC
+- [x] What it is in plain words (links with the secure-link and look-alike checks, Wi-Fi, contacts, events, GS1, books)
+- [x] Lookups only if you want them (six sites, off to start), product pictures switch
+- [x] History: by day, search, filter, sort, folders, favourites, a private folder, count lists, CSV out
+- [x] Make: QR kinds, barcodes, other 2D codes; My card
+- [x] Design: colours, **fades and corner colours (0.22.0)**, dots and corners, **an icon in the middle, a frame, see-through, margin (0.22.0)**, a caption, contrast check, PNG/JPEG/SVG/PDF, full screen, saved styles
+- [ ] Design: a photo of your own in the middle: Plenty Core's draw takes it (`Art::Png`), but the picture would have to sync with the code's record (Plenty Connect files) and the photo picker crop it square; suggested for 0.22.x with Declan's look at the icons first.
+- [x] **Batch make from a list, numbers or a CSV column (0.22.0)**, label sheets (21, 24, 65, 14, 8, 1 or your own)
+- [x] **Check a barcode (0.22.0, answered as you type)**
+- [x] NFC: read, write, Home Assistant tags (through Plenty Connect)
+- [x] Widgets, the tile, shortcuts; the beep
+- [x] Plenty Connect, Sync with your other phone, Wi-Fi passwords sealed with your key
+- [x] Your data: backups, CSV/JSON in and out; **Transfer between devices and What's stored (0.22.0)**
+- [x] Make it yours, Privacy and security (App lock, Hide from screenshots), Send feedback, About
+- [ ] Saved styles' previews and dragging search sites: Core items (see Left).
+
 
 ## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
 
