@@ -385,11 +385,7 @@ pub fn connect_page(phone: &dyn AppPhone) -> Page {
         stays_here: Vec::new(),
         welcome_back: None,
     });
-    for s in &mut p.sections {
-        s.rows
-            .retain(|r| !matches!(r, Row::Action { id: "scan", .. }));
-    }
-    p.sections.retain(|s| !s.rows.is_empty());
+    // its Join Plenty Connect row opens Plenty Core's one flow (Tapped::Join)
     p
 }
 

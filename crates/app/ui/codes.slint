@@ -2,9 +2,9 @@
 // a made code, My card, Scan a picture, Show me why), a form (every Make form, Design a code, Batch make, Label sheet,
 // Check a barcode, My card's form), Show full screen, first open, Settings and the bin. Made of plenty-ui pieces;
 // the app's own layouts are the viewfinder, the Make tiles and the code pictures.
-import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, Chip, TopBar, Card, TextBox, SwitchRow, SectionTitle, ColourPicker, LockScreen, QrCode, Row } from "@plenty/plenty.slint";
+import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, Chip, TopBar, Card, TextBox, SwitchRow, SectionTitle, ColourPicker, LockScreen, QrCode, Row, PlentyJoin, JoinStart, HelpScreen, HelpItem, FeedbackScreen, ChoiceDialog, ListDetail, ListPane, DetailPane } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
-export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, Tab }
+export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, Tab, PlentyJoin, HelpItem }
 
 export struct LineData { id: string, title: string, line: string, when: string, icon: image, day: string, first-of-day: bool, star: bool, chosen: bool, qty: string }
 export struct MakeTile { key: string, title: string, icon: image }
@@ -58,9 +58,10 @@ export component CodesWindow inherits PlentyWindow {
     title: "Plenty Code Scanner";
     see-through: root.screen == 0 && root.tab == 0 && root.cam-live;
     background: root.screen == 0 && root.tab == 0 && root.cam-live ? transparent : PlentyTheme.page;
-    depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0) : (root.dialog != 0 ? 1 : 0) + (root.screen == 1 || root.screen == 6 || root.screen == 7 || root.screen == 8 || root.screen == 9 ? 1 : 0) + (root.screen == 0 && root.tab != 0 ? 1 : 0) + (root.screen == 0 && root.selecting ? 1 : 0);
+    depth: (PlentyJoin.open ? 1 : 0) + (root.lock-shown ? (root.lock-can-cancel ? 1 : 0) : (root.dialog != 0 ? 1 : 0) + (root.screen == 1 || root.screen == 6 || root.screen == 7 || root.screen == 8 || root.screen == 9 || root.screen == 10 || root.screen == 11 ? 1 : 0) + (root.screen == 0 && root.tab != 0 ? 1 : 0) + (root.screen == 0 && root.selecting ? 1 : 0));
     go-back => {
-        if (root.lock-shown) { if (root.lock-can-cancel) { root.lock-cancel(); } }
+        if (PlentyJoin.open) { PlentyJoin.tapped("back"); }
+        else if (root.lock-shown) { if (root.lock-can-cancel) { root.lock-cancel(); } }
         else if (root.dialog == 1) { root.dialog = 0; root.chose(-1); }
         else if (root.dialog != 0) { root.dialog = 0; }
         else if (root.screen == 1) { root.settings-back(); }
@@ -68,12 +69,23 @@ export component CodesWindow inherits PlentyWindow {
         else if (root.screen == 7) { root.page-back(); }
         else if (root.screen == 8) { root.form-back(); }
         else if (root.screen == 9) { root.full-closed(); }
+        else if (root.screen == 10 || root.screen == 11) { root.screen = 1; }
+        else if (root.screen == 0 && root.side-open && root.list-wide) { root.page-back(); }
         else if (root.screen == 0 && root.selecting) { root.select-done(); }
         else if (root.screen == 0) { root.tab-chosen(0); }
     }
 
     // 0 the tabs, 1 Settings, 2 first open, 6 the bin, 7 a page, 8 a form, 9 Show full screen
     in-out property <int> screen: 2;
+    // a code beside History's list on a wide screen
+    in-out property <bool> list-wide;
+    in property <bool> side-open;
+    in property <string> side-empty;
+    // Help (screen 10) and Send feedback (screen 11), Plenty Core 0.33.0's own pages
+    in property <[HelpItem]> help-items;
+    in property <string> fb-details;
+    callback help-web();
+    callback fb-sent(bool, string, bool);
     // a new screen takes Back's focus: My card's Show full screen keeps Back's depth, and the button that had the focus
     // is gone, so Back never arrived back on My card (Plenty Core's take-back-focus, as Budget)
     changed screen => { self.take-back-focus(); }
@@ -397,54 +409,134 @@ export component CodesWindow inherits PlentyWindow {
                     }
                 }
             }
-            // History
-            if root.tab == 1: ScrollView {
+            // History: on a tablet or sideways the chosen code shows beside the list (Plenty Core 0.33.0's two
+            // columns); upright on a phone it opens as its own page, as before
+            if root.tab == 1: ld := ListDetail {
+                showing: root.side-open && self.wide;
+                changed wide => { root.list-wide = self.wide; }
+                init => { root.list-wide = self.wide; }
+              ListPane {
+                wide: ld.wide;
+                showing: ld.showing;
+                list-width: ld.list-width;
+                full-width: ld.width;
+                full-height: ld.height;
+                ScrollView {
+                  VerticalLayout {
+                      padding: 16px;
+                      spacing: 8px;
+                      alignment: start;
+                      if root.folder-chips.length > 0 && !root.selecting: HorizontalLayout {
+                          spacing: 8px;
+                          alignment: start;
+                          for f[i] in root.folder-chips: Chip { label: f; chosen: root.folder-chip == i; clicked => { root.folder-chosen(i); } }
+                      }
+                      if root.rows.length == 0: VerticalLayout {
+                          padding: 24px;
+                          spacing: 12px;
+                          alignment: start;
+                          Text { text: root.nothing-yet; color: PlentyTheme.text; font-size: 1.286rem; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; }
+                          Text { text: root.nothing-yet-line; color: PlentyTheme.quiet; font-size: 1rem; horizontal-alignment: center; wrap: word-wrap; }
+                          Button { label: root.scan-a-code; main: true; clicked => { root.tab-chosen(0); } }
+                      }
+                      for r in root.rows: VerticalLayout {
+                          spacing: 6px;
+                          alignment: start;
+                          if r.first-of-day: SectionTitle { text: r.day; }
+                          Rectangle {
+                              min-height: max(64px, PlentyTheme.touch);
+                              border-radius: 16px * PlentyTheme.corner;
+                              background: r.chosen ? PlentyTheme.accent : PlentyTheme.card;
+                              accessible-role: button;
+                              accessible-label: r.title + ", " + r.line + ", " + r.when;
+                              accessible-action-default => { root.row-tapped(r.id); }
+                              HorizontalLayout {
+                                  padding: 12px;
+                                  spacing: 10px;
+                                  Image { source: r.icon; width: 24px; height: 24px; colorize: r.chosen ? PlentyTheme.on-accent : PlentyTheme.text-accent; accessible-role: none; }
+                                  VerticalLayout {
+                                      alignment: center;
+                                      horizontal-stretch: 1;
+                                      Text { text: r.title; color: r.chosen ? PlentyTheme.on-accent : PlentyTheme.text; font-size: 1.071rem; font-weight: 600; overflow: elide; accessible-role: none; }
+                                      Text { text: r.line; color: r.chosen ? PlentyTheme.on-accent : PlentyTheme.quiet; font-size: 0.929rem; overflow: elide; accessible-role: none; }
+                                  }
+                                  if r.star: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/star-filled.svg"); width: 20px; height: 20px; colorize: PlentyTheme.text-accent; accessible-role: none; }
+                                  Text { text: r.when; color: r.chosen ? PlentyTheme.on-accent : PlentyTheme.quiet; font-size: 0.929rem; vertical-alignment: center; accessible-role: none; }
+                              }
+                              TouchArea { clicked => { root.row-tapped(r.id); } }
+                          }
+                      }
+                      Rectangle { height: 24px; }
+                  }
+              }
+              }
+              DetailPane {
+                wide: ld.wide;
+                showing: ld.showing;
+                list-width: ld.list-width;
+                full-width: ld.width;
+                full-height: ld.height;
+                empty: root.side-empty;
+                TopBar { title: root.pg-title; subtitle: root.pg-subtitle; }
+            if root.pg-actions.length > 0: HorizontalLayout {
+                padding-left: 16px;
+                padding-right: 16px;
+                padding-top: 8px;
+                spacing: 8px;
+                alignment: start;
+                for a[i] in root.pg-actions: Chip { label: a; clicked => { root.pg-tapped(root.pg-action-ids[i]); } }
+            }
+            ScrollView {
+                vertical-stretch: 1;
                 VerticalLayout {
                     padding: 16px;
-                    spacing: 8px;
+                    spacing: 10px;
                     alignment: start;
-                    if root.folder-chips.length > 0 && !root.selecting: HorizontalLayout {
-                        spacing: 8px;
+                    for it in root.pg-items: VerticalLayout {
                         alignment: start;
-                        for f[i] in root.folder-chips: Chip { label: f; chosen: root.folder-chip == i; clicked => { root.folder-chosen(i); } }
-                    }
-                    if root.rows.length == 0: VerticalLayout {
-                        padding: 24px;
-                        spacing: 12px;
-                        alignment: start;
-                        Text { text: root.nothing-yet; color: PlentyTheme.text; font-size: 1.286rem; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; }
-                        Text { text: root.nothing-yet-line; color: PlentyTheme.quiet; font-size: 1rem; horizontal-alignment: center; wrap: word-wrap; }
-                        Button { label: root.scan-a-code; main: true; clicked => { root.tab-chosen(0); } }
-                    }
-                    for r in root.rows: VerticalLayout {
-                        spacing: 6px;
-                        alignment: start;
-                        if r.first-of-day: SectionTitle { text: r.day; }
-                        Rectangle {
-                            min-height: max(64px, PlentyTheme.touch);
-                            border-radius: 16px * PlentyTheme.corner;
-                            background: r.chosen ? PlentyTheme.accent : PlentyTheme.card;
-                            accessible-role: button;
-                            accessible-label: r.title + ", " + r.line + ", " + r.when;
-                            accessible-action-default => { root.row-tapped(r.id); }
-                            HorizontalLayout {
-                                padding: 12px;
-                                spacing: 10px;
-                                Image { source: r.icon; width: 24px; height: 24px; colorize: r.chosen ? PlentyTheme.on-accent : PlentyTheme.text-accent; accessible-role: none; }
-                                VerticalLayout {
-                                    alignment: center;
-                                    horizontal-stretch: 1;
-                                    Text { text: r.title; color: r.chosen ? PlentyTheme.on-accent : PlentyTheme.text; font-size: 1.071rem; font-weight: 600; overflow: elide; accessible-role: none; }
-                                    Text { text: r.line; color: r.chosen ? PlentyTheme.on-accent : PlentyTheme.quiet; font-size: 0.929rem; overflow: elide; accessible-role: none; }
-                                }
-                                if r.star: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/star-filled.svg"); width: 20px; height: 20px; colorize: PlentyTheme.text-accent; accessible-role: none; }
-                                Text { text: r.when; color: r.chosen ? PlentyTheme.on-accent : PlentyTheme.quiet; font-size: 0.929rem; vertical-alignment: center; accessible-role: none; }
+                        if it.kind == 0: SectionTitle { text: it.title; }
+                        if it.kind == 1: Row { label: it.title; line: it.line; value: it.value; opens: it.id != ""; clicked => { root.pg-tapped(it.id); } }
+                        if it.kind == 2: Text { text: it.title; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+                        if it.kind == 3: Card {
+                            VerticalLayout {
+                                padding: 16px;
+                                spacing: 2px;
+                                Text { text: it.title; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+                                if it.value != "": Text { text: it.value; color: PlentyTheme.text; font-size: 1.571rem; font-weight: 700; wrap: word-wrap; }
+                                if it.line != "": Text { text: it.line; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                             }
-                            TouchArea { clicked => { root.row-tapped(r.id); } }
                         }
+                        if it.kind == 4: Button { label: it.title; main: true; clicked => { root.pg-tapped(it.id); } }
+                        if it.kind == 5: Button { label: it.title; danger: true; clicked => { root.pg-tapped(it.id); } }
+                        if it.kind == 6: VerticalLayout {
+                            spacing: 6px;
+                            CodePicture { picture: it.picture; label: it.title; }
+                            if it.line != "": Text { text: it.line; color: PlentyTheme.quiet; font-size: 0.929rem; horizontal-alignment: center; wrap: word-wrap; }
+                        }
+                        if it.kind == 7: Rectangle {
+                            border-radius: PlentyTheme.card-corner;
+                            background: PlentyTheme.danger;
+                            accessible-role: button;
+                            accessible-label: it.title + ", " + it.line;
+                            accessible-action-default => { root.pg-tapped(it.id); }
+                            VerticalLayout {
+                                padding: 16px;
+                                spacing: 4px;
+                                Text { text: it.title; color: #FFFFFF; font-size: 1.071rem; font-weight: 700; wrap: word-wrap; accessible-role: none; }
+                                Text { text: it.line; color: #FFFFFF; font-size: 0.929rem; wrap: word-wrap; accessible-role: none; }
+                            }
+                            TouchArea { clicked => { root.pg-tapped(it.id); } }
+                        }
+                        if it.kind == 8: Button { label: it.title; clicked => { root.pg-tapped(it.id); } }
+                        if it.kind == 9: SwitchRow { label: it.title; on: it.on; toggled(on) => { root.pg-toggled(it.id, on); } }
                     }
-                    Rectangle { height: 24px; }
                 }
+            }
+            if root.pg-main != "": VerticalLayout {
+                padding: 16px;
+                Button { label: root.pg-main; main: true; clicked => { root.pg-main-tapped(); } }
+            }
+              }
             }
             // Make
             if root.tab == 2: ScrollView {
@@ -646,25 +738,20 @@ export component CodesWindow inherits PlentyWindow {
         empty => { root.bin-empty(); }
     }
     // ================================================================ dialogs and the message
-    if root.dialog == 1: Dialog {
+    // one tap picks (Plenty Core 0.33.0's ChoiceDialog): a menu acts at once, a value is picked and kept
+    if root.dialog == 1: ChoiceDialog {
         title: root.choice-title;
-        main-label: root.choice-instant ? "" : root.w-use;
         cancel-label: root.w-cancel;
-        for name[i] in root.choice-options: Choice {
-            label: name;
-            chosen: !root.choice-instant && root.choice-index == i;
-            clicked => {
-                if (root.choice-instant) { root.dialog = 0; root.chose(i); } else { root.choice-index = i; }
-            }
-        }
-        main => { root.dialog = 0; root.chose(root.choice-index); }
+        options: root.choice-options;
+        chosen: root.choice-instant ? -1 : root.choice-index;
+        picked(i) => { root.dialog = 0; root.chose(i); }
         cancel => { root.dialog = 0; root.chose(-1); }
     }
     if root.dialog == 8: Dialog {
         title: root.link-title;
         main-label: root.w-use;
         cancel-label: root.w-cancel;
-        TextBox { label: root.link-hint; text <=> root.link-text; problem: root.link-problem; input-type: root.link-secret ? InputType.password : InputType.text; }
+        TextBox { takes-focus: true; label: root.link-hint; text <=> root.link-text; problem: root.link-problem; input-type: root.link-secret ? InputType.password : InputType.text; }
         main => { root.link-done(root.link-text); }
         cancel => { root.dialog = 0; }
     }
@@ -739,4 +826,19 @@ export component CodesWindow inherits PlentyWindow {
         fingerprint => { root.lock-fingerprint(); }
         cancel => { root.lock-cancel(); }
     }
+    if root.screen == 10: HelpScreen {
+        items: root.help-items;
+        go-back => { root.screen = 1; }
+        web => { root.help-web(); }
+        feedback => { root.screen = 11; }
+    }
+    if root.screen == 11: FeedbackScreen {
+        details: root.fb-details;
+        go-back => { root.screen = 1; }
+        email(m, d) => { root.fb-sent(true, m, d); }
+        github(m, d) => { root.fb-sent(false, m, d); }
+    }
+    // Join Plenty Connect, Plenty Core's one flow, over everything
+    if PlentyJoin.open: JoinStart { }
+
 }

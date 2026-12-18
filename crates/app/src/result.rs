@@ -237,6 +237,8 @@ fn code_of(st: &Ui, p: &Pg) -> Option<(Option<String>, Code)> {
 /// Shows the page on top, or the tabs when there's none.
 pub fn show(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let Some(p) = st.pages.last().cloned() else {
+        st.beside = false;
+        win.set_side_open(false);
         win.set_screen(0);
         crate::refresh(win, st, phone);
         return;
@@ -377,7 +379,13 @@ pub fn show(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     win.set_pg_action_ids(strings(actions.into_iter().map(|(i, _)| i).collect()));
     win.set_pg_items(model(items));
     win.set_pg_main(main.into());
-    win.set_screen(7);
+    // a code chosen from History on a wide screen stays beside the list (Plenty Core 0.33.0's two columns)
+    if st.beside && st.pages.len() == 1 && win.get_screen() == 0 {
+        win.set_side_empty(w("cs_side_empty").into());
+        win.set_side_open(true);
+    } else {
+        win.set_screen(7);
+    }
 }
 
 /// A code's result: the card, what it holds by its kind, its actions. Gives the main button's words.
