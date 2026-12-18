@@ -10,305 +10,327 @@ The app's language: en-AU.
 
 - `001.png` normal: first open 1
 - `002.png` normal: first open 2
-- `003.png` normal: main screen
-- `004.png` normal: the History tab
+- `003.png` normal: Join Plenty Connect
+- `004.png` normal: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` normal: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` normal: main screen
+- `007.png` normal: the History tab
   - History tab: pictured
-- `005.png` normal: the Make tab
+- `008.png` normal: the Make tab
   - Make tab: pictured
-- `006.png` normal: Settings
-- `007.png` normal: Settings › Plenty Connect
+- `009.png` normal: Settings
+- `010.png` normal: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `008.png` normal: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `009.png` normal: Settings › Other ways to sync
+- `011.png` normal: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` normal: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `010.png` normal: Settings › Other ways to sync › Sync with another device, Off
+- `013.png` normal: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `011.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `014.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `012.png` normal: Settings › Your data
+- `015.png` normal: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `013.png` normal: Settings › Your data › Transfer between devices
+- `016.png` normal: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: opened another app or Android's own screen
   - Share: opened another app or Android's own screen
-- `014.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `017.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `015.png` normal: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
   - Bring in a CSV: opened another app or Android's own screen
   - Bring in a JSON export or a backup: opened another app or Android's own screen
   - Export History as CSV: opened another app or Android's own screen
   - Export count lists as CSV: opened another app or Android's own screen
   - Export as JSON: opened another app or Android's own screen
-- `016.png` normal: Settings › Your data › What's stored (over the page)
+- `018.png` normal: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `017.png` normal: Settings › Backups
+- `019.png` normal: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
   - Back up now, Never: opened another app or Android's own screen
-- `018.png` normal: Settings › Recycle bin
+- `020.png` normal: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `019.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+- `021.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `020.png` normal: Settings › Scanning
+- `022.png` normal: Settings › Scanning
   - Scanning: opened Scanning
-- `021.png` normal: Settings › Scanning › Beep when a code is read (switched)
+- `023.png` normal: Settings › Scanning › Beep when a code is read (switched)
   - Beep when a code is read: switched on, then back
-- `022.png` normal: Settings › Scanning › Buzz (switched)
+- `024.png` normal: Settings › Scanning › Buzz (switched)
   - Buzz: switched on, then back
-- `023.png` normal: Settings › Scanning › Save to History (switched)
+- `025.png` normal: Settings › Scanning › Save to History (switched)
   - Save to History: switched on, then back
-- `024.png` normal: Settings › Scanning › Copy it by itself (switched)
+- `026.png` normal: Settings › Scanning › Copy it by itself (switched)
   - Copy it by itself: switched on, then back
-- `025.png` normal: Settings › Scanning › Keep scanning: wait between codes, 1 second (over the page)
+- `027.png` normal: Settings › Scanning › Keep scanning: wait between codes, 1 second (over the page)
   - Keep scanning: wait between codes, 1 second: opened a dialog
-- `026.png` normal: Settings › Scanning › Codes opens on, Scan (over the page)
+- `028.png` normal: Settings › Scanning › Codes opens on, Scan (over the page)
   - Codes opens on, Scan: opened a dialog
-- `027.png` normal: Settings › Scanning › Camera, Back (over the page)
+- `029.png` normal: Settings › Scanning › Camera, Back (over the page)
   - Camera, Back: opened a dialog
-- `028.png` normal: Settings › Scanning › Keep the screen on while scanning (switched)
+- `030.png` normal: Settings › Scanning › Keep the screen on while scanning (switched)
   - Keep the screen on while scanning: switched on, then back
-- `029.png` normal: Settings › Scanning › Torch starts on (switched)
+- `031.png` normal: Settings › Scanning › Torch starts on (switched)
   - Torch starts on: switched (no change shown), then back
-- `030.png` normal: Settings › Scanning › QR code (switched)
+- `032.png` normal: Settings › Scanning › QR code (switched)
   - QR code: switched on, then back
-- `031.png` normal: Settings › Scanning › Data Matrix (switched)
+- `033.png` normal: Settings › Scanning › Data Matrix (switched)
   - Data Matrix: switched on, then back
-- `032.png` normal: Settings › Scanning › PDF 417 (switched)
+- `034.png` normal: Settings › Scanning › PDF 417 (switched)
   - PDF 417: switched on, then back
-- `033.png` normal: Settings › Scanning › Aztec (switched)
+- `035.png` normal: Settings › Scanning › Aztec (switched)
   - Aztec: switched on, then back
-- `034.png` normal: Settings › Scanning › MaxiCode (read only) (switched)
+- `036.png` normal: Settings › Scanning › MaxiCode (read only) (switched)
   - MaxiCode (read only): switched on, then back
-- `035.png` normal: Settings › Scanning › EAN-13 (switched)
+- `037.png` normal: Settings › Scanning › EAN-13 (switched)
   - EAN-13: switched on, then back
-- `036.png` normal: Settings › Scanning › EAN-8 (switched)
+- `038.png` normal: Settings › Scanning › EAN-8 (switched)
   - EAN-8: switched on, then back
-- `037.png` normal: Settings › Scanning › UPC-A (switched)
+- `039.png` normal: Settings › Scanning › UPC-A (switched)
   - UPC-A: switched on, then back
-- `038.png` normal: Settings › Scanning › UPC-E (switched)
+- `040.png` normal: Settings › Scanning › UPC-E (switched)
   - UPC-E: switched on, then back
-- `039.png` normal: Settings › Scanning › Code 128 (switched)
+- `041.png` normal: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
-- `040.png` normal: Settings › Scanning › Code 39 (switched)
-  - Code 39: switched (no change shown), then back
-- `041.png` normal: Settings › Scanning › Code 93 (switched)
+- `042.png` normal: Settings › Scanning › Code 39 (switched)
+  - Code 39: switched on, then back
+- `043.png` normal: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
-- `042.png` normal: Settings › Scanning › Codabar (switched)
+- `044.png` normal: Settings › Scanning › Codabar (switched)
   - Codabar: switched on, then back
-- `043.png` normal: Settings › Scanning › ITF (switched)
+- `045.png` normal: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
-- `044.png` normal: Settings › Scanning › GS1 DataBar (read only) (switched)
-  - GS1 DataBar (read only): switched on, then back
-- `045.png` normal: Settings › Scanning › Light-on-dark codes (switched)
+- `046.png` normal: Settings › Scanning › GS1 DataBar (read only) (switched)
+  - GS1 DataBar (read only): switched (no change shown), then back
+- `047.png` normal: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
-- `046.png` normal: Settings › Scanning › Look harder (switched)
+- `048.png` normal: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
-- `047.png` normal: Settings › Scanning › Warn when scanned before (switched)
+- `049.png` normal: Settings › Scanning › Warn when scanned before (switched)
   - Warn when scanned before: switched (no change shown), then back
-- `048.png` normal: Settings › Results
+- `050.png` normal: Settings › Results
   - Results: opened Results
-- `049.png` normal: Settings › Results › Take tracking off links (switched)
+- `051.png` normal: Settings › Results › Take tracking off links (switched)
   - Take tracking off links: switched on, then back
-- `050.png` normal: Settings › Results › Look-alike warnings, Always on (over the page)
+- `052.png` normal: Settings › Results › Look-alike warnings, Always on (over the page)
   - Look-alike warnings, Always on: changed the page
-- `051.png` normal: Settings › Results › Ask which browser each time (switched)
+- `053.png` normal: Settings › Results › Ask which browser each time (switched)
   - Ask which browser each time: switched on, then back
-- `052.png` normal: Settings › Results › Product lookups, 0 of 6 on
+- `054.png` normal: Settings › Results › Product lookups, 0 of 6 on
   - Product lookups, 0 of 6 on: opened Product lookups
-- `053.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
+- `055.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
   - Open Food Facts: switched on, then back
-- `054.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
+- `056.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
   - Open Beauty Facts: switched on, then back
-- `055.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
+- `057.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
   - Open Pet Food Facts: switched on, then back
-- `056.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
+- `058.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
   - Open Products Facts: switched on, then back
-- `057.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
+- `059.png` normal: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
   - Open Library: switched on, then back
-- `058.png` normal: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
+- `060.png` normal: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
   - MusicBrainz: switched on, then back
-- `059.png` normal: Settings › Results › Show product pictures (switched)
+- `061.png` normal: Settings › Results › Show product pictures (switched)
   - Show product pictures: switched (no change shown), then back
-- `060.png` normal: Settings › Results › Search sites
+- `062.png` normal: Settings › Results › Search sites
   - Search sites: opened Search sites
-- `061.png` normal: Settings › Results › Search sites › DuckDuckGo
+- `063.png` normal: Settings › Results › Search sites › DuckDuckGo
   - DuckDuckGo: opened DuckDuckGo
-- `062.png` normal: Settings › Results › Search sites › Google
+- `064.png` normal: Settings › Results › Search sites › Google
   - Google: opened Google
-- `063.png` normal: Settings › Results › Search sites › eBay
+- `065.png` normal: Settings › Results › Search sites › eBay
   - eBay: opened eBay
-- `064.png` normal: Settings › Results › Search sites › Bunnings
+- `066.png` normal: Settings › Results › Search sites › Bunnings
   - Bunnings: opened Bunnings
-- `065.png` normal: Settings › Results › Search sites › Booktopia (books)
+- `067.png` normal: Settings › Results › Search sites › Booktopia (books)
   - Booktopia (books): opened Booktopia (books)
-- `066.png` normal: Settings › Results › Search sites › Discogs (music)
+- `068.png` normal: Settings › Results › Search sites › Discogs (music)
   - Discogs (music): opened Discogs (music)
-- `067.png` normal: Settings › Results › Search sites › Add a site
+- `069.png` normal: Settings › Results › Search sites › Add a site
   - Add a site: opened Add a site
-- `068.png` normal: Settings › Results › Search sites › Go back to the starting sites (over the page)
+- `070.png` normal: Settings › Results › Search sites › Go back to the starting sites (over the page)
   - Go back to the starting sites: changed the page
-- `069.png` normal: Settings › Results › Home Assistant tags, Ask first (over the page)
+- `071.png` normal: Settings › Results › Home Assistant tags, Ask first (over the page)
   - Home Assistant tags, Ask first: opened a dialog
-- `070.png` normal: Settings › Making codes
+- `072.png` normal: Settings › Making codes
   - Making codes: opened Making codes
-- `071.png` normal: Settings › Making codes › Code colour, #000000 (over the page)
+- `073.png` normal: Settings › Making codes › Code colour, #000000 (over the page)
   - Code colour, #000000: opened a dialog
-- `072.png` normal: Settings › Making codes › Background, #FFFFFF (over the page)
+- `074.png` normal: Settings › Making codes › Background, #FFFFFF (over the page)
   - Background, #FFFFFF: opened a dialog
-- `073.png` normal: Settings › Making codes › Dots, Square (over the page)
+- `075.png` normal: Settings › Making codes › Dots, Square (over the page)
   - Dots, Square: opened a dialog
-- `074.png` normal: Settings › Making codes › Corners, Square (over the page)
+- `076.png` normal: Settings › Making codes › Corners, Square (over the page)
   - Corners, Square: opened a dialog
-- `075.png` normal: Settings › Making codes › Error correction, Medium (over the page)
+- `077.png` normal: Settings › Making codes › Error correction, Medium (over the page)
   - Error correction, Medium: opened a dialog
   - Margin, 4: did nothing on screen
-- `076.png` normal: Settings › Making codes › Kind of file, PNG (over the page)
+- `078.png` normal: Settings › Making codes › Kind of file, PNG (over the page)
   - Kind of file, PNG: opened a dialog
-- `077.png` normal: Settings › Making codes › Size, 1024 px (over the page)
+- `079.png` normal: Settings › Making codes › Size, 1024 px (over the page)
   - Size, 1024 px: opened a dialog
-- `078.png` normal: Settings › Making codes › Saved styles
-  - Saved styles: opened Saved styles
-- `079.png` normal: Settings › Making codes › My card
+  - Saved styles: did nothing on screen
+- `080.png` normal: Settings › Making codes › My card
   - My card: opened My card
-- `080.png` normal: Settings › Making codes › My card › Mobile in the code (switched)
+- `081.png` normal: Settings › Making codes › My card › Mobile in the code (switched)
   - Mobile in the code: switched on, then back
-- `081.png` normal: Settings › Making codes › My card › Save (over the page)
+- `082.png` normal: Settings › Making codes › My card › Save (over the page)
   - Save: changed the page
-- `082.png` normal: Settings › Making codes › My card › Email in the code (switched)
+- `083.png` normal: Settings › Making codes › My card › Email in the code (switched)
   - Email in the code: switched on, then back
-- `083.png` normal: Settings › Making codes › My card › Work in the code (switched)
+- `084.png` normal: Settings › Making codes › My card › Work in the code (switched)
   - Work in the code: switched on, then back
-- `084.png` normal: Settings › Making codes › My card › Address in the code (switched)
+- `085.png` normal: Settings › Making codes › My card › Address in the code (switched)
   - Address in the code: switched on, then back
-- `085.png` normal: Settings › Making codes › My card › Show full screen
+- `086.png` normal: Settings › Making codes › My card › Show full screen
   - Show full screen: opened Brightness turned up · Tap to close
-- `086.png` normal: Settings › Making codes › Paper, A4 (over the page)
+- `087.png` normal: Settings › Making codes › Paper, A4 (over the page)
   - Paper, A4: opened a dialog
-- `087.png` normal: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+- `088.png` normal: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
   - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
-- `088.png` normal: Settings › NFC
+- `089.png` normal: Settings › NFC
   - NFC: opened NFC
-- `089.png` normal: Settings › Permissions
+- `090.png` normal: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `090.png` normal: Settings › Make it yours
+- `091.png` normal: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Favourite code widget: opened another app or Android's own screen
   - Add the Scan widget: opened another app or Android's own screen
-- `091.png` normal: Settings › Make it yours › Add the Quick Settings tile (over the page)
+- `092.png` normal: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
-- `092.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+- `093.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `093.png` normal: Settings › Make it yours › Theme, True black (over the page)
+- `094.png` normal: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `094.png` normal: Settings › Make it yours › App colour (a list of 10)
+- `095.png` normal: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `095.png` normal: Settings › Make it yours › Accent (a list of 10)
+- `096.png` normal: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `096.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `097.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `097.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+- `098.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `098.png` normal: Settings › Make it yours › Corners, Round (over the page)
+- `099.png` normal: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `099.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+- `100.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `100.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `101.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `101.png` normal: Settings › Accessibility
+- `102.png` normal: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `102.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+- `103.png` normal: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `103.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `104.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `104.png` normal: Settings › Accessibility › Bold text (switched)
+- `105.png` normal: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `105.png` normal: Settings › Accessibility › High contrast (switched)
+- `106.png` normal: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `106.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `107.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `107.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+- `108.png` normal: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `108.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+- `109.png` normal: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `109.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `110.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `110.png` normal: Settings › Accessibility › Bigger buttons (switched)
+- `111.png` normal: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `111.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `112.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `112.png` normal: Settings › Accessibility › No swiping (switched)
+- `113.png` normal: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `113.png` normal: Settings › Accessibility › Less motion (switched)
+- `114.png` normal: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `114.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `115.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `115.png` normal: Settings › Accessibility › Messages stay longer (switched)
+- `116.png` normal: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `116.png` normal: Settings › Language and region
+- `117.png` normal: Settings › Language and region
   - Language and region: opened Language and region
-- `117.png` normal: Settings › Language and region › Language, English (over the page)
+- `118.png` normal: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `118.png` normal: Settings › Language and region › Region, As the phone: Australia (a list of 9)
-  - Region, As the phone: Australia: opened a list of 9 choices
-- `119.png` normal: Settings › Language and region › Format
+- `119.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `120.png` normal: Settings › Language and region › Format
   - Format: opened Format
-- `120.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `121.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `121.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `122.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `122.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
-  - Currency, Region default: AUD: opened a list of 9 choices
-- `123.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `123.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `124.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `124.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `125.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `125.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `126.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `126.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `127.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `127.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `128.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `128.png` normal: Settings › Format
+- `129.png` normal: Settings › Format
   - Format: opened Format
-- `129.png` normal: Settings › Privacy and security
+- `130.png` normal: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `130.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+- `131.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `131.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+- `132.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `132.png` normal: Settings › Privacy and security › Private folder, Needs App lock (over the page)
+- `133.png` normal: Settings › Privacy and security › Private folder, Needs App lock (over the page)
   - Private folder, Needs App lock: changed the page
-- `133.png` normal: Settings › Privacy and security › Open Food Facts (switched)
+- `134.png` normal: Settings › Privacy and security › Open Food Facts (switched)
   - Open Food Facts: switched on, then back
-- `134.png` normal: Settings › Privacy and security › Open Beauty Facts (switched)
+- `135.png` normal: Settings › Privacy and security › Open Beauty Facts (switched)
   - Open Beauty Facts: switched on, then back
-- `135.png` normal: Settings › Privacy and security › Open Pet Food Facts (switched)
+- `136.png` normal: Settings › Privacy and security › Open Pet Food Facts (switched)
   - Open Pet Food Facts: switched on, then back
-- `136.png` normal: Settings › Privacy and security › Open Products Facts (switched)
+- `137.png` normal: Settings › Privacy and security › Open Products Facts (switched)
   - Open Products Facts: switched on, then back
-- `137.png` normal: Settings › Privacy and security › Open Library (switched)
+- `138.png` normal: Settings › Privacy and security › Open Library (switched)
   - Open Library: switched on, then back
-- `138.png` normal: Settings › Privacy and security › MusicBrainz (switched)
+- `139.png` normal: Settings › Privacy and security › MusicBrainz (switched)
   - MusicBrainz: switched on, then back
-- `139.png` normal: Settings › Privacy and security › Find out where short links go (switched)
+- `140.png` normal: Settings › Privacy and security › Find out where short links go (switched)
   - Find out where short links go: switched on, then back
-- `140.png` normal: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
+- `141.png` normal: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
   - Wi-Fi passwords on Plenty Connect: changed the page
-  - Help: opened another app or Android's own screen
-- `141.png` normal: Settings › About
+- `142.png` normal: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `143.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+  - What this app sent. Nothing this month: did nothing on screen
+- `144.png` normal: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `145.png` normal: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `146.png` normal: Settings › Help
+  - Help: opened Help
+  - Why does a link not open by itself?: did nothing on screen
+  - Can I scan without the camera?: did nothing on screen
+  - Does Code Scanner look products up online?: did nothing on screen
+  - How do I check a barcode's number?: did nothing on screen
+  - Are Wi-Fi passwords synced?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `147.png` normal: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
-  - Core version, 0.31.2: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen
