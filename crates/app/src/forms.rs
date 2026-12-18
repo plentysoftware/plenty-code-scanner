@@ -42,6 +42,51 @@ pub struct Field {
     chosen: usize,
 }
 
+/// A field kept in the form but never shown (Batch make's CSV file).
+const HIDDEN: i32 = 99;
+
+/// Batch make's fields for one source only: a list, numbers, or a CSV file's column (all of them showed together).
+fn batch_hidden(f: &Form, key: &str) -> bool {
+    const LIST: [&str; 1] = ["list"];
+    const NUMBERS: [&str; 5] = ["start", "finish", "before", "after", "digits"];
+    const CSV: [&str; 3] = ["csv_pick", "csv_column", "csv_heading"];
+    match f.pick("source") {
+        1 => LIST.contains(&key) || CSV.contains(&key),
+        2 => LIST.contains(&key) || NUMBERS.contains(&key),
+        _ => NUMBERS.contains(&key) || CSV.contains(&key),
+    }
+}
+
+/// How many rows the picked CSV file has.
+fn text_lines(f: &Form) -> usize {
+    f.fields
+        .iter()
+        .find(|x| x.key == "csv_text")
+        .map_or(0, |x| {
+            x.value.lines().filter(|l| !l.trim().is_empty()).count()
+        })
+}
+
+/// Batch make's columns, from the CSV file picked and whether its first row is a heading.
+fn csv_columns_now(f: &mut Form) {
+    let text = f
+        .fields
+        .iter()
+        .find(|x| x.key == "csv_text")
+        .map(|x| x.value.clone())
+        .unwrap_or_default();
+    let heading = f.on("csv_heading");
+    let cols = codescanner::batch::csv_columns(&text, heading);
+    if let Some(x) = f.fields.iter_mut().find(|x| x.key == "csv_column") {
+        x.options = if cols.is_empty() {
+            vec![w("cs_csv_none_yet")]
+        } else {
+            cols
+        };
+        x.chosen = x.chosen.min(x.options.len().saturating_sub(1));
+    }
+}
+
 fn f_text(key: &str, label: &str, value: &str) -> Field {
     Field {
         kind: 0,
@@ -222,7 +267,15 @@ pub fn tile(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str) {
             "check-barcode" => {
                 let f = Form {
                     what: What::Check,
-                    fields: vec![f_number("number", "cs_number", "")],
+                    fields: vec![
+                        f_number("number", "cs_number", ""),
+                        Field {
+                            kind: 4,
+                            key: "verdict".into(),
+                            label: w("cs_check_hint"),
+                            ..Field::default()
+                        },
+                    ],
                     dirty: false,
                     start: None,
                     problem: String::new(),
@@ -421,9 +474,17 @@ fn open_batch(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
         f_chips(
             "source",
             "cs_source",
-            vec![w("cs_a_list"), w("cs_numbers")],
+            vec![w("cs_a_list"), w("cs_numbers"), w("cs_a_csv")],
             0,
         ),
+        f_button("csv_pick", "cs_csv_file", ""),
+        f_chips("csv_column", "cs_csv_column", vec![w("cs_csv_none_yet")], 0),
+        f_switch("csv_heading", "cs_csv_heading", true),
+        Field {
+            kind: HIDDEN,
+            key: "csv_text".into(),
+            ..Field::default()
+        },
         Field {
             kind: 8,
             ..f_text("list", "cs_list", "")
@@ -470,7 +531,20 @@ fn open_batch(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
 }
 
 fn batch_texts(f: &Form) -> Result<Vec<String>, String> {
-    let src = if f.pick("source") == 1 {
+    let src = if f.pick("source") == 2 {
+        // the raw file, not trimmed
+        let text = f
+            .fields
+            .iter()
+            .find(|x| x.key == "csv_text")
+            .map(|x| x.value.clone())
+            .unwrap_or_default();
+        codescanner::batch::Source::Csv {
+            text,
+            column: f.pick("csv_column"),
+            heading: f.on("csv_heading"),
+        }
+    } else if f.pick("source") == 1 {
         codescanner::batch::Source::Numbers {
             start: f.get("start").parse().unwrap_or(1),
             finish: f.get("finish").parse().unwrap_or(1),
@@ -618,10 +692,15 @@ fn redraw(win: &CodesWindow, st: &mut Ui) {
                 });
             }
             f.problem = lines.join("\n");
-            // the Number box's label carries the answer (set before the rows are made, or it showed the last edit's)
-            if let Some(x) = f.fields.first_mut() {
+            // the answer is its own line under the box, as you type (it was the box's label, hidden behind the
+            // typed number, so the check seemed to do nothing: the phone check of 18 Dec)
+            if let Some(x) = f.fields.iter_mut().find(|x| x.key == "verdict") {
                 x.label = if f.problem.is_empty() {
-                    w("cs_number")
+                    w(if n.is_empty() {
+                        "cs_check_hint"
+                    } else {
+                        "cs_check_short"
+                    })
                 } else {
                     f.problem.clone()
                 };
@@ -629,11 +708,16 @@ fn redraw(win: &CodesWindow, st: &mut Ui) {
         }
         What::Site(_) => {}
     }
+    let batch = f.what == What::Batch;
     let fields: Vec<FormField> = f
         .fields
         .iter()
         .map(|x| FormField {
-            kind: x.kind,
+            kind: if batch && batch_hidden(f, &x.key) {
+                HIDDEN
+            } else {
+                x.kind
+            },
             key: x.key.as_str().into(),
             label: if x.kind == 5 {
                 note.as_str().into()
@@ -696,6 +780,9 @@ pub fn text(win: &CodesWindow, st: &mut Ui, _phone: &dyn AppPhone, i: usize, t: 
         }
         if f.what == What::Design {
             f.design.caption = f.get("caption");
+            if let Ok(m) = f.get("margin").parse::<u8>() {
+                f.design.margin = m.min(10);
+            }
         }
     }
     redraw(win, st);
@@ -716,6 +803,34 @@ pub fn chip(win: &CodesWindow, st: &mut Ui, _phone: &dyn AppPhone, i: usize, j: 
                     }
                     "corners" => f.design.corners = pick(&["square", "rounded", "round", "leaf"]),
                     "ecc" => f.design.ecc = pick(&["low", "medium", "quartile", "high"]),
+                    "mode" => {
+                        f.design.colour_mode = ["one", "fade", "corners"]
+                            .get(j)
+                            .copied()
+                            .unwrap_or("one")
+                            .to_string();
+                        if f.design.colour_mode == "corners" {
+                            f.design.corner_colours = vec![f.design.fg.clone(); 3];
+                        }
+                    }
+                    "frame" => {
+                        f.design.frame = ["none", "rounded", "label"]
+                            .get(j)
+                            .copied()
+                            .unwrap_or("none")
+                            .to_string()
+                    }
+                    "centre" => {
+                        let icon = CENTRES.get(j).map_or("none", |c| c.0);
+                        if icon == "none" {
+                            f.design.centre.kind = "none".into();
+                        } else {
+                            f.design.centre.kind = "icon".into();
+                            f.design.centre.icon = icon.into();
+                            // a picture in the middle needs the code to carry more spare: the highest level
+                            f.design.ecc = "high".into();
+                        }
+                    }
                     _ => {}
                 }
             }
@@ -731,6 +846,12 @@ pub fn switch(win: &CodesWindow, st: &mut Ui, _phone: &dyn AppPhone, i: usize, o
             x.value = if on { "on".into() } else { String::new() };
             f.dirty = true;
         }
+        if f.what == What::Design {
+            f.design.transparent = f.on("transparent");
+        }
+        if f.what == What::Batch {
+            csv_columns_now(f);
+        }
     }
     redraw(win, st);
 }
@@ -745,8 +866,21 @@ pub fn button(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) {
             let d = f.design.clone();
             let fields = vec![
                 preview(),
+                // the README's fades, a picture in the middle (an icon), a frame and the see-through background were
+                // missing from the page (the phone check of 18 Dec); the preview's "Scans well" is the contrast check
+                f_chips(
+                    "mode",
+                    "cs_colour_mode",
+                    ["cs_one_colour", "cs_fade", "cs_corner_colours"]
+                        .iter()
+                        .map(|k| w(k))
+                        .collect(),
+                    idx(&d.colour_mode, &["one", "fade", "corners"]),
+                ),
                 f_button("fg", "cs_fg", &d.fg),
+                f_button("fg2", "cs_fg2", &d.fg2),
                 f_button("bg", "cs_bg", &d.bg),
+                f_switch("transparent", "cs_see_through", d.transparent),
                 f_chips(
                     "dots",
                     "cs_dots",
@@ -785,6 +919,28 @@ pub fn button(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) {
                     .collect(),
                     idx(&d.ecc, &["low", "medium", "quartile", "high"]),
                 ),
+                f_chips(
+                    "centre",
+                    "cs_centre",
+                    CENTRES.iter().map(|(_, k)| w(k)).collect(),
+                    CENTRES
+                        .iter()
+                        .position(|(i, _)| {
+                            (*i == "none" && d.centre.kind != "icon")
+                                || (d.centre.kind == "icon" && *i == d.centre.icon)
+                        })
+                        .unwrap_or(0),
+                ),
+                f_chips(
+                    "frame",
+                    "cs_frame",
+                    ["cs_frame_none", "cs_frame_rounded", "cs_frame_label"]
+                        .iter()
+                        .map(|k| w(k))
+                        .collect(),
+                    idx(&d.frame, &["none", "rounded", "label"]),
+                ),
+                f_number("margin", "cs_margin_dots", &d.margin.to_string()),
                 f_text("caption", "cs_caption", &d.caption),
                 f_button("style", "cs_save_style", ""),
             ];
@@ -799,21 +955,50 @@ pub fn button(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) {
             };
             show_form(win, st, child, &w("cs_design"));
         }
-        "fg" | "bg" => {
-            let now = plenty_codes::draw::rgb(if key == "fg" {
-                &f.design.fg
-            } else {
-                &f.design.bg
+        "csv_pick" => phone.pick_file(
+            "text/*",
+            Box::new(|got| {
+                let Some(bytes) = got else { return };
+                crate::later(move |win, st, _phone| {
+                    if bytes.len() > 4_000_000 {
+                        crate::say(win, &w("cs_csv_too_big"), false);
+                        return;
+                    }
+                    if let Some(f) = st.form.as_mut() {
+                        let text = String::from_utf8_lossy(&bytes).to_string();
+                        if let Some(x) = f.fields.iter_mut().find(|x| x.key == "csv_text") {
+                            x.value = text;
+                        }
+                        let n = text_lines(f);
+                        if let Some(x) = f.fields.iter_mut().find(|x| x.key == "csv_pick") {
+                            x.value = fill("cs_csv_rows", &[&n.to_string()]);
+                        }
+                        csv_columns_now(f);
+                        f.dirty = true;
+                    }
+                    redraw(win, st);
+                });
+            }),
+        ),
+        "fg" | "fg2" | "bg" => {
+            let now = plenty_codes::draw::rgb(match key.as_str() {
+                "fg" => &f.design.fg,
+                "fg2" => &f.design.fg2,
+                _ => &f.design.bg,
             });
             let rgb = (u32::from(now.0) << 16) | (u32::from(now.1) << 8) | u32::from(now.2);
-            let k: &'static str = if key == "fg" {
-                "design.fg"
-            } else {
-                "design.bg"
+            let k: &'static str = match key.as_str() {
+                "fg" => "design.fg",
+                "fg2" => "design.fg2",
+                _ => "design.bg",
             };
             crate::open_colour(
                 win,
-                &w(if key == "fg" { "cs_fg" } else { "cs_bg" }),
+                &w(match key.as_str() {
+                    "fg" => "cs_fg",
+                    "fg2" => "cs_fg2",
+                    _ => "cs_bg",
+                }),
                 k,
                 &[
                     0x000000,
@@ -865,6 +1050,19 @@ pub fn button(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) {
     }
 }
 
+/// Design's middle: none, or one of the icons drawn there (`plenty_codes::draw`'s names).
+const CENTRES: [(&str, &str); 9] = [
+    ("none", "cs_centre_none"),
+    ("wifi", "cs_centre_wifi"),
+    ("link", "cs_centre_link"),
+    ("phone", "cs_centre_phone"),
+    ("email", "cs_centre_email"),
+    ("place", "cs_centre_place"),
+    ("contact", "cs_centre_contact"),
+    ("shop", "cs_centre_shop"),
+    ("home", "cs_centre_home"),
+];
+
 /// A colour picked in Design a code.
 pub fn design_colour(
     win: &CodesWindow,
@@ -875,10 +1073,15 @@ pub fn design_colour(
 ) {
     if let Some(f) = st.form.as_mut() {
         let hex = format!("#{colour:06X}");
-        if key == "design.fg" {
-            f.design.fg = hex.clone();
-        } else {
-            f.design.bg = hex.clone();
+        match key {
+            "design.fg" => {
+                f.design.fg = hex.clone();
+                if f.design.colour_mode == "corners" {
+                    f.design.corner_colours = vec![hex.clone(); 3];
+                }
+            }
+            "design.fg2" => f.design.fg2 = hex.clone(),
+            _ => f.design.bg = hex.clone(),
         }
         let k = key.trim_start_matches("design.");
         if let Some(x) = f.fields.iter_mut().find(|x| x.key == k) {

@@ -226,6 +226,29 @@ impl crate::AppPhone for Android<'static> {
         }
         plenty_shell::files::share_files(self.0, &paths, "Plenty Code Scanner")
     }
+    fn save_file(
+        &self,
+        name: &str,
+        mime: &str,
+        bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
+        let p = self.0;
+        let _ =
+            plenty_shell::files::pick(
+                p,
+                &plenty_shell::files::Pick::Create(mime.into(), name.into()),
+                move |got| {
+                    then(got.is_some_and(|address| {
+                        plenty_shell::files::write(p, &address, &bytes).is_ok()
+                    }))
+                },
+            );
+    }
+    fn nearby(&self) -> Option<(String, String)> {
+        let host = plenty_shell::net::local_address(self.0)?.to_string();
+        Some((host, plenty_shell::phone::package(self.0)?))
+    }
     fn pick_file(&self, mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         let p = self.0;
         let _ = plenty_shell::files::pick(

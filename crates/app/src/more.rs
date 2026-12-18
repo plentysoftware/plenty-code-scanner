@@ -23,7 +23,7 @@ pub struct Pairing {
 /// Your data's own actions; true when it was one of them.
 pub fn data_action(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) -> bool {
     match id {
-        "backup_now" | "choose_export" | "move_share" => match data::backup(&st.k, phone) {
+        "backup_now" | "choose_export" => match data::backup(&st.k, phone) {
             Ok(zip) => {
                 let _ =
                     phone.share_files(&[(data::backup_name(phone), "application/zip".into(), zip)]);
@@ -45,54 +45,165 @@ pub fn data_action(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, id: &st
                 .collect();
             let _ = phone.share_files(&files);
         }
-        "choose_import" | "move_from_file" | "cs_import_csv" | "cs_import_json" => {
-            let weak = win.as_weak();
-            let kind = id.to_string();
-            phone.pick_file(
-                if kind == "cs_import_csv" {
-                    "text/*"
-                } else {
-                    "*/*"
-                },
-                Box::new(move |got| {
-                    let _ = slint::invoke_from_event_loop(move || {
-                        let (Some(win), Some(bytes)) = (weak.upgrade(), got) else {
-                            return;
-                        };
-                        crate::with_state(|st, phone| {
-                            let said = if kind == "cs_import_csv" {
-                                let text = String::from_utf8_lossy(&bytes).to_string();
-                                let n = data::csv_import(
-                                    &mut st.k,
-                                    phone,
-                                    &prefix(phone),
-                                    &text,
-                                    0,
-                                    true,
-                                );
-                                fill("cs_kept_n", &[&n.to_string()])
-                            } else if bytes.starts_with(b"PK") {
-                                match data::restore(&mut st.k, phone, &bytes) {
-                                    Ok(n) => fill("cs_restored", &[&n.to_string()]),
-                                    Err(e) => e,
-                                }
-                            } else {
-                                data::json_import(
-                                    &mut st.k,
-                                    phone,
-                                    &String::from_utf8_lossy(&bytes),
-                                )
-                            };
-                            crate::say(&win, &said, false);
-                            crate::refresh(&win, st, phone);
-                        });
-                    });
-                }),
-            );
-        }
+        "choose_import" | "cs_import_csv" | "cs_import_json" => pick_in(win, phone, id),
         _ => return false,
     }
     true
+}
+
+/// A file the person picks, brought in as `kind` says (a CSV, a JSON export, or a backup).
+fn pick_in(win: &CodesWindow, phone: &dyn AppPhone, kind: &str) {
+    let weak = win.as_weak();
+    let kind = kind.to_string();
+    phone.pick_file(
+        if kind == "cs_import_csv" {
+            "text/*"
+        } else {
+            "*/*"
+        },
+        Box::new(move |got| {
+            let _ = slint::invoke_from_event_loop(move || {
+                let (Some(win), Some(bytes)) = (weak.upgrade(), got) else {
+                    return;
+                };
+                crate::with_state(|st, phone| take_in(&win, st, phone, &kind, &bytes));
+            });
+        }),
+    );
+}
+
+/// A file (or what a device nearby sent) brought in: a CSV, a backup (a zip), or a JSON export.
+fn take_in(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, kind: &str, bytes: &[u8]) {
+    let said = if kind == "cs_import_csv" {
+        let text = String::from_utf8_lossy(bytes).to_string();
+        let n = data::csv_import(&mut st.k, phone, &prefix(phone), &text, 0, true);
+        fill("cs_kept_n", &[&n.to_string()])
+    } else if bytes.starts_with(b"PK") {
+        match data::restore(&mut st.k, phone, bytes) {
+            Ok(n) => fill("cs_restored", &[&n.to_string()]),
+            Err(e) => e,
+        }
+    } else {
+        data::json_import(&mut st.k, phone, &String::from_utf8_lossy(bytes))
+    };
+    crate::say(win, &said, false);
+    crate::refresh(win, st, phone);
+}
+
+/// Transfer between devices' buttons and Your data's What's stored (Plenty Core 0.32.0's `Tapped::Move`): each does
+/// what it says (four of them did nothing before).
+pub fn moved(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, m: plenty_ui::transfer::Move) {
+    use plenty_ui::transfer::Move;
+    match m {
+        Move::Save => match data::backup(&st.k, phone) {
+            Ok(zip) => phone.save_file(
+                &data::backup_name(phone),
+                "application/zip",
+                zip,
+                Box::new(|ok| {
+                    crate::later(move |win, _st, _phone| {
+                        if ok {
+                            crate::say(win, &w("cs_move_saved"), false);
+                        }
+                    });
+                }),
+            ),
+            Err(e) => crate::say(win, &e, false),
+        },
+        Move::Share => match data::backup(&st.k, phone) {
+            Ok(zip) => {
+                if let Err(e) =
+                    phone.share_files(&[(data::backup_name(phone), "application/zip".into(), zip)])
+                {
+                    crate::say(win, &e, false);
+                }
+            }
+            Err(e) => crate::say(win, &e, false),
+        },
+        Move::FromFile => pick_in(win, phone, "choose_import"),
+        Move::Nearby => send_nearby(win, st, phone),
+        Move::Scan => phone.scan_code(
+            &w("plenty_move_scan"),
+            Box::new(|code| {
+                let Some(code) = code else { return };
+                crate::later(move |win, _st, _phone| receive_nearby(win, &code));
+            }),
+        ),
+        Move::WhatsStored => {
+            let own = vec![
+                fill("cs_stored_codes", &[&st.k.codes().len().to_string()]),
+                fill("cs_stored_folders", &[&st.k.folders().len().to_string()]),
+                fill("cs_stored_counts", &[&st.k.counts().len().to_string()]),
+                fill("cs_stored_bin", &[&st.k.bin().len().to_string()]),
+            ];
+            let dir = phone.data_dir();
+            let (title, text) = plenty_ui::transfer::whats_stored(dir.as_deref(), &own);
+            crate::ask(win, st, "stored", &title, &text, &w("ok"), false);
+            win.set_ask_no(slint::SharedString::new());
+        }
+    }
+}
+
+/// Send to a device nearby: everything offered once over the Wi-Fi, its code shown for the other device to scan.
+fn send_nearby(win: &CodesWindow, st: &Ui, phone: &dyn AppPhone) {
+    let Some((host, package)) = phone.nearby() else {
+        crate::say(win, &w("plenty_move_no_wifi"), false);
+        return;
+    };
+    let zip = match data::backup(&st.k, phone) {
+        Ok(z) => z,
+        Err(e) => {
+            crate::say(win, &e, false);
+            return;
+        }
+    };
+    let app = w("app_home_name");
+    match codescanner_logic::plenty_backup::lan::send(&host, &package, &app, zip) {
+        Ok((offer, sender)) => {
+            win.set_qr_title(w("plenty_move_nearby").into());
+            if let Some((wd, ht, px)) = plenty_ui::qr::rgba(&offer.link(), 6) {
+                let buf =
+                    slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&px, wd, ht);
+                win.set_qr_code(slint::Image::from_rgba8(buf));
+            }
+            win.set_qr_hint(fill("plenty_move_nearby_hint", &[&app]).into());
+            win.set_dialog(12);
+            std::thread::spawn(move || {
+                let sent = sender.join().unwrap_or(false);
+                crate::later(move |win, _st, _phone| {
+                    if win.get_dialog() == 12
+                        && win.get_qr_title().as_str() == w("plenty_move_nearby")
+                    {
+                        win.set_dialog(0);
+                    }
+                    if sent {
+                        crate::say(win, &w("plenty_move_nearby_done"), false);
+                    }
+                });
+            });
+        }
+        Err(_) => crate::say(win, &w("plenty_move_no_wifi"), false),
+    }
+}
+
+/// Scan another device's code: what it offers, fetched over the Wi-Fi and brought in as a backup would be.
+fn receive_nearby(win: &CodesWindow, code: &str) {
+    let Some(offer) = codescanner_logic::plenty_backup::lan::Offer::parse(code.trim()) else {
+        crate::say(win, &w("cs_move_failed"), false);
+        return;
+    };
+    crate::say(win, &w("cs_move_receiving"), false);
+    std::thread::spawn(move || {
+        let mut got = Vec::new();
+        let ok = codescanner_logic::plenty_backup::lan::receive(&offer, &mut got).is_ok();
+        crate::later(move |win, st, phone| {
+            if ok && !got.is_empty() {
+                take_in(win, st, phone, "choose_import", &got);
+            } else {
+                crate::say(win, &w("cs_move_failed"), false);
+            }
+        });
+    });
 }
 
 /// Your data's own section (handover §7.7).

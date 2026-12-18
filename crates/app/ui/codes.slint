@@ -182,6 +182,7 @@ export component CodesWindow inherits PlentyWindow {
     in property <string> fm-save;
     callback fm-text(int, string);
     callback fm-chip(int, int);
+    callback fm-choose(int);
     callback fm-switch(int, bool);
     callback fm-button(int);
     callback fm-save-tapped();
@@ -221,6 +222,7 @@ export component CodesWindow inherits PlentyWindow {
     in property <string> choice-title;
     in property <[string]> choice-options;
     in-out property <int> choice-index;
+    in property <bool> choice-instant;
     callback chose(int);
     in property <string> bin-title;
     in property <string> bin-explain;
@@ -580,12 +582,8 @@ export component CodesWindow inherits PlentyWindow {
                         input-type: f.kind == 1 ? InputType.number : (f.kind == 7 ? InputType.password : InputType.text);
                         edited(t) => { root.fm-text(i, t); }
                     }
-                    if f.kind == 2: Text { text: f.label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; }
-                    if f.kind == 2: HorizontalLayout {
-                        spacing: 8px;
-                        alignment: start;
-                        for o[j] in f.options: Chip { label: o; chosen: f.chosen == j; clicked => { root.fm-chip(i, j); } }
-                    }
+                    // a choice is one row with what's chosen, opening its choices (a row of chips ran off the screen)
+                    if f.kind == 2: Row { label: f.label; value: f.options[f.chosen]; opens: true; clicked => { root.fm-choose(i); } }
                     if f.kind == 3: SwitchRow { label: f.label; on: f.value == "on"; toggled(on) => { root.fm-switch(i, on); } }
                     if f.kind == 4: Text { text: f.label; color: f.problem != "" ? PlentyTheme.danger : PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                     if f.kind == 5: VerticalLayout {
@@ -650,9 +648,15 @@ export component CodesWindow inherits PlentyWindow {
     // ================================================================ dialogs and the message
     if root.dialog == 1: Dialog {
         title: root.choice-title;
-        main-label: root.w-use;
+        main-label: root.choice-instant ? "" : root.w-use;
         cancel-label: root.w-cancel;
-        for name[i] in root.choice-options: Choice { label: name; chosen: root.choice-index == i; clicked => { root.choice-index = i; } }
+        for name[i] in root.choice-options: Choice {
+            label: name;
+            chosen: !root.choice-instant && root.choice-index == i;
+            clicked => {
+                if (root.choice-instant) { root.dialog = 0; root.chose(i); } else { root.choice-index = i; }
+            }
+        }
         main => { root.dialog = 0; root.chose(root.choice-index); }
         cancel => { root.dialog = 0; root.chose(-1); }
     }

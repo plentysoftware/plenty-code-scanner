@@ -135,6 +135,20 @@ pub trait AppPhone: Phone {
     fn share_files(&self, _files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
         Err(w("plenty_move_failed"))
     }
+    /// Saves a file where the person chooses (Android's "create a document" picker): whether it was written.
+    fn save_file(
+        &self,
+        _name: &str,
+        _mime: &str,
+        _bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
+        then(false);
+    }
+    /// This phone's address on the Wi-Fi and the app's package, for Send to a device nearby; None off the Wi-Fi.
+    fn nearby(&self) -> Option<(String, String)> {
+        None
+    }
     /// Opens one file the person picks (by type): its bytes.
     fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         then(None);
@@ -512,6 +526,13 @@ pub(crate) fn choose(
     win.set_choice_title(title.into());
     win.set_choice_options(strings(options));
     win.set_choice_index(chosen);
+    // a menu acts on one tap; a choice of a value is picked, then Use (every menu took two taps: the phone check)
+    win.set_choice_instant(
+        what.ends_with("_menu")
+            || what.starts_with("folder_menu:")
+            || what == "move_to"
+            || what == "search",
+    );
     win.set_dialog(1);
 }
 
@@ -650,6 +671,7 @@ fn settings_tapped(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, s: usiz
             }
         }
         Tapped::Open(url) => phone.open_link(&url),
+        Tapped::Move(m) => more::moved(win, st, phone, m),
         Tapped::Nothing => {}
     }
 }
@@ -777,6 +799,8 @@ fn settings_action(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, id: &st
                 .map(|(n, t)| (n.to_string(), t.to_string()))
                 .collect();
             codescanner_logic::act::save_sites(&mut st.k, phone, &prefix(phone), &starting);
+            // said, so the tap visibly did something even when the list was already the starting one
+            say(win, &w("cs_sites_reset_done"), false);
             show_settings(win, st, phone);
         }
         "cs_style" => {
@@ -1193,6 +1217,23 @@ fn wire(win: &CodesWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_fm_text, |win, st, phone, i: i32, t: SharedString| {
         forms::text(&win, st, phone, i.max(0) as usize, &t);
     });
+    on!(on_fm_choose, |win, st, phone, i: i32| {
+        let _ = phone;
+        let rows = win.get_fm_fields();
+        if let Some(row) = slint::Model::row_data(&rows, i.max(0) as usize) {
+            let options: Vec<String> = slint::Model::iter(&row.options)
+                .map(|o| o.to_string())
+                .collect();
+            choose(
+                &win,
+                st,
+                &format!("form:{}", i.max(0)),
+                &row.label,
+                options,
+                row.chosen,
+            );
+        }
+    });
     on!(on_fm_chip, |win, st, phone, i: i32, j: i32| {
         forms::chip(&win, st, phone, i.max(0) as usize, j.max(0) as usize);
     });
@@ -1267,6 +1308,7 @@ fn wire(win: &CodesWindow, st: &St, phone: &Rc<dyn AppPhone>) {
         }
     );
     on!(on_chose, |win, st, phone, i: i32| {
+        win.set_choice_instant(false);
         if st.asking.is_empty() {
             let pick = (i >= 0).then_some(i as usize);
             if let Some((key, v)) = st.nav.chose(pick) {
@@ -1274,7 +1316,14 @@ fn wire(win: &CodesWindow, st: &St, phone: &Rc<dyn AppPhone>) {
             }
         } else {
             let what = std::mem::take(&mut st.asking);
-            if i >= 0 {
+            if let Some(f) = what
+                .strip_prefix("form:")
+                .and_then(|f| f.parse::<usize>().ok())
+            {
+                if i >= 0 {
+                    forms::chip(&win, st, phone, f, i as usize);
+                }
+            } else if i >= 0 {
                 result::chose(&win, st, phone, &what, i as usize);
             }
         }
