@@ -726,7 +726,8 @@ pub fn tapped(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
         }
         "original" => {
             if let Some((_, c)) = code {
-                crate::say(win, &c.text, false);
+                crate::ask(win, st, "raw", &w("cs_raw"), &c.text, &w("ok"), false);
+                win.set_ask_no(slint::SharedString::new());
             }
         }
         "lock" => {}
@@ -1004,7 +1005,11 @@ pub fn chose(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, i
                     st.pages.push(Pg::Write(c.text.clone()));
                     show(win, st, phone);
                 }
-                (5, _) => crate::say(win, &c.text, false),
+                // the whole text in a dialog (a short message cut it off: the phone check of 18 Dec)
+                (5, _) => {
+                    crate::ask(win, st, "raw", &w("cs_raw"), &c.text, &w("ok"), false);
+                    win.set_ask_no(slint::SharedString::new());
+                }
                 (6, Some(cid)) => {
                     st.pages.pop();
                     crate::tabs::to_bin(win, st, phone, vec![cid]);

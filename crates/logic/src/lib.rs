@@ -7,7 +7,6 @@
 //! - [`act`]: the changes people make: scans, made codes, folders, count lists, My card, Undo and the bin.
 //! - [`sync`]: Plenty Connect's round, with the Wi-Fi password rule (answer C2).
 //! - [`wifikey`]: Wi-Fi passwords sealed with a password typed once on each phone.
-//! - [`rekey`]: records made before joining Plenty Connect take this phone's ids when it joins.
 //! - [`devices`]: Other ways to sync (paired phones, end to end).
 //! - [`pages`]: Codes' own Settings pages.
 //! - [`data`]: backups, exports and imports.
@@ -30,7 +29,6 @@ pub mod devices;
 pub mod keep;
 pub mod pages;
 pub mod phone;
-pub mod rekey;
 pub mod sheet;
 pub mod sync;
 pub mod wifikey;
@@ -47,7 +45,11 @@ pub const APP_ID: &str = "org.plentysoftware.codescanner";
 /// The collection.
 pub const COLLECTION: &str = codescanner::COLLECTION;
 /// The version.
-pub const VERSION: &str = "0.1.0";
+pub const VERSION: &str = "0.22.0";
+
+/// Plenty Core's backups, for Transfer between devices' Send to a device nearby (`lan`).
+pub use plenty_backup;
+
 /// Help.
 pub const HELP: &str = "https://github.com/plentysoftware/plenty-code-scanner#help";
 

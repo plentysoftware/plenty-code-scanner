@@ -91,7 +91,30 @@ impl SyncSource for Source<'_> {
     }
 }
 
-/// A record's id once the phone has joined, for one made before (`crate::rekey`): a code, folder, style or count list
+/// Plenty Core's restore for the store, with a Wi-Fi password opened with the key on its way in, as a sync does.
+struct Restore<'a>(plenty_store::StoreRestore<'a>, Option<&'a Key>);
+
+impl plenty_model::source::RestoreApp for Restore<'_> {
+    fn restore_collections(&self) -> Vec<String> {
+        self.0.restore_collections()
+    }
+    fn is_here(&self, record: &SyncRecord, local_id: &str) -> bool {
+        self.0.is_here(record, local_id)
+    }
+    fn restore(&self, record: &SyncRecord) -> Option<String> {
+        let mut r = record.clone();
+        r.data = incoming(&record.data, None, self.1);
+        self.0.restore(&r)
+    }
+    fn moved(&self, collection: &str, id: &str, rev: i64) {
+        self.0.moved(collection, id, rev);
+    }
+    fn discard(&self, record: &SyncRecord, local_id: &str) {
+        self.0.discard(record, local_id);
+    }
+}
+
+/// A record's id once the phone has joined, for one made before (`plenty_store::rekey`): a code, folder, style or count list
 /// (hex, `crate::act::next_id` with no prefix) takes the phone's prefix; the person's card (`<own id>.mycard`, `before`:
 /// this phone's own id then) becomes the person's.
 pub fn joined_id(id: &str, before: &str, person: &str, prefix: &str) -> Option<String> {
@@ -106,13 +129,23 @@ pub fn joined_id(id: &str, before: &str, person: &str, prefix: &str) -> Option<S
         .then(|| codescanner::model::mycard_id(person))
 }
 
-/// Records made before joining take this phone's ids (`crate::rekey`); the count list being scanned into and the
+/// Records made before joining take this phone's ids (`plenty_store::rekey`); the count list being scanned into and the
 /// widget's code follow theirs.
-pub fn own_ids(k: &mut Kept, prefix: &str, person: &str) -> Result<crate::rekey::Moves, String> {
+pub fn own_ids(
+    k: &mut Kept,
+    prefix: &str,
+    person: &str,
+) -> Result<plenty_store::rekey::Moves, String> {
     let before = k.state.me.clone();
-    let moves = crate::rekey::on_join(&k.store, crate::COLLECTION, prefix, |id, _| {
+    let moves = plenty_store::rekey::on_join(&k.store, crate::COLLECTION, prefix, |id, _| {
         joined_id(id, &before, person, prefix)
     })?;
+    follow(k, &moves);
+    Ok(moves)
+}
+
+/// The count list being scanned into and the widget's code follow their records' new ids.
+fn follow(k: &mut Kept, moves: &plenty_store::rekey::Moves) {
     let mut changed = false;
     for kept in [&mut k.state.count, &mut k.state.widget_code] {
         if let Some(to) = moves.get(kept.as_str()) {
@@ -123,33 +156,47 @@ pub fn own_ids(k: &mut Kept, prefix: &str, person: &str) -> Result<crate::rekey:
     if changed {
         let _ = k.save();
     }
-    Ok(moves)
 }
 
-/// Before the first push to a server: what's there comes down first (a paired phone's records, already sent under
-/// its prefix), then the records made before joining take this phone's ids. Nothing is sent until that's done.
-fn ready(client: &Client, k: &mut Kept, key: Option<&Key>) -> Result<(), String> {
-    let prefix = client.prefix().unwrap_or_default();
-    if !crate::rekey::due(&k.store, crate::COLLECTION, &prefix) {
-        return Ok(());
-    }
-    let mut report = plenty_sync::Report::default();
-    Engine::new(client, &Source(&k.store, key))
-        .pull(&mut report)
-        .map_err(|e| e.message)?;
-    own_ids(k, &prefix, &client.person_id().unwrap_or_default()).map(|_| ())
-}
-
-/// One round with the server: what was sent and fetched, or the problem in plain words.
+/// One round with the server: before the first push what's there comes down first and the records made before
+/// joining take this phone's ids (Plenty Core's `Engine::ready_to_push`); then your own things come back after a
+/// reinstall or on a new phone (`Engine::sync_restoring`), and what's waiting is sent and what's new fetched. What was
+/// sent and fetched, or the problem in plain words.
 pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize, usize), String> {
     let _ = client.hello();
     let dir = k.dir().to_path_buf();
     let key = crate::wifikey::open_key(k, phone);
-    if let Err(e) = ready(client, k, key.as_ref()) {
-        crate::keep::SyncInfo::change(&dir, |i| i.problem = e.clone());
-        return Err(e);
+    let prefix = client.prefix().unwrap_or_default();
+    let person = client.person_id().unwrap_or_default();
+    let before = k.state.me.clone();
+    let due = plenty_store::rekey::due(&k.store, crate::COLLECTION, &prefix);
+    let mut moved = None;
+    let ready = {
+        let source = Source(&k.store, key.as_ref());
+        Engine::new(client, &source).ready_to_push(due, || {
+            moved = Some(plenty_store::rekey::on_join(
+                &k.store,
+                crate::COLLECTION,
+                &prefix,
+                |id, _| joined_id(id, &before, &person, &prefix),
+            )?);
+            Ok(())
+        })
+    };
+    if let Some(m) = moved {
+        follow(k, &m);
     }
-    let report = match Engine::new(client, &Source(&k.store, key.as_ref())).sync() {
+    let result = ready.and_then(|()| {
+        let source = Source(&k.store, key.as_ref());
+        let restore = Restore(
+            plenty_store::StoreRestore::new(&k.store, &prefix, &[crate::COLLECTION]),
+            key.as_ref(),
+        );
+        Engine::new(client, &source)
+            .sync_restoring(&restore)
+            .map(|(r, _)| r)
+    });
+    let report = match result {
         Ok(r) => r,
         Err(e) => {
             crate::keep::SyncInfo::change(&dir, |i| i.problem = e.message.clone());
