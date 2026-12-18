@@ -4,206 +4,325 @@
 
 None.
 
+The app's language: en-AU.
+
 ## small-phone
 
 - `001.png` small-phone: first open 1
-- `002.png` small-phone: main screen
-- `003.png` small-phone: Settings
-- `004.png` small-phone: Settings › Plenty Connect
+- `002.png` small-phone: first open 2
+- `003.png` small-phone: Join Plenty Connect
+- `004.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` small-phone: main screen
+- `007.png` small-phone: the History tab
+  - History tab: pictured
+- `008.png` small-phone: the Make tab
+  - Make tab: pictured
+- `009.png` small-phone: Settings
+- `010.png` small-phone: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `005.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `006.png` small-phone: Settings › Other ways to sync
+- `011.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` small-phone: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-  - Sync with another device, Off: did nothing on screen
-- `007.png` small-phone: Settings › Your data
+- `013.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `014.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `015.png` small-phone: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `008.png` small-phone: Settings › Your data › Transfer between devices
+- `016.png` small-phone: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-  - Save to a folder: did nothing on screen
+  - Save to a folder: opened another app or Android's own screen
   - Share: opened another app or Android's own screen
-  - Send to a device nearby: did nothing on screen
+- `017.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: did nothing on screen
   - Bring in a CSV: opened another app or Android's own screen
   - Bring in a JSON export or a backup: opened another app or Android's own screen
   - Export History as CSV: opened another app or Android's own screen
   - Export count lists as CSV: opened another app or Android's own screen
   - Export as JSON: opened another app or Android's own screen
-  - What's stored: did nothing on screen
-- `009.png` small-phone: Settings › Backups
+- `018.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `019.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
   - Back up now, Never: opened another app or Android's own screen
-- `010.png` small-phone: Settings › Recycle bin
+- `020.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `011.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+- `021.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `012.png` small-phone: Settings › Scanning
+- `022.png` small-phone: Settings › Scanning
   - Scanning: opened Scanning
-- `013.png` small-phone: Settings › Scanning › Beep when a code is read (switched)
+- `023.png` small-phone: Settings › Scanning › Beep when a code is read (switched)
   - Beep when a code is read: switched on, then back
-- `014.png` small-phone: Settings › Scanning › Buzz (switched)
+- `024.png` small-phone: Settings › Scanning › Buzz (switched)
   - Buzz: switched on, then back
-- `015.png` small-phone: Settings › Scanning › Save to History (switched)
+- `025.png` small-phone: Settings › Scanning › Save to History (switched)
   - Save to History: switched on, then back
-- `016.png` small-phone: Settings › Scanning › Copy it by itself (switched)
+- `026.png` small-phone: Settings › Scanning › Copy it by itself (switched)
   - Copy it by itself: switched on, then back
-- `017.png` small-phone: Settings › Scanning › Keep scanning: wait between codes, 1 second (over the page)
+- `027.png` small-phone: Settings › Scanning › Keep scanning: wait between codes, 1 second (over the page)
   - Keep scanning: wait between codes, 1 second: opened a dialog
-- `018.png` small-phone: Settings › Scanning › Codes opens on, Scan (over the page)
+- `028.png` small-phone: Settings › Scanning › Codes opens on, Scan (over the page)
   - Codes opens on, Scan: opened a dialog
-- `019.png` small-phone: Settings › Scanning › Camera, Back (over the page)
+- `029.png` small-phone: Settings › Scanning › Camera, Back (over the page)
   - Camera, Back: opened a dialog
-- `020.png` small-phone: Settings › Scanning › Keep the screen on while scanning (switched)
+- `030.png` small-phone: Settings › Scanning › Keep the screen on while scanning (switched)
   - Keep the screen on while scanning: switched on, then back
-- `021.png` small-phone: Settings › Scanning › Torch starts on (switched)
+- `031.png` small-phone: Settings › Scanning › Torch starts on (switched)
   - Torch starts on: switched on, then back
-- `022.png` small-phone: Settings › Scanning › QR code (switched)
+- `032.png` small-phone: Settings › Scanning › QR code (switched)
   - QR code: switched on, then back
-- `023.png` small-phone: Settings › Scanning › Data Matrix (switched)
+- `033.png` small-phone: Settings › Scanning › Data Matrix (switched)
   - Data Matrix: switched on, then back
-- `024.png` small-phone: Settings › Scanning › PDF 417 (switched)
+- `034.png` small-phone: Settings › Scanning › PDF 417 (switched)
   - PDF 417: switched on, then back
-- `025.png` small-phone: Settings › Scanning › Aztec (switched)
+- `035.png` small-phone: Settings › Scanning › Aztec (switched)
   - Aztec: switched on, then back
-- `026.png` small-phone: Settings › Scanning › MaxiCode (read only) (switched)
+- `036.png` small-phone: Settings › Scanning › MaxiCode (read only) (switched)
   - MaxiCode (read only): switched on, then back
-- `027.png` small-phone: Settings › Scanning › EAN-13 (switched)
+- `037.png` small-phone: Settings › Scanning › EAN-13 (switched)
   - EAN-13: switched on, then back
-- `028.png` small-phone: Settings › Scanning › EAN-8 (switched)
+- `038.png` small-phone: Settings › Scanning › EAN-8 (switched)
   - EAN-8: switched on, then back
-- `029.png` small-phone: Settings › Scanning › UPC-A (switched)
+- `039.png` small-phone: Settings › Scanning › UPC-A (switched)
   - UPC-A: switched on, then back
-- `030.png` small-phone: Settings › Scanning › UPC-E (switched)
+- `040.png` small-phone: Settings › Scanning › UPC-E (switched)
   - UPC-E: switched on, then back
-- `031.png` small-phone: Settings › Scanning › Code 128 (switched)
+- `041.png` small-phone: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
-- `032.png` small-phone: Settings › Scanning › Code 39 (switched)
-  - Code 39: switched on, then back
-- `033.png` small-phone: Settings › Scanning › Code 93 (switched)
+- `042.png` small-phone: Settings › Scanning › Code 39 (switched)
+  - Code 39: switched (no change shown), then back
+- `043.png` small-phone: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
-- `034.png` small-phone: Settings › Scanning › Codabar (switched)
+- `044.png` small-phone: Settings › Scanning › Codabar (switched)
   - Codabar: switched on, then back
-- `035.png` small-phone: Settings › Scanning › ITF (switched)
+- `045.png` small-phone: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
-- `036.png` small-phone: Settings › Scanning › GS1 DataBar (read only) (switched)
-  - GS1 DataBar (read only): switched on, then back
-- `037.png` small-phone: Settings › Scanning › Light-on-dark codes (switched)
+- `046.png` small-phone: Settings › Scanning › GS1 DataBar (read only) (switched)
+  - GS1 DataBar (read only): switched (no change shown), then back
+- `047.png` small-phone: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
-- `038.png` small-phone: Settings › Scanning › Look harder (switched)
+- `048.png` small-phone: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
-- `039.png` small-phone: Settings › Scanning › Warn when scanned before (switched)
+- `049.png` small-phone: Settings › Scanning › Warn when scanned before (switched)
   - Warn when scanned before: switched on, then back
-- `040.png` small-phone: Settings › Results
+- `050.png` small-phone: Settings › Results
   - Results: opened Results
-- `041.png` small-phone: Settings › Results › Take tracking off links (switched)
+- `051.png` small-phone: Settings › Results › Take tracking off links (switched)
   - Take tracking off links: switched on, then back
-- `042.png` small-phone: Settings › Results › Look-alike warnings, Always on (over the page)
+- `052.png` small-phone: Settings › Results › Look-alike warnings, Always on (over the page)
   - Look-alike warnings, Always on: changed the page
-- `043.png` small-phone: Settings › Results › Ask which browser each time (switched)
+- `053.png` small-phone: Settings › Results › Ask which browser each time (switched)
   - Ask which browser each time: switched on, then back
-- `044.png` small-phone: Settings › Results › Product lookups, 0 of 6 on
+- `054.png` small-phone: Settings › Results › Product lookups, 0 of 6 on
   - Product lookups, 0 of 6 on: opened Product lookups
-- `045.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
+- `055.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts (switched)
   - Open Food Facts: switched on, then back
-- `046.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
+- `056.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts (switched)
   - Open Beauty Facts: switched on, then back
-- `047.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
+- `057.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Pet Food Facts (switched)
   - Open Pet Food Facts: switched on, then back
-- `048.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
+- `058.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Products Facts (switched)
   - Open Products Facts: switched on, then back
-- `049.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
+- `059.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Library (switched)
   - Open Library: switched on, then back
-- `050.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
+- `060.png` small-phone: Settings › Results › Product lookups, 0 of 6 on › MusicBrainz (switched)
   - MusicBrainz: switched on, then back
-- `051.png` small-phone: Settings › Results › Show product pictures (switched)
+- `061.png` small-phone: Settings › Results › Show product pictures (switched)
   - Show product pictures: switched on, then back
-- `052.png` small-phone: Settings › Results › Search sites
+- `062.png` small-phone: Settings › Results › Search sites
   - Search sites: opened Search sites
-- `053.png` small-phone: Settings › Results › Search sites › DuckDuckGo
+- `063.png` small-phone: Settings › Results › Search sites › DuckDuckGo
   - DuckDuckGo: opened DuckDuckGo
-- `054.png` small-phone: Settings › Results › Search sites › Google
+- `064.png` small-phone: Settings › Results › Search sites › Google
   - Google: opened Google
-- `055.png` small-phone: Settings › Results › Search sites › eBay
+- `065.png` small-phone: Settings › Results › Search sites › eBay
   - eBay: opened eBay
-- `056.png` small-phone: Settings › Results › Search sites › Bunnings
+- `066.png` small-phone: Settings › Results › Search sites › Bunnings
   - Bunnings: opened Bunnings
-- `057.png` small-phone: Settings › Results › Search sites › Booktopia (books)
+- `067.png` small-phone: Settings › Results › Search sites › Booktopia (books)
   - Booktopia (books): opened Booktopia (books)
-- `058.png` small-phone: Settings › Results › Search sites › Discogs (music)
+- `068.png` small-phone: Settings › Results › Search sites › Discogs (music)
   - Discogs (music): opened Discogs (music)
-- `059.png` small-phone: Settings › Results › Search sites › Add a site
+- `069.png` small-phone: Settings › Results › Search sites › Add a site
   - Add a site: opened Add a site
-  - Go back to the starting sites: did nothing on screen
-- `060.png` small-phone: Settings › Results › Home Assistant tags, Ask first (over the page)
+- `070.png` small-phone: Settings › Results › Search sites › Go back to the starting sites (over the page)
+  - Go back to the starting sites: changed the page
+- `071.png` small-phone: Settings › Results › Home Assistant tags, Ask first (over the page)
   - Home Assistant tags, Ask first: opened a dialog
-- `061.png` small-phone: Settings › Making codes
+- `072.png` small-phone: Settings › Making codes
   - Making codes: opened Making codes
-- `062.png` small-phone: Settings › Making codes › Code colour, #000000 (over the page)
+- `073.png` small-phone: Settings › Making codes › Code colour, #000000 (over the page)
   - Code colour, #000000: opened a dialog
-- `063.png` small-phone: Settings › Making codes › Background, #FFFFFF (over the page)
+- `074.png` small-phone: Settings › Making codes › Background, #FFFFFF (over the page)
   - Background, #FFFFFF: opened a dialog
-- `064.png` small-phone: Settings › Making codes › Dots, Square (over the page)
+- `075.png` small-phone: Settings › Making codes › Dots, Square (over the page)
   - Dots, Square: opened a dialog
-- `065.png` small-phone: Settings › Making codes › Corners, Square (over the page)
+- `076.png` small-phone: Settings › Making codes › Corners, Square (over the page)
   - Corners, Square: opened a dialog
-- `066.png` small-phone: Settings › Making codes › Error correction, Medium (over the page)
+- `077.png` small-phone: Settings › Making codes › Error correction, Medium (over the page)
   - Error correction, Medium: opened a dialog
-- `067.png` small-phone: Settings › Making codes › Margin, 4 (a list of 9)
-  - Margin, 4: opened a list of 9 choices
-- `068.png` small-phone: Settings › Making codes › Kind of file, PNG (over the page)
+- `078.png` small-phone: Settings › Making codes › Margin, 4 (over the page)
+  - Margin, 4: opened a dialog
+- `079.png` small-phone: Settings › Making codes › Kind of file, PNG (over the page)
   - Kind of file, PNG: opened a dialog
-- `069.png` small-phone: Settings › Making codes › Size, 1024 px (over the page)
+- `080.png` small-phone: Settings › Making codes › Size, 1024 px (over the page)
   - Size, 1024 px: opened a dialog
-- `070.png` small-phone: Settings › Making codes › Saved styles
+- `081.png` small-phone: Settings › Making codes › Saved styles
   - Saved styles: opened Saved styles
-- `071.png` small-phone: Settings › Making codes › My card
+- `082.png` small-phone: Settings › Making codes › My card
   - My card: opened My card
-- `072.png` small-phone: Settings › Making codes › My card › Mobile in the code (switched)
+- `083.png` small-phone: Settings › Making codes › My card › Mobile in the code (switched)
   - Mobile in the code: switched on, then back
-- `073.png` small-phone: Settings › Making codes › My card › Save (over the page)
+- `084.png` small-phone: Settings › Making codes › My card › Save (over the page)
   - Save: changed the page
-- `074.png` small-phone: Settings › Making codes › My card › Email in the code (switched)
+- `085.png` small-phone: Settings › Making codes › My card › Email in the code (switched)
   - Email in the code: switched on, then back
-- `075.png` small-phone: Settings › Making codes › My card › Work in the code (switched)
+- `086.png` small-phone: Settings › Making codes › My card › Work in the code (switched)
   - Work in the code: switched on, then back
-- `076.png` small-phone: Settings › Making codes › My card › Address in the code (switched)
+- `087.png` small-phone: Settings › Making codes › My card › Address in the code (switched)
   - Address in the code: switched on, then back
-- `077.png` small-phone: Settings › Making codes › My card › Show full screen
+- `088.png` small-phone: Settings › Making codes › My card › Show full screen
   - Show full screen: opened Brightness turned up · Tap to close
-- `078.png` small-phone: Settings › Making codes › Paper, A4 (over the page)
+- `089.png` small-phone: Settings › Making codes › Paper, A4 (over the page)
   - Paper, A4: opened a dialog
-- `079.png` small-phone: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+- `090.png` small-phone: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
   - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
-- `080.png` small-phone: Settings › NFC
+- `091.png` small-phone: Settings › NFC
   - NFC: opened NFC
-- `081.png` small-phone: Settings › Permissions
+- `092.png` small-phone: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `082.png` small-phone: Settings › Make it yours
+- `093.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Favourite code widget: opened another app or Android's own screen
   - Add the Scan widget: did nothing on screen
-- `083.png` small-phone: Settings › Make it yours › Add the Quick Settings tile (over the page)
+- `094.png` small-phone: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
-- `084.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+- `095.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-  - Theme, True black: did nothing on screen
-- `085.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+- `096.png` small-phone: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `097.png` small-phone: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `086.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+- `098.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `087.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `099.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `088.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `100.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `089.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+- `101.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `090.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+- `102.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `091.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `103.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
+- `104.png` small-phone: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `105.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `106.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `107.png` small-phone: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `108.png` small-phone: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `109.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `110.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `111.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `112.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `113.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `114.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `115.png` small-phone: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `116.png` small-phone: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `117.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `118.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+- `119.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `120.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `121.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `122.png` small-phone: Settings › Language and region › Format
+  - Format: opened Format
+- `123.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `124.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `125.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `126.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `127.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `128.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `129.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `130.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `131.png` small-phone: Settings › Format
+  - Format: opened Format
+- `132.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `133.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `134.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `135.png` small-phone: Settings › Privacy and security › Private folder, Needs App lock (over the page)
+  - Private folder, Needs App lock: changed the page
+- `136.png` small-phone: Settings › Privacy and security › Open Food Facts (switched)
+  - Open Food Facts: switched on, then back
+- `137.png` small-phone: Settings › Privacy and security › Open Beauty Facts (switched)
+  - Open Beauty Facts: switched on, then back
+- `138.png` small-phone: Settings › Privacy and security › Open Pet Food Facts (switched)
+  - Open Pet Food Facts: switched on, then back
+- `139.png` small-phone: Settings › Privacy and security › Open Products Facts (switched)
+  - Open Products Facts: switched on, then back
+- `140.png` small-phone: Settings › Privacy and security › Open Library (switched)
+  - Open Library: switched on, then back
+- `141.png` small-phone: Settings › Privacy and security › MusicBrainz (switched)
+  - MusicBrainz: switched on, then back
+- `142.png` small-phone: Settings › Privacy and security › Find out where short links go (switched)
+  - Find out where short links go: switched on, then back
+- `143.png` small-phone: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
+  - Wi-Fi passwords on Plenty Connect: changed the page
+- `144.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `145.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `146.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `147.png` small-phone: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `148.png` small-phone: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+  - Help: did nothing on screen
+- `149.png` small-phone: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
