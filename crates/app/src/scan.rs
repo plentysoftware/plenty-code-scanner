@@ -162,6 +162,7 @@ pub fn tick(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     if let Some(place) = phone.opened_at() {
         opened(win, st, phone, &place);
     }
+    crate::join_link_opened(win, st, phone);
     if let Some(t) = phone.handed_text() {
         let format = phone.handed_format().unwrap_or_else(|| "QR_CODE".into());
         let before = st.pages.len();

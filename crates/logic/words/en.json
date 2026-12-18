@@ -413,6 +413,18 @@
     "cs_csv_too_big": "That file is too big for a batch. Codes makes up to 5,000 at a time.",
     "cs_sites_reset_done": "Search sites are back to the starting ones.",
     "cs_centre_message": "Message",
-    "cs_centre_heart": "Heart"
+    "cs_centre_heart": "Heart",
+    "cs_side_empty": "Choose a code to see it here",
+    "cs_syncs": "Your codes, folders, saved styles and count lists",
+    "cs_help_q1": "Why does a link not open by itself?",
+    "cs_help_a1": "So a code can't take you somewhere you didn't choose. Code Scanner shows where it goes first, checks it for names pretending to be another website, and opens it only when you tap Open.",
+    "cs_help_q2": "Can I scan without the camera?",
+    "cs_help_a2": "Yes: More on the Scan tab has Scan a picture, Scan a PDF page and Scan from the clipboard. NFC tags are read when the phone touches one.",
+    "cs_help_q3": "Does Code Scanner look products up online?",
+    "cs_help_a3": "Only if you turn a lookup on in Settings › Results › Product lookups. Then only the barcode's number goes to the site you chose, nothing else.",
+    "cs_help_q4": "How do I check a barcode's number?",
+    "cs_help_a4": "Make › Tools › Check a barcode: type the number and the line under it says whether its check digit is right and where it was registered.",
+    "cs_help_q5": "Are Wi-Fi passwords synced?",
+    "cs_help_a5": "Only to your own paired phones, and to Plenty Connect only sealed with a password the server never sees. Without it they stay on this phone."
   }
 }

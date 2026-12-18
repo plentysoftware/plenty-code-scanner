@@ -33,7 +33,7 @@
 </p>
 
 
-Plenty Code Scanner (Codes on your home screen) reads barcodes, QR codes and NFC tags on the phone, says plainly what each one is, and makes and designs codes of your own. Links never open by themselves, and every online lookup is off until you turn it on. New in the family (0.1.0, beta, released 17 December 2026 and not yet checked on a real phone).
+Plenty Code Scanner (Codes on your home screen) reads barcodes, QR codes and NFC tags on the phone, says plainly what each one is, and makes and designs codes of your own. Links never open by themselves, and every online lookup is off until you turn it on. Version 0.22.0 (beta), on Plenty Core 0.33.0, as every Plenty app.
 
 > **Beta.** Plenty Code Scanner is in beta (versions 0.x; the badge above shows the newest). It works and people use it every day, but expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
 
@@ -45,10 +45,10 @@ Plenty Code Scanner (Codes on your home screen) reads barcodes, QR codes and NFC
 - **Lookups, only if you want them**: Open Food Facts, Open Beauty Facts, Open Pet Food Facts, Open Products Facts, Open Library and MusicBrainz, each its own switch, all off to start. Only the barcode number is sent.
 - **History**: Codes by day, with search, filter and sort, folders, favourites and a private folder.
 - **Make**: 21 kinds of code, from links and Wi-Fi to contacts, events and product barcodes, each checked as you type, with a live preview that's read back to be sure it scans.
-- **Design**: Colours, fades, dots and corners, a picture in the middle, a frame and a caption, with a contrast check. Share it as PNG, JPEG, SVG or PDF, or show it full screen.
+- **Design**: Colours, fades and corner colours, dots and corners, an icon in the middle, a frame, a see-through background, the space around it and a caption, with a contrast check. Share it as PNG, JPEG, SVG or PDF, or show it full screen.
 - **My card**: Your own contact as a QR code, ready to show.
-- **Batch make and label sheets**: Up to 5,000 codes from a list, a run of numbers or a CSV column, on label sheets of 21, 24, 65, 14, 8 or 1, or your own.
-- **Check a barcode**: Type a product number to check its digit and see where it was registered.
+- **Batch make and label sheets**: Up to 5,000 codes from a list, a run of numbers or a CSV file's column, on label sheets of 21, 24, 65, 14, 8 or 1, or your own.
+- **Check a barcode**: Type a product number to check its digit and see where it was registered, as you type.
 - **NFC**: Read and write NFC tags (links, text, contacts, Wi-Fi), format an empty tag, and lock one after a question.
 - **Quick to reach**: Favourite code and Scan widgets, a Scan a code tile, and shortcuts for Scan, Scan a picture, Make a QR code and My card.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link (Plenty Connect 0.34.0 or newer keeps Codes). Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.

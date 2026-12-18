@@ -172,8 +172,11 @@ pub fn row_tapped(win: &CodesWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
         show_history(win, st, phone);
         return;
     }
-    let made = st.k.code(id).is_some_and(|c| c.origin == "made");
-    let _ = made;
+    // beside the list on a tablet or sideways; its own page upright on a phone
+    if win.get_list_wide() && win.get_screen() == 0 {
+        st.pages.clear();
+        st.beside = true;
+    }
     crate::result::open(win, st, phone, crate::result::Pg::Code(id.into()));
 }
 

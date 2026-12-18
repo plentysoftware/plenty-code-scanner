@@ -1,6 +1,11 @@
 **Plenty Code Scanner 0.22.0 (beta): fixes from the first phone check, on the family's one Plenty Core.**
 
-Every Plenty app is 0.22.0 now, on the same Plenty Core (0.32.0), so they all look and work the same way. For Code Scanner that means:
+Every Plenty app is 0.22.0 now, on the same Plenty Core (0.33.0), so they all look and work the same way. For Code Scanner that means:
+
+- **Join Plenty Connect the easy way:** if the Plenty Connect app or another Plenty app on your phone is already joined, one tap joins Code Scanner too. Otherwise scan the QR code or paste a join link, on one page.
+- **Two columns on a tablet or sideways:** a code beside History's list.
+- **Help and Send feedback** are pages in the app.
+- **Privacy and security** has offline mode, a proxy or Tor, What this app sent, and Is this app genuine?.
 
 - **Check a barcode works:** as you type the number, a line under it says whether the check digit is right (or what it should be) and where the barcode was registered. Before, nothing showed.
 - **Batch make shows one source at a time** (a list, a run of numbers, or a column of a CSV file, which is new), so it's clear which one is used.
@@ -14,4 +19,4 @@ Every Plenty app is 0.22.0 now, on the same Plenty Core (0.32.0), so they all lo
 - **Sync with another device** opens its page again, so two phones can pair without a server.
 - **Your codes come back after a reinstall or on a new phone** once you join your household's server again, Wi-Fi passwords opened with your key as a sync does.
 
-App 0.22.0 · Plenty Core 0.32.0.
+App 0.22.0 · Plenty Core 0.33.0.
