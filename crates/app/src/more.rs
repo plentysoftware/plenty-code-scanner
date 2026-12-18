@@ -364,7 +364,7 @@ pub fn connect_page(phone: &dyn AppPhone) -> Page {
         Some(c) if c.is_encrypted() => Encrypted::Unchecked,
         _ => Encrypted::No,
     };
-    let mut p = plenty_ui::settings::connect(&Connect {
+    let p = plenty_ui::settings::connect(&Connect {
         description: None,
         note: Some(w("cs_connect_note")),
         joined,
