@@ -1,22 +1,22 @@
 # screens-rust-small-phone: cancelled
 
-- commit: b44099fcc3332ffa96b26a153c96f598689efe1f
+- commit: 993d25bafe12bfa382eb357a91299ac2c627eaa5
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50245183011
-- time: 2026-12-18T08:47:12Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50259922166
+- time: 2026-12-18T09:21:36Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+Note: /home/runner/work/plenty-code-scanner/plenty-code-scanner/plenty-core/crates/plenty-shell/android-camera/src/main/java/org/plentysoftware/shell/camera/PlentyCamera.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :shell-camera:bundleLibCompileToJarDebug
-> Task :shell-camera:mergeDebugAssets
+> Task :app:mergeDebugAssets
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
-> Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:compressDebugJavaRes NO-SOURCE
@@ -24,10 +24,10 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :shell-camera:compressDebugJavaRes NO-SOURCE
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell-camera:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugDuplicateClasses
 > Task :shell:writeDebugAarMetadata
+> Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell-camera:writeDebugAarMetadata
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
@@ -35,16 +35,14 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-code-scanner/plenty-code-scanner/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
 > Task :shell-camera:extractDeepLinksDebug
-> Task :shell:mapDebugSourceSetPaths
 > Task :shell-camera:processDebugManifest
-> Task :shell:compileDebugLibraryResources
+> Task :app:mergeDebugResources
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
@@ -64,8 +62,10 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :shell-camera:mapDebugSourceSetPaths
+> Task :shell:mapDebugSourceSetPaths
+> Task :shell:compileDebugLibraryResources
 > Task :app:processDebugManifestForPackage
+> Task :shell-camera:mapDebugSourceSetPaths
 > Task :shell-camera:compileDebugLibraryResources
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
@@ -80,8 +80,8 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 Unable to strip the following libraries, packaging them as they are: libimage_processing_util_jni.so, libplenty_code_scanner.so, libsurface_util_jni.so. Run with --info option to learn more.
 
 > Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
+> Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
 > Task :app:dexBuilderDebug
 > Task :app:writeDebugAppMetadata
@@ -97,7 +97,6 @@ Unable to strip the following libraries, packaging them as they are: libimage_pr
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
-> Task :shell-camera:checkDebugAarMetadata
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
@@ -109,6 +108,7 @@ Unable to strip the following libraries, packaging them as they are: libimage_pr
 > Task :shell-camera:prepareDebugArtProfile
 > Task :shell-camera:prepareLintJarForPublish
 > Task :shell-camera:copyDebugJniLibsProjectAndLocalJars
+> Task :shell-camera:checkDebugAarMetadata
 > Task :shell-camera:mergeDebugJavaResource
 > Task :shell-camera:syncDebugLibJars
 > Task :shell-camera:bundleDebugAar
@@ -116,7 +116,7 @@ Unable to strip the following libraries, packaging them as they are: libimage_pr
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797577691010.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797584722773.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-code-scanner/plenty-code-scanner/android/build/reports/problems/problems-report.html
 
