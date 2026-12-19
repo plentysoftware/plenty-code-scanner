@@ -1,9 +1,9 @@
 # screens-rust-small-phone: success
 
-- commit: 1af949c562c3ef4eb7643058984c2f6dc86e3749
+- commit: d44cf4896f8ca19538d76d7db7ac23cb4d191e0a
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50374317996
-- time: 2026-12-18T21:07:23Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50406785854
+- time: 2026-12-19T00:48:51Z
 
 ## Errors
 ```
@@ -99,7 +99,7 @@ walk: small-phone: Settings › Language and region › Format › Temperature, 
 walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
 walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Format
@@ -129,5 +129,5 @@ walk: small-phone: Settings › About › What's new
 walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: small-phone: Settings › About › Privacy
 walk: small-phone: Settings › Plenty Software
-149 screenshots, 0 problems: out/report.md
+148 screenshots, 0 problems: out/report.md
 ```
