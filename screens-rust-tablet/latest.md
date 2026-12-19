@@ -1,15 +1,25 @@
 # screens-rust-tablet: success
 
-- commit: 1af949c562c3ef4eb7643058984c2f6dc86e3749
+- commit: d44cf4896f8ca19538d76d7db7ac23cb4d191e0a
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50374317996
-- time: 2026-12-18T21:21:59Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50406785854
+- time: 2026-12-19T00:20:03Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: tablet: Settings › Scanning › Code 128
+walk: tablet: Settings › Scanning › Code 39
+walk: tablet: Settings › Scanning › Code 93
+walk: tablet: Settings › Scanning › Codabar
+walk: tablet: Settings › Scanning › ITF
+walk: tablet: Settings › Scanning › GS1 DataBar (read only)
+walk: tablet: Settings › Scanning › Light-on-dark codes
+walk: tablet: Settings › Scanning › Look harder
+walk: tablet: Settings › Scanning › Warn when scanned before
+walk: tablet: Settings › Results
 walk: tablet: Settings › Results › Take tracking off links
 walk: tablet: Settings › Results › Look-alike warnings, Always on
 walk: tablet: Settings › Results › Ask which browser each time
@@ -90,7 +100,7 @@ walk: tablet: Settings › Format › Temperature, Region default: Celsius (°C)
 walk: tablet: Settings › Format › Currency, Region default: AUD
 walk: tablet: Settings › Format › Thousands marks, $1,234.00
 walk: tablet: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: tablet: Settings › Format › Date format, Region default: 18/12/2026
+walk: tablet: Settings › Format › Date format, Region default: 19/12/2026
 walk: tablet: Settings › Format › Time format, Region default: 12-hour
 walk: tablet: Settings › Format › First day of the week, Region default: Monday
 walk: tablet: Settings › Privacy and security
@@ -111,16 +121,6 @@ walk: tablet: Settings › Privacy and security › What this app sent. Nothing 
 walk: tablet: Settings › Privacy and security › Share privately
 walk: tablet: Settings › Privacy and security › Plain file names
 walk: tablet: Settings › Help
-walk: tablet: Settings › Help › Why does a link not open by itself?
-walk: tablet: Settings › Help › Can I scan without the camera?
-walk: tablet: Settings › Help › Does Code Scanner look products up online?
-walk: tablet: Settings › Help › How do I check a barcode's number?
-walk: tablet: Settings › Help › Are Wi-Fi passwords synced?
-walk: tablet: Settings › Help › Is it really free? What's the catch?
-walk: tablet: Settings › Help › Do I need a server or an account?
-walk: tablet: Settings › Help › How do I keep my things safe?
-walk: tablet: Settings › Help › How do I get updates?
-walk: tablet: Settings › Help › More help on the web
 walk: tablet: Settings › About
 walk: tablet: Settings › About › App version, 0.22.0
 walk: tablet: Settings › About › Core version, 0.33.0

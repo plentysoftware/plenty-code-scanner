@@ -87,7 +87,7 @@ The app's language: en-AU.
 - `035.png` tablet: Settings › Scanning › MaxiCode (read only) (switched)
   - MaxiCode (read only): switched on, then back
 - `036.png` tablet: Settings › Scanning › EAN-13 (switched)
-  - EAN-13: switched on, then back
+  - EAN-13: switched (no change shown), then back
 - `037.png` tablet: Settings › Scanning › EAN-8 (switched)
   - EAN-8: switched on, then back
 - `038.png` tablet: Settings › Scanning › UPC-A (switched)
@@ -109,7 +109,7 @@ The app's language: en-AU.
 - `046.png` tablet: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `047.png` tablet: Settings › Scanning › Look harder (switched)
-  - Look harder: switched on, then back
+  - Look harder: switched (no change shown), then back
 - `048.png` tablet: Settings › Scanning › Warn when scanned before (switched)
   - Warn when scanned before: switched on, then back
 - `049.png` tablet: Settings › Results
@@ -268,8 +268,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `123.png` tablet: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `124.png` tablet: Settings › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `124.png` tablet: Settings › Format › Date format, Region default: 19/12/2026 (a list of 9)
+  - Date format, Region default: 19/12/2026: opened a list of 9 choices
 - `125.png` tablet: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `126.png` tablet: Settings › Format › First day of the week, Region default: Monday (over the page)
@@ -302,23 +302,13 @@ The app's language: en-AU.
   - Offline mode: switched on, then back
 - `140.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-  - What this app sent. Nothing this month: did nothing on screen
-- `141.png` tablet: Settings › Privacy and security › Share privately (switched)
+- `141.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `142.png` tablet: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `142.png` tablet: Settings › Privacy and security › Plain file names (switched)
+- `143.png` tablet: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `143.png` tablet: Settings › Help
-  - Help: opened Help
-  - Why does a link not open by itself?: did nothing on screen
-  - Can I scan without the camera?: did nothing on screen
-  - Does Code Scanner look products up online?: did nothing on screen
-  - How do I check a barcode's number?: did nothing on screen
-  - Are Wi-Fi passwords synced?: did nothing on screen
-  - Is it really free? What's the catch?: did nothing on screen
-  - Do I need a server or an account?: did nothing on screen
-  - How do I keep my things safe?: did nothing on screen
-  - How do I get updates?: did nothing on screen
-  - More help on the web: opened another app or Android's own screen
+  - Help: did nothing on screen
 - `144.png` tablet: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
