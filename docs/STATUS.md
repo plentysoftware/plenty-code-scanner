@@ -3,6 +3,7 @@
 _Branch `rust`. Version 0.22.0 (beta), VERSION_CODE 2, a new app in Rust on Plenty Core 0.32.0._
 
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
+- **On Plenty Core 0.33.0 (19 Dec):** submodule at v0.33.0 (b75dbcd). Join through Core's one flow (links opened from outside too); Help and Send feedback pages; the privacy round; Core's ChoiceDialog (menus one tap); a code beside History's list on wide screens. Household check added: **green at 1af949c (50374318112)**. One debug key. Runs: **all green at d44cf48** (Build 50406785807, Screens 50406785854, Household 50406785623). Ready to release; the push to `main` waits for Declan (the permission check refused it, 19 Dec).
 - **Paused (18 Dec, heat):** b44099f: Build 50245182988 green; Screens 50245183011 was running. Pushed with this pause: Design's icon in the middle drawn (Plenty Core's icons as `Art::Icon`; the app passed no art before), so new runs start on it. Next: watch the new runs to green.
 - **Version** 0.22.0, VERSION_CODE 2 (APKs 21, 22, 23). Submodule at Core `origin/main` 43bf3ad (0.32.0's content;
   from 0.31.1, so 0.31.2's screens fixes come too). Release note `.github/release-note.md` for Declan's users.
