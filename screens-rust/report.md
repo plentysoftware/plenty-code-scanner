@@ -90,7 +90,7 @@ The app's language: en-AU.
 - `037.png` normal: Settings › Scanning › EAN-13 (switched)
   - EAN-13: switched on, then back
 - `038.png` normal: Settings › Scanning › EAN-8 (switched)
-  - EAN-8: switched on, then back
+  - EAN-8: switched (no change shown), then back
 - `039.png` normal: Settings › Scanning › UPC-A (switched)
   - UPC-A: switched on, then back
 - `040.png` normal: Settings › Scanning › UPC-E (switched)
@@ -98,7 +98,7 @@ The app's language: en-AU.
 - `041.png` normal: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
 - `042.png` normal: Settings › Scanning › Code 39 (switched)
-  - Code 39: switched on, then back
+  - Code 39: switched (no change shown), then back
 - `043.png` normal: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
 - `044.png` normal: Settings › Scanning › Codabar (switched)
@@ -106,13 +106,13 @@ The app's language: en-AU.
 - `045.png` normal: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
 - `046.png` normal: Settings › Scanning › GS1 DataBar (read only) (switched)
-  - GS1 DataBar (read only): switched (no change shown), then back
+  - GS1 DataBar (read only): switched on, then back
 - `047.png` normal: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `048.png` normal: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
 - `049.png` normal: Settings › Scanning › Warn when scanned before (switched)
-  - Warn when scanned before: switched (no change shown), then back
+  - Warn when scanned before: switched on, then back
 - `050.png` normal: Settings › Results
   - Results: opened Results
 - `051.png` normal: Settings › Results › Take tracking off links (switched)
@@ -272,8 +272,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `125.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `126.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
+- `126.png` normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
 - `127.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `128.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
@@ -308,12 +308,13 @@ The app's language: en-AU.
   - Offline mode: switched on, then back
 - `143.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-  - What this app sent. Nothing this month: did nothing on screen
-- `144.png` normal: Settings › Privacy and security › Share privately (switched)
+- `144.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `145.png` normal: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `145.png` normal: Settings › Privacy and security › Plain file names (switched)
+- `146.png` normal: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `146.png` normal: Settings › Help
+- `147.png` normal: Settings › Help
   - Help: opened Help
   - Why does a link not open by itself?: did nothing on screen
   - Can I scan without the camera?: did nothing on screen
@@ -325,7 +326,7 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `147.png` normal: Settings › About
+- `148.png` normal: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen
