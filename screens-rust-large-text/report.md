@@ -82,7 +82,7 @@ The app's language: en-AU.
 - `033.png` large-text: Settings › Scanning › Data Matrix (switched)
   - Data Matrix: switched on, then back
 - `034.png` large-text: Settings › Scanning › PDF 417 (switched)
-  - PDF 417: switched (no change shown), then back
+  - PDF 417: switched on, then back
 - `035.png` large-text: Settings › Scanning › Aztec (switched)
   - Aztec: switched on, then back
 - `036.png` large-text: Settings › Scanning › MaxiCode (read only) (switched)
@@ -96,7 +96,7 @@ The app's language: en-AU.
 - `040.png` large-text: Settings › Scanning › UPC-E (switched)
   - UPC-E: switched on, then back
 - `041.png` large-text: Settings › Scanning › Code 128 (switched)
-  - Code 128: switched (no change shown), then back
+  - Code 128: switched on, then back
 - `042.png` large-text: Settings › Scanning › Code 39 (switched)
   - Code 39: switched on, then back
 - `043.png` large-text: Settings › Scanning › Code 93 (switched)
@@ -110,7 +110,7 @@ The app's language: en-AU.
 - `047.png` large-text: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `048.png` large-text: Settings › Scanning › Look harder (switched)
-  - Look harder: switched on, then back
+  - Look harder: switched (no change shown), then back
 - `049.png` large-text: Settings › Scanning › Warn when scanned before (switched)
   - Warn when scanned before: switched on, then back
 - `050.png` large-text: Settings › Results
@@ -153,155 +153,154 @@ The app's language: en-AU.
   - Discogs (music): opened Discogs (music)
 - `069.png` large-text: Settings › Results › Search sites › Add a site
   - Add a site: opened Add a site
-- `070.png` large-text: Settings › Results › Search sites › Go back to the starting sites (over the page)
-  - Go back to the starting sites: changed the page
-- `071.png` large-text: Settings › Results › Home Assistant tags, Ask first (over the page)
+  - Go back to the starting sites: did nothing on screen
+- `070.png` large-text: Settings › Results › Home Assistant tags, Ask first (over the page)
   - Home Assistant tags, Ask first: opened a dialog
-- `072.png` large-text: Settings › Making codes
+- `071.png` large-text: Settings › Making codes
   - Making codes: opened Making codes
-- `073.png` large-text: Settings › Making codes › Code colour, #000000 (over the page)
+- `072.png` large-text: Settings › Making codes › Code colour, #000000 (over the page)
   - Code colour, #000000: opened a dialog
-- `074.png` large-text: Settings › Making codes › Background, #FFFFFF (over the page)
+- `073.png` large-text: Settings › Making codes › Background, #FFFFFF (over the page)
   - Background, #FFFFFF: opened a dialog
-- `075.png` large-text: Settings › Making codes › Dots, Square (over the page)
+- `074.png` large-text: Settings › Making codes › Dots, Square (over the page)
   - Dots, Square: opened a dialog
-- `076.png` large-text: Settings › Making codes › Corners, Square (over the page)
+- `075.png` large-text: Settings › Making codes › Corners, Square (over the page)
   - Corners, Square: opened a dialog
-- `077.png` large-text: Settings › Making codes › Error correction, Medium (over the page)
+- `076.png` large-text: Settings › Making codes › Error correction, Medium (over the page)
   - Error correction, Medium: opened a dialog
-- `078.png` large-text: Settings › Making codes › Margin, 4 (over the page)
+- `077.png` large-text: Settings › Making codes › Margin, 4 (over the page)
   - Margin, 4: opened a dialog
-- `079.png` large-text: Settings › Making codes › Kind of file, PNG (over the page)
-  - Kind of file, PNG: opened a dialog
-- `080.png` large-text: Settings › Making codes › Size, 1024 px (over the page)
+  - Kind of file, PNG: did nothing on screen
+- `078.png` large-text: Settings › Making codes › Size, 1024 px (over the page)
   - Size, 1024 px: opened a dialog
-- `081.png` large-text: Settings › Making codes › Saved styles
+- `079.png` large-text: Settings › Making codes › Saved styles
   - Saved styles: opened Saved styles
   - My card: did nothing on screen
-- `082.png` large-text: Settings › Making codes › Paper, A4 (over the page)
+- `080.png` large-text: Settings › Making codes › Paper, A4 (over the page)
   - Paper, A4: opened a dialog
-- `083.png` large-text: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+- `081.png` large-text: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
   - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
-- `084.png` large-text: Settings › NFC
+- `082.png` large-text: Settings › NFC
   - NFC: opened NFC
-- `085.png` large-text: Settings › Permissions
+- `083.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `086.png` large-text: Settings › Make it yours
+- `084.png` large-text: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Favourite code widget: opened another app or Android's own screen
   - Add the Scan widget: opened another app or Android's own screen
-- `087.png` large-text: Settings › Make it yours › Add the Quick Settings tile (over the page)
+- `085.png` large-text: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
-- `088.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+- `086.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `089.png` large-text: Settings › Make it yours › Theme, True black (over the page)
+- `087.png` large-text: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-  - App colour: did nothing on screen
-- `090.png` large-text: Settings › Make it yours › Accent (a list of 10)
+- `088.png` large-text: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `089.png` large-text: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `091.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `090.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `092.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+- `091.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `093.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `092.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `094.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+- `093.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
   - Names under the tabs, Always: did nothing on screen
-- `095.png` large-text: Settings › Accessibility
+- `094.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `096.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `095.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `097.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `096.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `098.png` large-text: Settings › Accessibility › Bold text (switched)
+- `097.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `099.png` large-text: Settings › Accessibility › High contrast (switched)
+- `098.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `100.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `099.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `101.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `100.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `102.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `101.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `103.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `102.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `104.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `103.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `105.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `104.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `106.png` large-text: Settings › Accessibility › No swiping (switched)
+- `105.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `107.png` large-text: Settings › Accessibility › Less motion (switched)
+- `106.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `108.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `107.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `109.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `108.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `110.png` large-text: Settings › Language and region
+- `109.png` large-text: Settings › Language and region
   - Language and region: opened Language and region
-- `111.png` large-text: Settings › Language and region › Language, English (over the page)
+- `110.png` large-text: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `112.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `111.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `113.png` large-text: Settings › Language and region › Format
+- `112.png` large-text: Settings › Language and region › Format
   - Format: opened Format
-- `114.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `113.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `115.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `114.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `116.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `115.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `117.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `116.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `118.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `117.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `119.png` large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
-- `120.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `118.png` large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `119.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `121.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `120.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `122.png` large-text: Settings › Format
+- `121.png` large-text: Settings › Format
   - Format: opened Format
-- `123.png` large-text: Settings › Privacy and security
+- `122.png` large-text: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `124.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+- `123.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `125.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+- `124.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `126.png` large-text: Settings › Privacy and security › Private folder, Needs App lock (over the page)
+- `125.png` large-text: Settings › Privacy and security › Private folder, Needs App lock (over the page)
   - Private folder, Needs App lock: changed the page
-- `127.png` large-text: Settings › Privacy and security › Open Food Facts (switched)
+- `126.png` large-text: Settings › Privacy and security › Open Food Facts (switched)
   - Open Food Facts: switched on, then back
-- `128.png` large-text: Settings › Privacy and security › Open Beauty Facts (switched)
+- `127.png` large-text: Settings › Privacy and security › Open Beauty Facts (switched)
   - Open Beauty Facts: switched on, then back
-- `129.png` large-text: Settings › Privacy and security › Open Pet Food Facts (switched)
+- `128.png` large-text: Settings › Privacy and security › Open Pet Food Facts (switched)
   - Open Pet Food Facts: switched on, then back
-- `130.png` large-text: Settings › Privacy and security › Open Products Facts (switched)
-  - Open Products Facts: switched (no change shown), then back
-- `131.png` large-text: Settings › Privacy and security › Open Library (switched)
+- `129.png` large-text: Settings › Privacy and security › Open Products Facts (switched)
+  - Open Products Facts: switched on, then back
+- `130.png` large-text: Settings › Privacy and security › Open Library (switched)
   - Open Library: switched on, then back
-- `132.png` large-text: Settings › Privacy and security › MusicBrainz (switched)
+- `131.png` large-text: Settings › Privacy and security › MusicBrainz (switched)
   - MusicBrainz: switched on, then back
-- `133.png` large-text: Settings › Privacy and security › Find out where short links go (switched)
-  - Find out where short links go: switched on, then back
-- `134.png` large-text: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
+- `132.png` large-text: Settings › Privacy and security › Find out where short links go (switched)
+  - Find out where short links go: switched (no change shown), then back
+- `133.png` large-text: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
   - Wi-Fi passwords on Plenty Connect: changed the page
-- `135.png` large-text: Settings › Privacy and security › Offline mode (switched)
+- `134.png` large-text: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `136.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `135.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `137.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
+- `136.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `138.png` large-text: Settings › Privacy and security › Share privately (switched)
+- `137.png` large-text: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `139.png` large-text: Settings › Privacy and security › Plain file names (switched)
-  - Plain file names: switched (no change shown), then back
-- `140.png` large-text: Settings › Help
+- `138.png` large-text: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `139.png` large-text: Settings › Help
   - Help: opened Help
   - Why does a link not open by itself?: did nothing on screen
   - Can I scan without the camera?: did nothing on screen
@@ -313,7 +312,7 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `141.png` large-text: Settings › About
+- `140.png` large-text: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen
