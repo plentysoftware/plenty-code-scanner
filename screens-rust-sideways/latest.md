@@ -1,133 +1,133 @@
-# screens-rust-sideways: cancelled
+# screens-rust-sideways: success
 
-- commit: 993d25bafe12bfa382eb357a91299ac2c627eaa5
+- commit: d44cf4896f8ca19538d76d7db7ac23cb4d191e0a
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50259922166
-- time: 2026-12-18T09:21:31Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/50406785854
+- time: 2026-12-19T00:44:04Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-Note: /home/runner/work/plenty-code-scanner/plenty-code-scanner/plenty-core/crates/plenty-shell/android-camera/src/main/java/org/plentysoftware/shell/camera/PlentyCamera.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell-camera:bundleLibCompileToJarDebug
-> Task :app:mergeDebugAssets
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugAssets
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :shell-camera:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :shell-camera:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :shell-camera:writeDebugAarMetadata
-> Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-code-scanner/plenty-code-scanner/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :shell-camera:extractDeepLinksDebug
-> Task :shell-camera:processDebugManifest
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.POST_NOTIFICATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.RECORD_AUDIO was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.ACCESS_FINE_LOCATION was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.ACCESS_COARSE_LOCATION was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.READ_CONTACTS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-code-scanner/plenty-code-scanner/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-> Task :app:processDebugManifestForPackage
-> Task :shell-camera:mapDebugSourceSetPaths
-> Task :shell-camera:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :shell-camera:mergeDebugJniLibFolders
-> Task :shell-camera:mergeDebugNativeLibs NO-SOURCE
-> Task :shell-camera:copyDebugJniLibsProjectOnly
-> Task :app:mergeDebugNativeLibs
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libimage_processing_util_jni.so, libplenty_code_scanner.so, libsurface_util_jni.so. Run with --info option to learn more.
-
-> Task :app:processDebugResources
-> Task :app:validateSigningDebug
-> Task :app:mergeExtDexDebug
-> Task :app:mergeLibDexDebug
-> Task :app:dexBuilderDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :app:mergeProjectDexDebug
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-> Task :shell-camera:stripDebugDebugSymbols NO-SOURCE
-> Task :shell-camera:extractDebugAnnotations
-> Task :shell-camera:extractDeepLinksForAarDebug
-> Task :shell-camera:mergeDebugGeneratedProguardFiles
-> Task :shell-camera:mergeDebugConsumerProguardFiles
-> Task :shell-camera:prepareDebugArtProfile
-> Task :shell-camera:prepareLintJarForPublish
-> Task :shell-camera:copyDebugJniLibsProjectAndLocalJars
-> Task :shell-camera:checkDebugAarMetadata
-> Task :shell-camera:mergeDebugJavaResource
-> Task :shell-camera:syncDebugLibJars
-> Task :shell-camera:bundleDebugAar
-> Task :shell-camera:assembleDebug
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797584722773.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-code-scanner/plenty-code-scanner/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 22s
-91 actionable tasks: 91 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-made-up person seeded and screenshots allowed (files/rust: 2 files)
+walk: sideways: Settings › Your data › Export as JSON
+walk: sideways: Settings › Your data › What's stored
+walk: sideways: Settings › Backups
+walk: sideways: Settings › Backups › Backup folder, Not chosen
+walk: sideways: Settings › Backups › Back up now, Never
+walk: sideways: Settings › Recycle bin
+walk: sideways: Settings › Recycle bin › Use the recycle bin
+walk: sideways: Settings › Scanning
+walk: sideways: Settings › Results
+walk: sideways: Settings › Results › Take tracking off links
+walk: sideways: Settings › Results › Look-alike warnings, Always on
+walk: sideways: Settings › Results › Ask which browser each time
+walk: sideways: Settings › Results › Product lookups, 0 of 6 on
+walk: sideways: Settings › Results › Show product pictures
+walk: sideways: Settings › Results › Search sites
+walk: sideways: Settings › Results › Search sites › DuckDuckGo
+walk: sideways: Settings › Results › Search sites › Google
+walk: sideways: Settings › Results › Search sites › eBay
+walk: sideways: Settings › Results › Search sites › Bunnings
+walk: sideways: Settings › Results › Search sites › Booktopia (books)
+walk: sideways: Settings › Results › Search sites › Discogs (music)
+walk: sideways: Settings › Results › Search sites › Add a site
+walk: sideways: Settings › Results › Search sites › Go back to the starting sites
+walk: sideways: Settings › Results › Home Assistant tags, Ask first
+walk: sideways: Settings › Making codes
+walk: sideways: Settings › Making codes › Code colour, #000000
+walk: sideways: Settings › Making codes › Background, #FFFFFF
+walk: sideways: Settings › Making codes › Dots, Square
+walk: sideways: Settings › Making codes › Corners, Square
+walk: sideways: Settings › Making codes › Error correction, Medium
+walk: sideways: Settings › Making codes › Margin, 4
+walk: sideways: Settings › Making codes › Kind of file, PNG
+walk: sideways: Settings › Making codes › Size, 1024 px
+walk: sideways: Settings › Making codes › Saved styles
+walk: sideways: Settings › Making codes › My card
+walk: sideways: Settings › Making codes › My card › Save
+walk: sideways: Settings › Making codes › My card › Mobile in the code
+walk: sideways: Settings › Making codes › My card › Email in the code
+walk: sideways: Settings › Making codes › My card › Work in the code
+walk: sideways: Settings › Making codes › My card › Address in the code
+walk: sideways: Settings › Making codes › My card › Show full screen
+walk: sideways: Settings › Making codes › Paper, A4
+walk: sideways: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm
+walk: sideways: Settings › NFC
+walk: sideways: Settings › Permissions
+walk: sideways: Settings › Permissions › Camera, Not allowed
+walk: sideways: Settings › Permissions › App permissions
+walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Make it yours › Add the Favourite code widget
+walk: sideways: Settings › Make it yours › Add the Scan widget
+walk: sideways: Settings › Make it yours › Add the Quick Settings tile
+walk: sideways: Settings › Make it yours › Widget style, Match the app
+walk: sideways: Settings › Make it yours › Theme, True black
+walk: sideways: Settings › Make it yours › App colour
+walk: sideways: Settings › Make it yours › Accent
+walk: sideways: Settings › Make it yours › Same colours in every Plenty app
+walk: sideways: Settings › Make it yours › Style, Plenty
+walk: sideways: Settings › Make it yours › Corners, Round
+walk: sideways: Settings › Make it yours › Spacing, Normal
+walk: sideways: Settings › Make it yours › Names under the tabs, Always
+walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
+walk: sideways: Settings › Language and region
+walk: sideways: Settings › Language and region › Language, English
+walk: sideways: Settings › Language and region › Region, As the phone: Australia
+walk: sideways: Settings › Language and region › Format
+walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
+walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
+walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: sideways: Settings › Format
+walk: sideways: Settings › Privacy and security
+walk: sideways: Settings › Privacy and security › App lock, Off
+walk: sideways: Settings › Privacy and security › Hide from screenshots
+walk: sideways: Settings › Privacy and security › Private folder, Needs App lock
+walk: sideways: Settings › Privacy and security › Open Food Facts
+walk: sideways: Settings › Privacy and security › Open Beauty Facts
+walk: sideways: Settings › Privacy and security › Open Pet Food Facts
+walk: sideways: Settings › Privacy and security › Open Products Facts
+walk: sideways: Settings › Privacy and security › Open Library
+walk: sideways: Settings › Privacy and security › MusicBrainz
+walk: sideways: Settings › Privacy and security › Find out where short links go
+walk: sideways: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect
+walk: sideways: Settings › Privacy and security › Offline mode
+walk: sideways: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: sideways: Settings › Privacy and security › What this app sent. Nothing this month
+walk: sideways: Settings › Privacy and security › Share privately
+walk: sideways: Settings › Privacy and security › Plain file names
+walk: sideways: Settings › Help
+walk: sideways: Settings › Help › Why does a link not open by itself?
+walk: sideways: Settings › Help › Can I scan without the camera?
+walk: sideways: Settings › Help › Does Code Scanner look products up online?
+walk: sideways: Settings › Help › How do I check a barcode's number?
+walk: sideways: Settings › Help › Are Wi-Fi passwords synced?
+walk: sideways: Settings › Help › Is it really free? What's the catch?
+walk: sideways: Settings › Help › Do I need a server or an account?
+walk: sideways: Settings › Help › How do I keep my things safe?
+walk: sideways: Settings › Help › How do I get updates?
+walk: sideways: Settings › Help › More help on the web
+walk: sideways: Settings › About
+walk: sideways: Settings › Plenty Software
+102 screenshots, 0 problems: out/report.md
 ```
