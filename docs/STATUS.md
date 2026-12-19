@@ -1,5 +1,13 @@
 # Plenty Code Scanner: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-code-scanner/releases/tag/v0.22.0 (pre-release, beta), from `main` 290010b, Release run 50434528898.
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50436263675 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50438771366 green; plentysoftware.org/apps/code-scanner/ shows 0.22.0.
+- **Old releases:** none deleted: 0.1.0 kept as the one fallback. Tags kept.
+
 _Branch `rust`. Version 0.22.0 (beta), VERSION_CODE 2, a new app in Rust on Plenty Core 0.32.0._
 
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
