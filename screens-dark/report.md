@@ -82,7 +82,7 @@ The app's language: en-AU.
 - `033.png` dark: Settings › Scanning › Data Matrix (switched)
   - Data Matrix: switched on, then back
 - `034.png` dark: Settings › Scanning › PDF 417 (switched)
-  - PDF 417: switched on, then back
+  - PDF 417: switched (no change shown), then back
 - `035.png` dark: Settings › Scanning › Aztec (switched)
   - Aztec: switched on, then back
 - `036.png` dark: Settings › Scanning › MaxiCode (read only) (switched)
@@ -90,7 +90,7 @@ The app's language: en-AU.
 - `037.png` dark: Settings › Scanning › EAN-13 (switched)
   - EAN-13: switched on, then back
 - `038.png` dark: Settings › Scanning › EAN-8 (switched)
-  - EAN-8: switched on, then back
+  - EAN-8: switched (no change shown), then back
 - `039.png` dark: Settings › Scanning › UPC-A (switched)
   - UPC-A: switched on, then back
 - `040.png` dark: Settings › Scanning › UPC-E (switched)
@@ -98,7 +98,7 @@ The app's language: en-AU.
 - `041.png` dark: Settings › Scanning › Code 128 (switched)
   - Code 128: switched on, then back
 - `042.png` dark: Settings › Scanning › Code 39 (switched)
-  - Code 39: switched (no change shown), then back
+  - Code 39: switched on, then back
 - `043.png` dark: Settings › Scanning › Code 93 (switched)
   - Code 93: switched on, then back
 - `044.png` dark: Settings › Scanning › Codabar (switched)
@@ -106,13 +106,13 @@ The app's language: en-AU.
 - `045.png` dark: Settings › Scanning › ITF (switched)
   - ITF: switched on, then back
 - `046.png` dark: Settings › Scanning › GS1 DataBar (read only) (switched)
-  - GS1 DataBar (read only): switched (no change shown), then back
+  - GS1 DataBar (read only): switched on, then back
 - `047.png` dark: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `048.png` dark: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
 - `049.png` dark: Settings › Scanning › Warn when scanned before (switched)
-  - Warn when scanned before: switched (no change shown), then back
+  - Warn when scanned before: switched on, then back
 - `050.png` dark: Settings › Results
   - Results: opened Results
 - `051.png` dark: Settings › Results › Take tracking off links (switched)
@@ -308,12 +308,13 @@ The app's language: en-AU.
   - Offline mode: switched on, then back
 - `143.png` dark: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-  - What this app sent. Nothing this month: did nothing on screen
-- `144.png` dark: Settings › Privacy and security › Share privately (switched)
+- `144.png` dark: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `145.png` dark: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `145.png` dark: Settings › Privacy and security › Plain file names (switched)
+- `146.png` dark: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `146.png` dark: Settings › Help
+- `147.png` dark: Settings › Help
   - Help: opened Help
   - Why does a link not open by itself?: did nothing on screen
   - Can I scan without the camera?: did nothing on screen
@@ -325,7 +326,7 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `147.png` dark: Settings › About
+- `148.png` dark: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen
