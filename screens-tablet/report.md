@@ -87,7 +87,7 @@ The app's language: en-AU.
 - `035.png` tablet: Settings › Scanning › MaxiCode (read only) (switched)
   - MaxiCode (read only): switched on, then back
 - `036.png` tablet: Settings › Scanning › EAN-13 (switched)
-  - EAN-13: switched on, then back
+  - EAN-13: switched (no change shown), then back
 - `037.png` tablet: Settings › Scanning › EAN-8 (switched)
   - EAN-8: switched on, then back
 - `038.png` tablet: Settings › Scanning › UPC-A (switched)
@@ -109,7 +109,7 @@ The app's language: en-AU.
 - `046.png` tablet: Settings › Scanning › Light-on-dark codes (switched)
   - Light-on-dark codes: switched on, then back
 - `047.png` tablet: Settings › Scanning › Look harder (switched)
-  - Look harder: switched on, then back
+  - Look harder: switched (no change shown), then back
 - `048.png` tablet: Settings › Scanning › Warn when scanned before (switched)
   - Warn when scanned before: switched on, then back
 - `049.png` tablet: Settings › Results
@@ -220,95 +220,93 @@ The app's language: en-AU.
   - Style, Plenty: opened a dialog
 - `100.png` tablet: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `101.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
-- `102.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Spacing, Normal: did nothing on screen
+- `101.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `103.png` tablet: Settings › Accessibility
+- `102.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `104.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `103.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `105.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `104.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `106.png` tablet: Settings › Accessibility › Bold text (switched)
+- `105.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `107.png` tablet: Settings › Accessibility › High contrast (switched)
+- `106.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `108.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `107.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `109.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `108.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `110.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `109.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `111.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `110.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `112.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `111.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `113.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `112.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `114.png` tablet: Settings › Accessibility › No swiping (switched)
+- `113.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `115.png` tablet: Settings › Accessibility › Less motion (switched)
+- `114.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `116.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `115.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `117.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `116.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
   - Language and region: did nothing on screen
-- `118.png` tablet: Settings › Format
+- `117.png` tablet: Settings › Format
   - Format: opened Format
-- `119.png` tablet: Settings › Format › Units, Region default: Metric (over the page)
+- `118.png` tablet: Settings › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `120.png` tablet: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `119.png` tablet: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `121.png` tablet: Settings › Format › Currency, Region default: AUD (a list of 13)
+- `120.png` tablet: Settings › Format › Currency, Region default: AUD (a list of 13)
   - Currency, Region default: AUD: opened a list of 13 choices
-- `122.png` tablet: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `121.png` tablet: Settings › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `123.png` tablet: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `122.png` tablet: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `124.png` tablet: Settings › Format › Date format, Region default: 29/12/2026 (a list of 9)
+- `123.png` tablet: Settings › Format › Date format, Region default: 29/12/2026 (a list of 9)
   - Date format, Region default: 29/12/2026: opened a list of 9 choices
-- `125.png` tablet: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `124.png` tablet: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `126.png` tablet: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `125.png` tablet: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `127.png` tablet: Settings › Privacy and security
+- `126.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `128.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `127.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `129.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `128.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `130.png` tablet: Settings › Privacy and security › Private folder, Needs App lock (over the page)
+- `129.png` tablet: Settings › Privacy and security › Private folder, Needs App lock (over the page)
   - Private folder, Needs App lock: changed the page
-- `131.png` tablet: Settings › Privacy and security › Open Food Facts (switched)
+- `130.png` tablet: Settings › Privacy and security › Open Food Facts (switched)
   - Open Food Facts: switched on, then back
-- `132.png` tablet: Settings › Privacy and security › Open Beauty Facts (switched)
+- `131.png` tablet: Settings › Privacy and security › Open Beauty Facts (switched)
   - Open Beauty Facts: switched on, then back
-- `133.png` tablet: Settings › Privacy and security › Open Pet Food Facts (switched)
+- `132.png` tablet: Settings › Privacy and security › Open Pet Food Facts (switched)
   - Open Pet Food Facts: switched on, then back
-- `134.png` tablet: Settings › Privacy and security › Open Products Facts (switched)
+- `133.png` tablet: Settings › Privacy and security › Open Products Facts (switched)
   - Open Products Facts: switched on, then back
-- `135.png` tablet: Settings › Privacy and security › Open Library (switched)
+- `134.png` tablet: Settings › Privacy and security › Open Library (switched)
   - Open Library: switched on, then back
-- `136.png` tablet: Settings › Privacy and security › MusicBrainz (switched)
+- `135.png` tablet: Settings › Privacy and security › MusicBrainz (switched)
   - MusicBrainz: switched on, then back
-- `137.png` tablet: Settings › Privacy and security › Find out where short links go (switched)
+- `136.png` tablet: Settings › Privacy and security › Find out where short links go (switched)
   - Find out where short links go: switched on, then back
-- `138.png` tablet: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
+- `137.png` tablet: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
   - Wi-Fi passwords on Plenty Connect: changed the page
-- `139.png` tablet: Settings › Privacy and security › Offline mode (switched)
+- `138.png` tablet: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `140.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `139.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `141.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
-  - What this app sent. Nothing this month: opened What this app sent
-- `142.png` tablet: Settings › Privacy and security › Share privately (switched)
+  - What this app sent. Nothing this month: did nothing on screen
+- `140.png` tablet: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `143.png` tablet: Settings › Privacy and security › Plain file names (switched)
+- `141.png` tablet: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `144.png` tablet: Settings › Help
+- `142.png` tablet: Settings › Help
   - Help: opened Help
   - Why does a link not open by itself?: did nothing on screen
   - Can I scan without the camera?: did nothing on screen
@@ -320,7 +318,7 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `145.png` tablet: Settings › About
+- `143.png` tablet: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen

@@ -2,8 +2,8 @@
 
 - commit: 6d87a710fd51c00854c036b43ecccf7dc7ce57eb
 - ref: main
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52546542100
-- time: 2026-12-29T16:02:51Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52614090065
+- time: 2026-12-29T22:07:38Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: tablet: Settings › About › What's new
 walk: tablet: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: tablet: Settings › About › Privacy
 walk: tablet: Settings › Plenty Software
-145 screenshots, 0 problems: out/report.md
+143 screenshots, 0 problems: out/report.md
 ```
