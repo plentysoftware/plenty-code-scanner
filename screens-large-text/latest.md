@@ -2,20 +2,14 @@
 
 - commit: 6d87a710fd51c00854c036b43ecccf7dc7ce57eb
 - ref: main
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52546542100
-- time: 2026-12-29T16:21:51Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52614090065
+- time: 2026-12-29T22:24:27Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Scanning › Look harder
-walk: large-text: Settings › Scanning › Warn when scanned before
-walk: large-text: Settings › Results
-walk: large-text: Settings › Results › Take tracking off links
-walk: large-text: Settings › Results › Look-alike warnings, Always on
-walk: large-text: Settings › Results › Ask which browser each time
 walk: large-text: Settings › Results › Product lookups, 0 of 6 on
 walk: large-text: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts
 walk: large-text: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts
@@ -45,6 +39,12 @@ walk: large-text: Settings › Making codes › Kind of file, PNG
 walk: large-text: Settings › Making codes › Size, 1024 px
 walk: large-text: Settings › Making codes › Saved styles
 walk: large-text: Settings › Making codes › My card
+walk: large-text: Settings › Making codes › My card › Mobile in the code
+walk: large-text: Settings › Making codes › My card › Email in the code
+walk: large-text: Settings › Making codes › My card › Save
+walk: large-text: Settings › Making codes › My card › Work in the code
+walk: large-text: Settings › Making codes › My card › Address in the code
+walk: large-text: Settings › Making codes › My card › Show full screen
 walk: large-text: Settings › Making codes › Paper, A4
 walk: large-text: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm
 walk: large-text: Settings › NFC
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-142 screenshots, 0 problems: out/report.md
+148 screenshots, 0 problems: out/report.md
 ```
