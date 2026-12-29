@@ -1,88 +1,15 @@
-# household: cancelled
+# household: success
 
 - commit: 6d87a710fd51c00854c036b43ecccf7dc7ce57eb
 - ref: main
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52546542165
-- time: 2026-12-29T16:46:50Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52614097765
+- time: 2026-12-29T23:15:26Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › Plenty Software
-145 screenshots, 0 problems: out/report.md
-made-up person seeded and screenshots allowed (files/rust: 2 files)
-walk: normal: Settings › Plenty Connect
-walk: normal: Settings › Plenty Connect › Sync now
-walk: normal: Settings › Plenty Connect › Sync in the background, Every 15 minutes
-walk: normal: Settings › Plenty Connect › Encrypted link, On
-walk: normal: Settings › Other ways to sync
-walk: normal: Settings › Other ways to sync › Sync with another device, Off
-walk: normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: normal: Settings › Your data
-walk: normal: Settings › Your data › Choose what to export
-walk: normal: Settings › Your data › Choose what to import
-walk: normal: Settings › Your data › Transfer between devices
-walk: normal: Settings › Your data › Transfer between devices › Save to a folder
-walk: normal: Settings › Your data › Transfer between devices › Share
-walk: normal: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: normal: Settings › Your data › Transfer between devices › From a file
-walk: normal: Settings › Your data › Bring in a CSV
-walk: normal: Settings › Your data › Bring in a JSON export or a backup
-walk: normal: Settings › Your data › Export History as CSV
-walk: normal: Settings › Your data › Export count lists as CSV
-walk: normal: Settings › Your data › Export as JSON
-walk: normal: Settings › Your data › What's stored
-walk: normal: Settings › Backups
-walk: normal: Settings › Backups › Backup folder, Not chosen
-walk: normal: Settings › Backups › Back up now, 9 minutes ago
-walk: normal: Settings › Recycle bin
-walk: normal: Settings › Recycle bin › Use the recycle bin
-walk: normal: Settings › Recycle bin › eBay
-walk: normal: Settings › Recycle bin › Bring it back: eBay
-walk: normal: Settings › Recycle bin › Bunnings
-walk: normal: Settings › Recycle bin › Bring it back: Bunnings
-walk: normal: Settings › Recycle bin › Booktopia (books)
-walk: normal: Settings › Recycle bin › Bring it back: Booktopia (books)
-walk: normal: Settings › Recycle bin › Discogs (music)
-walk: normal: Settings › Recycle bin › Bring it back: Discogs (music)
-walk: normal: Settings › Recycle bin › DuckDuckGo
-walk: normal: Settings › Recycle bin › Bring it back: DuckDuckGo
-walk: normal: Settings › Recycle bin › Google
-walk: normal: Settings › Recycle bin › Bring it back: Google
-walk: normal: Settings › Scanning
-walk: normal: Settings › Scanning › Beep when a code is read
-walk: normal: Settings › Scanning › Buzz
-walk: normal: Settings › Scanning › Save to History
-walk: normal: Settings › Scanning › Copy it by itself
-walk: normal: Settings › Scanning › Keep scanning: wait between codes, 1 second
-walk: normal: Settings › Scanning › Codes opens on, Scan
-walk: normal: Settings › Scanning › Camera, Back
-walk: normal: Settings › Scanning › Keep the screen on while scanning
-walk: normal: Settings › Scanning › Torch starts on
-walk: normal: Settings › Scanning › QR code
-walk: normal: Settings › Scanning › Data Matrix
-walk: normal: Settings › Scanning › PDF 417
-walk: normal: Settings › Scanning › Aztec
-walk: normal: Settings › Scanning › MaxiCode (read only)
-walk: normal: Settings › Scanning › EAN-13
-walk: normal: Settings › Scanning › EAN-8
-walk: normal: Settings › Scanning › UPC-A
-walk: normal: Settings › Scanning › UPC-E
-walk: normal: Settings › Scanning › Code 128
-walk: normal: Settings › Scanning › Code 39
-walk: normal: Settings › Scanning › Code 93
-walk: normal: Settings › Scanning › Codabar
-walk: normal: Settings › Scanning › ITF
-walk: normal: Settings › Scanning › GS1 DataBar (read only)
-walk: normal: Settings › Scanning › Light-on-dark codes
-walk: normal: Settings › Scanning › Look harder
-walk: normal: Settings › Scanning › Warn when scanned before
-walk: normal: Settings › Results
-walk: normal: Settings › Results › Take tracking off links
-walk: normal: Settings › Results › Look-alike warnings, Always on
-walk: normal: Settings › Results › Ask which browser each time
 walk: normal: Settings › Results › Product lookups, 0 of 6 on
 walk: normal: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts
 walk: normal: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts
@@ -130,4 +57,77 @@ walk: normal: Settings › Make it yours › Add the Scan widget
 walk: normal: Settings › Make it yours › Add the Quick Settings tile
 walk: normal: Settings › Make it yours › Widget style, Match the app
 walk: normal: Settings › Make it yours › Theme, True black
+walk: normal: Settings › Make it yours › App colour
+walk: normal: Settings › Make it yours › Accent
+walk: normal: Settings › Make it yours › Same colours in every Plenty app
+walk: normal: Settings › Make it yours › Style, Plenty
+walk: normal: Settings › Make it yours › Corners, Round
+walk: normal: Settings › Make it yours › Spacing, Normal
+walk: normal: Settings › Make it yours › Names under the tabs, Always
+walk: normal: Settings › Accessibility
+walk: normal: Settings › Accessibility › Text size, Normal
+walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: normal: Settings › Accessibility › Bold text
+walk: normal: Settings › Accessibility › High contrast
+walk: normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: normal: Settings › Accessibility › Easier reading spacing
+walk: normal: Settings › Accessibility › Show ticks on switches
+walk: normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: normal: Settings › Accessibility › Bigger buttons
+walk: normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: normal: Settings › Accessibility › No swiping
+walk: normal: Settings › Accessibility › Less motion
+walk: normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: normal: Settings › Accessibility › Messages stay longer
+walk: normal: Settings › Accessibility › Phone's accessibility settings
+walk: normal: Settings › Language and region
+walk: normal: Settings › Language and region › Language, English
+walk: normal: Settings › Language and region › Region, As the phone: Australia
+walk: normal: Settings › Language and region › Format
+walk: normal: Settings › Language and region › Format › Units, Region default: Metric
+walk: normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
+walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Language and region › Format › Date format, Region default: 29/12/2026
+walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: normal: Settings › Format
+walk: normal: Settings › Privacy and security
+walk: normal: Settings › Privacy and security › App lock, Off
+walk: normal: Settings › Privacy and security › Hide from screenshots
+walk: normal: Settings › Privacy and security › Private folder, Needs App lock
+walk: normal: Settings › Privacy and security › Open Food Facts
+walk: normal: Settings › Privacy and security › Open Beauty Facts
+walk: normal: Settings › Privacy and security › Open Pet Food Facts
+walk: normal: Settings › Privacy and security › Open Products Facts
+walk: normal: Settings › Privacy and security › Open Library
+walk: normal: Settings › Privacy and security › MusicBrainz
+walk: normal: Settings › Privacy and security › Find out where short links go
+walk: normal: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect
+walk: normal: Settings › Privacy and security › Offline mode
+walk: normal: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: normal: Settings › Privacy and security › What this app sent. Nothing this month
+walk: normal: Settings › Privacy and security › Share privately
+walk: normal: Settings › Privacy and security › Plain file names
+walk: normal: Settings › Help
+walk: normal: Settings › Help › Why does a link not open by itself?
+walk: normal: Settings › Help › Can I scan without the camera?
+walk: normal: Settings › Help › Does Code Scanner look products up online?
+walk: normal: Settings › Help › How do I check a barcode's number?
+walk: normal: Settings › Help › Are Wi-Fi passwords synced?
+walk: normal: Settings › Help › Is it really free? What's the catch?
+walk: normal: Settings › Help › Do I need a server or an account?
+walk: normal: Settings › Help › How do I keep my things safe?
+walk: normal: Settings › Help › How do I get updates?
+walk: normal: Settings › Help › More help on the web
+walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
+walk: normal: Settings › Plenty Software
+151 screenshots, 0 problems: out-reinstall/report.md
 ```
