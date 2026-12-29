@@ -2,8 +2,8 @@
 
 - commit: 6d87a710fd51c00854c036b43ecccf7dc7ce57eb
 - ref: main
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52546542100
-- time: 2026-12-29T16:08:12Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52614090065
+- time: 2026-12-29T22:14:31Z
 
 ## Errors
 ```

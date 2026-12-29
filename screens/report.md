@@ -112,7 +112,7 @@ The app's language: en-AU.
 - `048.png` normal: Settings › Scanning › Look harder (switched)
   - Look harder: switched on, then back
 - `049.png` normal: Settings › Scanning › Warn when scanned before (switched)
-  - Warn when scanned before: switched on, then back
+  - Warn when scanned before: switched (no change shown), then back
 - `050.png` normal: Settings › Results
   - Results: opened Results
 - `051.png` normal: Settings › Results › Take tracking off links (switched)
