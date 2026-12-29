@@ -1,0 +1,249 @@
+# Screens check: org.plentysoftware.codescanner.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
+## sideways
+
+- `001.png` sideways: first open 1
+- `002.png` sideways: first open 2
+- `003.png` sideways: Join Plenty Connect
+- `004.png` sideways: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` sideways: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` sideways: main screen
+- `007.png` sideways: the History tab
+  - History tab: pictured
+- `008.png` sideways: the Make tab
+  - Make tab: pictured
+- `009.png` sideways: Settings
+- `010.png` sideways: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `011.png` sideways: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` sideways: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `013.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `014.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `015.png` sideways: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: opened another app or Android's own screen
+  - Transfer between devices: did nothing on screen
+  - Bring in a CSV: opened another app or Android's own screen
+  - Bring in a JSON export or a backup: opened another app or Android's own screen
+  - Export History as CSV: opened another app or Android's own screen
+  - Export count lists as CSV: opened another app or Android's own screen
+  - Export as JSON: opened another app or Android's own screen
+- `016.png` sideways: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `017.png` sideways: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, Never: opened another app or Android's own screen
+  - Recycle bin: did nothing on screen
+- `018.png` sideways: Settings › Scanning
+  - Scanning: opened Scanning
+- `019.png` sideways: Settings › Scanning › Beep when a code is read (switched)
+  - Beep when a code is read: switched on, then back
+- `020.png` sideways: Settings › Scanning › Buzz (switched)
+  - Buzz: switched (no change shown), then back
+- `021.png` sideways: Settings › Scanning › Save to History (switched)
+  - Save to History: switched on, then back
+- `022.png` sideways: Settings › Scanning › Copy it by itself (switched)
+  - Copy it by itself: switched on, then back
+- `023.png` sideways: Settings › Scanning › Keep scanning: wait between codes, 1 second (over the page)
+  - Keep scanning: wait between codes, 1 second: opened a dialog
+- `024.png` sideways: Settings › Scanning › Codes opens on, Scan (over the page)
+  - Codes opens on, Scan: opened a dialog
+- `025.png` sideways: Settings › Scanning › Camera, Back (over the page)
+  - Camera, Back: opened a dialog
+- `026.png` sideways: Settings › Scanning › Keep the screen on while scanning (switched)
+  - Keep the screen on while scanning: switched on, then back
+- `027.png` sideways: Settings › Scanning › Torch starts on (switched)
+  - Torch starts on: switched (no change shown), then back
+- `028.png` sideways: Settings › Scanning › QR code (switched)
+  - QR code: switched on, then back
+- `029.png` sideways: Settings › Scanning › Data Matrix (switched)
+  - Data Matrix: switched (no change shown), then back
+- `030.png` sideways: Settings › Scanning › PDF 417 (switched)
+  - PDF 417: switched on, then back
+- `031.png` sideways: Settings › Scanning › Aztec (switched)
+  - Aztec: switched on, then back
+- `032.png` sideways: Settings › Scanning › MaxiCode (read only) (switched)
+  - MaxiCode (read only): switched on, then back
+- `033.png` sideways: Settings › Scanning › EAN-13 (switched)
+  - EAN-13: switched on, then back
+- `034.png` sideways: Settings › Scanning › EAN-8 (switched)
+  - EAN-8: switched (no change shown), then back
+- `035.png` sideways: Settings › Scanning › UPC-A (switched)
+  - UPC-A: switched on, then back
+- `036.png` sideways: Settings › Scanning › UPC-E (switched)
+  - UPC-E: switched on, then back
+- `037.png` sideways: Settings › Scanning › Code 128 (switched)
+  - Code 128: switched on, then back
+- `038.png` sideways: Settings › Scanning › Code 39 (switched)
+  - Code 39: switched on, then back
+- `039.png` sideways: Settings › Scanning › Code 93 (switched)
+  - Code 93: switched (no change shown), then back
+- `040.png` sideways: Settings › Scanning › Codabar (switched)
+  - Codabar: switched on, then back
+- `041.png` sideways: Settings › Scanning › ITF (switched)
+  - ITF: switched on, then back
+- `042.png` sideways: Settings › Scanning › GS1 DataBar (read only) (switched)
+  - GS1 DataBar (read only): switched on, then back
+- `043.png` sideways: Settings › Scanning › Light-on-dark codes (switched)
+  - Light-on-dark codes: switched on, then back
+- `044.png` sideways: Settings › Scanning › Look harder (switched)
+  - Look harder: switched on, then back
+- `045.png` sideways: Settings › Scanning › Warn when scanned before (switched)
+  - Warn when scanned before: switched on, then back
+  - Results: did nothing on screen
+- `046.png` sideways: Settings › Making codes
+  - Making codes: opened Making codes
+- `047.png` sideways: Settings › Making codes › Code colour, #000000 (over the page)
+  - Code colour, #000000: opened a dialog
+  - Background, #FFFFFF: did nothing on screen
+- `048.png` sideways: Settings › Making codes › Dots, Square (over the page)
+  - Dots, Square: opened a dialog
+- `049.png` sideways: Settings › Making codes › Corners, Square (over the page)
+  - Corners, Square: opened a dialog
+  - Error correction, Medium: did nothing on screen
+- `050.png` sideways: Settings › Making codes › Margin, 4 (over the page)
+  - Margin, 4: opened a dialog
+  - Kind of file, PNG: did nothing on screen
+- `051.png` sideways: Settings › Making codes › Size, 1024 px (over the page)
+  - Size, 1024 px: opened a dialog
+  - Saved styles: did nothing on screen
+- `052.png` sideways: Settings › Making codes › My card
+  - My card: opened My card
+- `053.png` sideways: Settings › Making codes › My card › Save (over the page)
+  - Save: changed the page
+- `054.png` sideways: Settings › Making codes › My card › Mobile in the code (switched)
+  - Mobile in the code: switched on, then back
+- `055.png` sideways: Settings › Making codes › My card › Email in the code (switched)
+  - Email in the code: switched on, then back
+- `056.png` sideways: Settings › Making codes › My card › Work in the code (switched)
+  - Work in the code: switched on, then back
+- `057.png` sideways: Settings › Making codes › My card › Address in the code (switched)
+  - Address in the code: switched on, then back
+- `058.png` sideways: Settings › Making codes › My card › Show full screen
+  - Show full screen: opened Brightness turned up · Tap to close
+- `059.png` sideways: Settings › Making codes › Paper, A4 (over the page)
+  - Paper, A4: opened a dialog
+- `060.png` sideways: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm (over the page)
+  - Labels, 21 per sheet · 63.5 × 38.1 mm: opened a dialog
+- `061.png` sideways: Settings › NFC
+  - NFC: opened NFC
+  - Permissions: did nothing on screen
+- `062.png` sideways: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Favourite code widget: opened another app or Android's own screen
+  - Add the Scan widget: did nothing on screen
+- `063.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+  - Widget style, Match the app: did nothing on screen
+- `064.png` sideways: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `065.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `066.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `067.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `068.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `069.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `070.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `071.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+  - Accessibility: did nothing on screen
+- `072.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `073.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `074.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `075.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `076.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `077.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `078.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+  - Energy, Region default: Kilojoules (kJ): did nothing on screen
+- `079.png` sideways: Settings › Language and region › Format › Date format, Region default: 29/12/2026 (over the page)
+  - Date format, Region default: 29/12/2026: opened a dialog
+- `080.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `081.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `082.png` sideways: Settings › Format
+  - Format: opened Format
+- `083.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `084.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `085.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `086.png` sideways: Settings › Privacy and security › Private folder, Needs App lock (over the page)
+  - Private folder, Needs App lock: changed the page
+- `087.png` sideways: Settings › Privacy and security › Open Food Facts (switched)
+  - Open Food Facts: switched on, then back
+- `088.png` sideways: Settings › Privacy and security › Open Beauty Facts (switched)
+  - Open Beauty Facts: switched on, then back
+- `089.png` sideways: Settings › Privacy and security › Open Pet Food Facts (switched)
+  - Open Pet Food Facts: switched (no change shown), then back
+- `090.png` sideways: Settings › Privacy and security › Open Products Facts (switched)
+  - Open Products Facts: switched on, then back
+- `091.png` sideways: Settings › Privacy and security › Open Library (switched)
+  - Open Library: switched on, then back
+- `092.png` sideways: Settings › Privacy and security › MusicBrainz (switched)
+  - MusicBrainz: switched on, then back
+- `093.png` sideways: Settings › Privacy and security › Find out where short links go (switched)
+  - Find out where short links go: switched on, then back
+- `094.png` sideways: Settings › Privacy and security › Wi-Fi passwords on Plenty Connect (over the page)
+  - Wi-Fi passwords on Plenty Connect: changed the page
+- `095.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `096.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `097.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `098.png` sideways: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `099.png` sideways: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `100.png` sideways: Settings › Help
+  - Help: opened Help
+  - Why does a link not open by itself?: did nothing on screen
+  - Can I scan without the camera?: did nothing on screen
+  - Does Code Scanner look products up online?: did nothing on screen
+  - How do I check a barcode's number?: did nothing on screen
+  - Are Wi-Fi passwords synced?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: did nothing on screen
+- `101.png` sideways: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
