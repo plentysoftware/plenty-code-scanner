@@ -2,14 +2,27 @@
 
 - commit: 6d87a710fd51c00854c036b43ecccf7dc7ce57eb
 - ref: main
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52546542100
-- time: 2026-12-29T16:15:06Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52614090065
+- time: 2026-12-29T22:12:01Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: small-phone: Settings › Scanning › Code 128
+walk: small-phone: Settings › Scanning › Code 39
+walk: small-phone: Settings › Scanning › Code 93
+walk: small-phone: Settings › Scanning › Codabar
+walk: small-phone: Settings › Scanning › ITF
+walk: small-phone: Settings › Scanning › GS1 DataBar (read only)
+walk: small-phone: Settings › Scanning › Light-on-dark codes
+walk: small-phone: Settings › Scanning › Look harder
+walk: small-phone: Settings › Scanning › Warn when scanned before
+walk: small-phone: Settings › Results
+walk: small-phone: Settings › Results › Take tracking off links
+walk: small-phone: Settings › Results › Look-alike warnings, Always on
+walk: small-phone: Settings › Results › Ask which browser each time
 walk: small-phone: Settings › Results › Product lookups, 0 of 6 on
 walk: small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Food Facts
 walk: small-phone: Settings › Results › Product lookups, 0 of 6 on › Open Beauty Facts
@@ -81,18 +94,15 @@ walk: small-phone: Settings › Accessibility › Messages stay longer. Short me
 walk: small-phone: Settings › Accessibility › Messages stay longer
 walk: small-phone: Settings › Accessibility › Phone's accessibility settings
 walk: small-phone: Settings › Language and region
-walk: small-phone: Settings › Language and region › Language, English
-walk: small-phone: Settings › Language and region › Region, As the phone: Australia
-walk: small-phone: Settings › Language and region › Format
-walk: small-phone: Settings › Language and region › Format › Units, Region default: Metric
-walk: small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
-walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
-walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
-walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: small-phone: Settings › Language and region › Format › Date format, Region default: 29/12/2026
-walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
-walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Format
+walk: small-phone: Settings › Format › Units, Region default: Metric
+walk: small-phone: Settings › Format › Temperature, Region default: Celsius (°C)
+walk: small-phone: Settings › Format › Currency, Region default: AUD
+walk: small-phone: Settings › Format › Thousands marks, $1,234.00
+walk: small-phone: Settings › Format › Energy, Region default: Kilojoules (kJ)
+walk: small-phone: Settings › Format › Date format, Region default: 29/12/2026
+walk: small-phone: Settings › Format › Time format, Region default: 12-hour
+walk: small-phone: Settings › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Privacy and security
 walk: small-phone: Settings › Privacy and security › App lock, Off
 walk: small-phone: Settings › Privacy and security › Hide from screenshots
@@ -111,16 +121,6 @@ walk: small-phone: Settings › Privacy and security › What this app sent. Not
 walk: small-phone: Settings › Privacy and security › Share privately
 walk: small-phone: Settings › Privacy and security › Plain file names
 walk: small-phone: Settings › Help
-walk: small-phone: Settings › Help › Why does a link not open by itself?
-walk: small-phone: Settings › Help › Can I scan without the camera?
-walk: small-phone: Settings › Help › Does Code Scanner look products up online?
-walk: small-phone: Settings › Help › How do I check a barcode's number?
-walk: small-phone: Settings › Help › Are Wi-Fi passwords synced?
-walk: small-phone: Settings › Help › Is it really free? What's the catch?
-walk: small-phone: Settings › Help › Do I need a server or an account?
-walk: small-phone: Settings › Help › How do I keep my things safe?
-walk: small-phone: Settings › Help › How do I get updates?
-walk: small-phone: Settings › Help › More help on the web
 walk: small-phone: Settings › About
 walk: small-phone: Settings › About › App version, 0.22.0
 walk: small-phone: Settings › About › Core version, 0.33.0
@@ -129,5 +129,5 @@ walk: small-phone: Settings › About › What's new
 walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: small-phone: Settings › About › Privacy
 walk: small-phone: Settings › Plenty Software
-150 screenshots, 0 problems: out/report.md
+144 screenshots, 0 problems: out/report.md
 ```
