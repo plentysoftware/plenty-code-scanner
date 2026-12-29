@@ -2,49 +2,32 @@
 
 - commit: 6d87a710fd51c00854c036b43ecccf7dc7ce57eb
 - ref: main
-- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52546542100
-- time: 2026-12-29T15:54:45Z
+- run: https://github.com/plentysoftware/plenty-code-scanner/actions/runs/52614090065
+- time: 2026-12-29T22:14:38Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: sideways: Settings › Your data › Export as JSON
-walk: sideways: Settings › Your data › What's stored
-walk: sideways: Settings › Backups
-walk: sideways: Settings › Backups › Backup folder, Not chosen
-walk: sideways: Settings › Backups › Back up now, Never
-walk: sideways: Settings › Recycle bin
-walk: sideways: Settings › Scanning
-walk: sideways: Settings › Scanning › Beep when a code is read
-walk: sideways: Settings › Scanning › Buzz
-walk: sideways: Settings › Scanning › Save to History
-walk: sideways: Settings › Scanning › Copy it by itself
-walk: sideways: Settings › Scanning › Keep scanning: wait between codes, 1 second
-walk: sideways: Settings › Scanning › Codes opens on, Scan
-walk: sideways: Settings › Scanning › Camera, Back
-walk: sideways: Settings › Scanning › Keep the screen on while scanning
-walk: sideways: Settings › Scanning › Torch starts on
-walk: sideways: Settings › Scanning › QR code
-walk: sideways: Settings › Scanning › Data Matrix
-walk: sideways: Settings › Scanning › PDF 417
-walk: sideways: Settings › Scanning › Aztec
-walk: sideways: Settings › Scanning › MaxiCode (read only)
-walk: sideways: Settings › Scanning › EAN-13
-walk: sideways: Settings › Scanning › EAN-8
-walk: sideways: Settings › Scanning › UPC-A
-walk: sideways: Settings › Scanning › UPC-E
-walk: sideways: Settings › Scanning › Code 128
-walk: sideways: Settings › Scanning › Code 39
-walk: sideways: Settings › Scanning › Code 93
-walk: sideways: Settings › Scanning › Codabar
-walk: sideways: Settings › Scanning › ITF
-walk: sideways: Settings › Scanning › GS1 DataBar (read only)
-walk: sideways: Settings › Scanning › Light-on-dark codes
 walk: sideways: Settings › Scanning › Look harder
 walk: sideways: Settings › Scanning › Warn when scanned before
 walk: sideways: Settings › Results
+walk: sideways: Settings › Results › Take tracking off links
+walk: sideways: Settings › Results › Look-alike warnings, Always on
+walk: sideways: Settings › Results › Ask which browser each time
+walk: sideways: Settings › Results › Product lookups, 0 of 6 on
+walk: sideways: Settings › Results › Show product pictures
+walk: sideways: Settings › Results › Search sites
+walk: sideways: Settings › Results › Search sites › DuckDuckGo
+walk: sideways: Settings › Results › Search sites › Google
+walk: sideways: Settings › Results › Search sites › eBay
+walk: sideways: Settings › Results › Search sites › Bunnings
+walk: sideways: Settings › Results › Search sites › Booktopia (books)
+walk: sideways: Settings › Results › Search sites › Discogs (music)
+walk: sideways: Settings › Results › Search sites › Add a site
+walk: sideways: Settings › Results › Search sites › Go back to the starting sites
+walk: sideways: Settings › Results › Home Assistant tags, Ask first
 walk: sideways: Settings › Making codes
 walk: sideways: Settings › Making codes › Code colour, #000000
 walk: sideways: Settings › Making codes › Background, #FFFFFF
@@ -66,6 +49,8 @@ walk: sideways: Settings › Making codes › Paper, A4
 walk: sideways: Settings › Making codes › Labels, 21 per sheet · 63.5 × 38.1 mm
 walk: sideways: Settings › NFC
 walk: sideways: Settings › Permissions
+walk: sideways: Settings › Permissions › Camera, Not allowed
+walk: sideways: Settings › Permissions › App permissions
 walk: sideways: Settings › Make it yours
 walk: sideways: Settings › Make it yours › Add the Favourite code widget
 walk: sideways: Settings › Make it yours › Add the Scan widget
@@ -80,6 +65,21 @@ walk: sideways: Settings › Make it yours › Corners, Round
 walk: sideways: Settings › Make it yours › Spacing, Normal
 walk: sideways: Settings › Make it yours › Names under the tabs, Always
 walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
 walk: sideways: Settings › Language and region
 walk: sideways: Settings › Language and region › Language, English
 walk: sideways: Settings › Language and region › Region, As the phone: Australia
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-101 screenshots, 0 problems: out/report.md
+130 screenshots, 0 problems: out/report.md
 ```
